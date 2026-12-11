@@ -4,8 +4,8 @@ import { checkOrigin, checkRateLimit, fetchWithTimeout, readJsonBody, scrubPii }
 export const maxDuration = 60;
 
 const MODEL_PRIORITY = [
-  "qwen/qwen3-next-80b-a3b-instruct",
-  "nvidia/nemotron-3-ultra-550b-a55b",
+  "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia/nemotron-3.5-bolt-e4b",
 ];
 
 interface RepoContext {
@@ -181,6 +181,7 @@ async function callNvidiaJson(systemPrompt: string, userPrompt: string) {
           },
           body: JSON.stringify({
             model,
+              chat_template_kwargs: { enable_thinking: false },
             temperature: 0.3,
             max_tokens: 1800,
             messages: [

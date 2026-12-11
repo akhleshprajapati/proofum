@@ -8,8 +8,8 @@ import type { FixedResume, TailorTarget } from "@/lib/resume-helpers";
 export type { FixedResume };
 
 const MODEL_PRIORITY = [
-  "nvidia/nemotron-3-ultra-550b-a55b",
-  "qwen/qwen3-next-80b-a3b-instruct",
+  "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia/nemotron-3.5-bolt-e4b",
 ];
 
 function asText(val: unknown, fallback = ""): string {

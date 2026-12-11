@@ -133,7 +133,7 @@ export default function PrepHubPage() {
         setTimerRunning(true);
       }
     } catch {
-      setError("Network error. Make sure your dev server is running.");
+      setError("Request timed out or lost connection. Please try again in a moment.");
     } finally {
       setGenerating(false);
     }
