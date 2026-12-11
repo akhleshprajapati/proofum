@@ -77,7 +77,7 @@ def infer_degrees(text: str) -> list[str]:
     degrees = []
     if re.search(r"\b(b\.?\s?tech|b\.?\s?e\.?|engineering)\b", low):
         degrees.append("B.Tech / B.E.")
-    if re.search(r"\b(b\.?\s?sc|bca|computer applications|science|undergraduate|ug|college|university|all students)\b", low):
+    if re.search(r"\b(b\.?\s?sc|bca|computer applications|bachelor of science)\b", low):
         degrees.append("B.Sc / BCA")
     if re.search(r"\b(m\.?\s?tech|mca|m\.?\s?sc|postgraduate|pg|masters)\b", low):
         degrees.append("M.Tech / MCA")
@@ -86,10 +86,10 @@ def infer_degrees(text: str) -> list[str]:
     if re.search(r"\b(high school|school student|11th|12th)\b", low):
         degrees.append("High School")
 
-    if not degrees or re.search(r"\b(open to all|anyone|all students|all degrees|undergraduate|everyone)\b", low):
+    if re.search(r"\b(open to all|anyone|all students|all degrees|everyone)\b", low):
         if "All Degrees" not in degrees:
             degrees.insert(0, "All Degrees")
-    return degrees
+    return degrees or ["Check Eligibility"]
 
 
 def infer_years(text: str) -> list[str]:
@@ -106,9 +106,10 @@ def infer_years(text: str) -> list[str]:
     if re.search(r"\b(graduate|working professional|alumni)\b", low):
         years.append("Graduates / Pros")
 
-    if not years or re.search(r"\b(all years|all students|open to all|any year|undergraduate)\b", low):
-        years.insert(0, "All Years")
-    return years
+    if re.search(r"\b(all years|all students|open to all|any year)\b", low):
+        if "All Years" not in years:
+            years.insert(0, "All Years")
+    return years or ["Check Eligibility"]
 
 
 def infer_city(raw_city: str, mode: str, fallback_text: str = "") -> str:
@@ -125,20 +126,20 @@ def infer_city(raw_city: str, mode: str, fallback_text: str = "") -> str:
     return "India / TBA"
 
 
-def infer_tags(text: str, prize: str, requires_resume: bool, is_free: bool = True) -> list[str]:
+def infer_tags(text: str, prize: str, requires_resume: bool, is_free: bool | None = None) -> list[str]:
     low = f"{text} {prize}".lower()
     tags = []
-    if is_free:
+    if is_free is True or re.search(r"\b(free entry|no registration fee|free to enter|free of cost)\b", low):
         tags.append("free_entry")
     if requires_resume:
         tags.append("resume_required")
     if re.search(r"\b(ppi|ppo|hiring|internship|job offer|recruitment|placement)\b", low):
         tags.append("ppi_hiring")
-    if re.search(r"\b(beginner|student|first-time|open to all|college)\b", low):
+    if re.search(r"\b(beginner|first-time|newbie|beginners welcome)\b", low):
         tags.append("beginner")
-    if re.search(r"\b(travel|stipend|reimbursement|accommodation|food|swag)\b", low):
+    if re.search(r"\b(travel|stipend|reimbursement|accommodation)\b", low):
         tags.append("travel_covered")
-    if not re.search(r"\b(ppt|pitch deck|slide deck|idea submission round|presentation round)\b", low):
+    if re.search(r"\b(no ppt|without ppt|no pitch deck|direct coding|direct prototype|build-only)\b", low):
         tags.append("no_ppt")
     return list(dict.fromkeys(tags))
 
@@ -212,11 +213,11 @@ def fetch_devpost() -> list[dict]:
                 "city": city,
                 "deadline": deadline,
                 "prize": prize,
-                "degrees": infer_degrees(blob + " open to all students"),
-                "years": infer_years(blob + " all years"),
+                "degrees": infer_degrees(blob),
+                "years": infer_years(blob),
                 "teamSize": "Solo / Team",
                 "requiresResume": requires_resume,
-                "tags": infer_tags(blob, prize, requires_resume, is_free=True),
+                "tags": infer_tags(blob, prize, requires_resume, is_free=None),
                 "skills": infer_skills(blob, themes),
                 "description": f"Hosted by {org}. Themes: {', '.join(themes) or 'Open Innovation'}.",
             })
@@ -262,8 +263,9 @@ def fetch_unstop() -> list[dict]:
                     prize_parts.append(f"₹{cash:,}" if isinstance(cash, (int, float)) else str(cash))
         prize = " + ".join(prize_parts) if prize_parts else "Cash / Certificates / Goodies"
 
-        # Fee check
-        is_paid = bool(h.get("isPaid"))
+        # Fee check (only mark free when Unstop explicitly reports isPaid=False)
+        raw_paid = h.get("isPaid")
+        is_free_flag = True if raw_paid is False else (False if raw_paid is True else None)
         min_team = reg_req.get("min_team_size")
         max_team = reg_req.get("max_team_size")
         if min_team and max_team:
@@ -292,7 +294,7 @@ def fetch_unstop() -> list[dict]:
             "years": infer_years(blob),
             "teamSize": team_size,
             "requiresResume": requires_resume,
-            "tags": infer_tags(blob, prize, requires_resume, is_free=not is_paid),
+            "tags": infer_tags(blob, prize, requires_resume, is_free=is_free_flag),
             "skills": infer_skills(blob, filters),
             "description": f"Organized by {org}. Eligibility & tags: {', '.join(filters[:6]) or 'Open to students'}.",
         })
@@ -354,7 +356,7 @@ def fetch_devfolio() -> list[dict]:
             "years": infer_years(blob + " all years"),
             "teamSize": "1-4 Members",
             "requiresResume": requires_resume,
-            "tags": infer_tags(blob, prize, requires_resume, is_free=True),
+            "tags": infer_tags(blob, prize, requires_resume, is_free=None),
             "skills": infer_skills(blob, themes),
             "description": tagline or f"Devfolio builder hackathon ({city}). Themes: {', '.join(themes) or 'Open Track'}.",
         })

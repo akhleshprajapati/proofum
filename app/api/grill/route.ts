@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, fetchWithTimeout } from "@/lib/api-guard";
+import { checkOrigin, checkRateLimit, fetchWithTimeout, readJsonBody, scrubPii } from "@/lib/api-guard";
 
 export const maxDuration = 60;
 
@@ -142,6 +142,9 @@ async function callNvidiaJson(systemPrompt: string, userPrompt: string) {
 }
 
 export async function POST(request: Request) {
+  if (!checkOrigin(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
   const rl = checkRateLimit(request);
   if (!rl.allowed) {
     return NextResponse.json(
@@ -150,7 +153,12 @@ export async function POST(request: Request) {
     );
   }
   try {
-    const body = await request.json();
+    const parsedBody = await readJsonBody<Record<string, unknown>>(request);
+    if (!parsedBody.ok) {
+      return NextResponse.json({ error: parsedBody.error }, { status: parsedBody.status });
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const body = parsedBody.data as any;
     const action = body?.action === "grade" ? "grade" : "generate";
     const persona = body?.persona === "judge" ? "judge" : "interviewer";
 

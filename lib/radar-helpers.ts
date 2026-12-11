@@ -104,28 +104,29 @@ function escapeIcsText(text: string): string {
 }
 
 export function downloadHackathonIcs(ev: HackathonEvent) {
-  const cleanDate = ev.deadline.replace(/-/g, "");
-  const startDate = /^\d{8}$/.test(cleanDate) ? cleanDate : "20261231";
-  const dtObj = new Date(`${ev.deadline}T00:00:00Z`);
-  dtObj.setUTCDate(dtObj.getUTCDate() + 1);
-  const endDate = Number.isNaN(dtObj.getTime())
-    ? startDate
-    : dtObj.toISOString().slice(0, 10).replace(/-/g, "");
+  const parsedStart = new Date(`${ev.deadline}T00:00:00Z`);
+  const baseDate = Number.isNaN(parsedStart.getTime()) ? new Date() : parsedStart;
+  const startDate = baseDate.toISOString().slice(0, 10).replace(/-/g, "");
+  const endObj = new Date(baseDate.getTime());
+  endObj.setUTCDate(endObj.getUTCDate() + 1);
+  const endDate = endObj.toISOString().slice(0, 10).replace(/-/g, "");
 
+  const safeUid = (ev.id || "event").replace(/[^a-zA-Z0-9._-]/g, "");
+  const safeUrl = /^https?:\/\//i.test(ev.url || "") ? ev.url.replace(/[\r\n]+/g, "").trim() : "";
   const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//ProofOS//Hackathon Radar//EN",
     "BEGIN:VEVENT",
-    `UID:${ev.id}@proofos.local`,
+    `UID:${safeUid}@proofos.local`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${startDate}`,
     `DTEND;VALUE=DATE:${endDate}`,
     `SUMMARY:${escapeIcsText(`Deadline: ${ev.title} (${ev.platform})`)}`,
-    `LOCATION:${escapeIcsText(`${ev.mode.toUpperCase()} -${ev.city}`)}`,
-    `DESCRIPTION:${escapeIcsText(`Prize: ${ev.prize}\nSkills: ${ev.skills.join(", ")}\nLink: ${ev.url}`)}`,
-    `URL:${ev.url}`,
+    `LOCATION:${escapeIcsText(`${ev.mode.toUpperCase()} - ${ev.city}`)}`,
+    `DESCRIPTION:${escapeIcsText(`Prize: ${ev.prize}\nSkills: ${ev.skills.join(", ")}\nLink: ${safeUrl || "N/A"}`)}`,
+    ...(safeUrl ? [`URL:${safeUrl}`] : []),
     "END:VEVENT",
     "END:VCALENDAR",
   ];

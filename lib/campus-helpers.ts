@@ -107,28 +107,29 @@ export const STUDENT_PERKS: StudentPerk[] = [
 ];
 
 export function calculateAttendanceStats(attended: number, total: number, targetPercent: number) {
-  const safeTotal = Math.max(0, total);
-  const safeAttended = Math.max(0, Math.min(attended, safeTotal));
-  const target = Math.max(1, Math.min(100, targetPercent));
+  const safeTotal = Math.max(0, Math.floor(Number.isFinite(total) ? total : 0));
+  const safeAttended = Math.max(0, Math.min(Math.floor(Number.isFinite(attended) ? attended : 0), safeTotal));
+  const target = Math.max(1, Math.min(100, Number.isFinite(targetPercent) ? targetPercent : 75));
   const t = target / 100;
 
   if (safeTotal === 0) {
-    return { percent: 100, isSafe: true, canSkip: 0, mustAttend: 0 };
+    return { percent: 0, isSafe: true, hasClasses: false, canSkip: 0, mustAttend: 0 };
   }
 
-  const percent = Number(((safeAttended / safeTotal) * 100).toFixed(1));
+  const exactPercent = (safeAttended / safeTotal) * 100;
+  const percent = Number(exactPercent.toFixed(1));
 
-  if (percent >= target) {
-    const canSkip = Math.max(0, Math.floor(safeAttended / t - safeTotal));
-    return { percent, isSafe: true, canSkip, mustAttend: 0 };
+  if (exactPercent + 1e-9 >= target) {
+    const canSkip = Math.max(0, Math.floor(safeAttended / t - safeTotal + 1e-9));
+    return { percent, isSafe: true, hasClasses: true, canSkip, mustAttend: 0 };
   }
 
   if (t >= 1) {
-    return { percent, isSafe: false, canSkip: 0, mustAttend: 999 };
+    return { percent, isSafe: false, hasClasses: true, canSkip: 0, mustAttend: -1 };
   }
 
-  const mustAttend = Math.max(1, Math.ceil((t * safeTotal - safeAttended) / (1 - t)));
-  return { percent, isSafe: false, canSkip: 0, mustAttend };
+  const mustAttend = Math.max(1, Math.ceil((t * safeTotal - safeAttended - 1e-9) / (1 - t)));
+  return { percent, isSafe: false, hasClasses: true, canSkip: 0, mustAttend };
 }
 
 export function exportWorkspaceBackup() {
@@ -143,6 +144,7 @@ export function exportWorkspaceBackup() {
 
   const payload = {
     app: "ProofOS",
+    version: 1,
     exportedAt: new Date().toISOString(),
     data: backup,
   };
@@ -162,23 +164,53 @@ export async function importWorkspaceBackup(file: File): Promise<number> {
   if (file.size > 1024 * 1024) {
     throw new Error("Backup file is too large (max 1 MB).");
   }
-  const text = await file.text();
-  const parsed = JSON.parse(text);
-  const data = parsed?.data;
-  if (!data || typeof data !== "object") {
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(await file.text());
+  } catch {
+    throw new Error("Backup file is not valid JSON.");
+  }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Invalid ProofOS backup format.");
+  }
+
+  const record = parsed as { app?: unknown; data?: unknown };
+  if (record.app !== "ProofOS" || !record.data || typeof record.data !== "object" || Array.isArray(record.data)) {
     throw new Error("Invalid ProofOS backup file.");
   }
 
-  let restoredCount = 0;
-  for (const [key, val] of Object.entries(data)) {
-    if (key.startsWith("proofos_") && typeof val === "string") {
-      localStorage.setItem(key, val);
-      restoredCount++;
-    }
+  const entries = Object.entries(record.data as Record<string, unknown>);
+  if (entries.length > 50) {
+    throw new Error("Backup contains too many entries.");
   }
 
-  if (restoredCount === 0) {
-    throw new Error("No ProofOS workspace entries found inside this file.");
+  const validEntries: Array<[string, string]> = [];
+  const keyPattern = /^proofos_[a-z0-9_]{1,64}$/i;
+
+  for (const [key, val] of entries) {
+    if (!keyPattern.test(key) || typeof val !== "string" || val.length > 512 * 1024) {
+      continue;
+    }
+    // Validate JSON values when the stored payload is a JSON object/array
+    const trimmed = val.trim();
+    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+      try {
+        JSON.parse(trimmed);
+      } catch {
+        throw new Error(`Corrupted JSON entry found for ${key}.`);
+      }
+    }
+    validEntries.push([key, val]);
   }
-  return restoredCount;
+
+  if (validEntries.length === 0) {
+    throw new Error("No valid ProofOS workspace entries found inside this file.");
+  }
+
+  for (const [key, val] of validEntries) {
+    localStorage.setItem(key, val);
+  }
+  return validEntries.length;
 }

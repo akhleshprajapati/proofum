@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, fetchWithTimeout } from "@/lib/api-guard";
+import { checkOrigin, checkRateLimit, fetchWithTimeout, readJsonBody, scrubPii } from "@/lib/api-guard";
 
 export const maxDuration = 60;
 import { anonymizeResumeText } from "@/lib/slop-scorer";
@@ -35,6 +35,9 @@ function extractJsonObject(rawText: string): FixedResume | null {
 }
 
 export async function POST(request: Request) {
+  if (!checkOrigin(request)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
   const rl = checkRateLimit(request);
   if (!rl.allowed) {
     return NextResponse.json(
@@ -43,8 +46,13 @@ export async function POST(request: Request) {
     );
   }
   try {
-    const body = await request.json();
-    const resumeText = typeof body?.resumeText === "string" ? body.resumeText.trim() : "";
+    const parsedBody = await readJsonBody<Record<string, unknown>>(request);
+    if (!parsedBody.ok) {
+      return NextResponse.json({ error: parsedBody.error }, { status: parsedBody.status });
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const body = parsedBody.data as any;
+    const resumeText = typeof body?.resumeText === "string" ? scrubPii(body.resumeText.trim()) : "";
     const redFlags = Array.isArray(body?.redFlags) ? body.redFlags.join("; ") : "";
     const tailorTarget: TailorTarget | null =
       body?.tailorTarget && typeof body.tailorTarget.title === "string"

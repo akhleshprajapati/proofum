@@ -1,38 +1,5 @@
 [
   {
-    "id": "unstop-1844747",
-    "title": "Comminent presents Hacker Town",
-    "platform": "Unstop",
-    "organizer": "BMSCE IEEE Student Branch",
-    "url": "https://unstop.com/hackathons/comminent-presents-hacker-town-bmsce-ieee-student-branch-1844747",
-    "mode": "hybrid",
-    "city": "Bengaluru",
-    "deadline": "2026-12-11",
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "All Degrees",
-      "B.Tech / B.E.",
-      "B.Sc / BCA",
-      "M.Tech / MCA"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "2-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate"
-    ],
-    "description": "Organized by BMSCE IEEE Student Branch. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate."
-  },
-  {
     "id": "devpost-31642",
     "title": "AWS MSP AI Hackathon",
     "platform": "Devpost",
@@ -43,18 +10,14 @@
     "deadline": "2026-12-11",
     "prize": "$ 64,000",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "AI / ML",
       "Web / Full-Stack",
@@ -76,18 +39,14 @@
     "deadline": "2026-12-11",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "AI / ML",
       "Enterprise",
@@ -107,18 +66,14 @@
     "deadline": "2026-12-11",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "AI / ML",
       "Databases",
@@ -138,18 +93,15 @@
     "deadline": "2026-12-12",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
-      "B.Tech / B.E.",
-      "B.Sc / BCA"
+      "B.Tech / B.E."
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "3-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -168,19 +120,16 @@
     "deadline": "2026-12-12",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -200,22 +149,16 @@
     "deadline": "2026-12-13",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "2-4 Members",
     "requiresResume": false,
-    "tags": [
-      "beginner",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Engineering Students",
       "Postgraduate",
@@ -237,18 +180,15 @@
     "deadline": "2026-12-13",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "Beginner Friendly",
@@ -268,17 +208,14 @@
     "deadline": "2026-12-13",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -295,22 +232,17 @@
     "deadline": "2026-12-15",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -331,20 +263,17 @@
     "deadline": "2026-12-15",
     "prize": "₹5,000 + ₹3,000",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "2-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -367,18 +296,14 @@
     "deadline": "2026-12-15",
     "prize": "$ 50,000",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "AI / ML",
       "IoT / Hardware",
@@ -399,18 +324,15 @@
     "deadline": "2026-12-15",
     "prize": "$ 500",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "Open Ended",
@@ -430,18 +352,15 @@
     "deadline": "2026-12-16",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "AI / ML",
@@ -462,19 +381,14 @@
     "deadline": "2026-12-16",
     "prize": "$ 46,000",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "AI / ML",
       "Lifehacks",
@@ -494,21 +408,17 @@
     "deadline": "2026-12-18",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "1-3 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "AI / ML",
@@ -531,18 +441,15 @@
     "deadline": "2026-12-18",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "AR/VR",
@@ -562,19 +469,14 @@
     "deadline": "2026-12-18",
     "prize": "€ 1,000",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "AI / ML",
       "Low/No Code",
@@ -594,17 +496,14 @@
     "deadline": "2026-12-18",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -621,17 +520,14 @@
     "deadline": "2026-12-18",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -648,20 +544,17 @@
     "deadline": "2026-12-19",
     "prize": "₹60,000",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "2-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -682,18 +575,15 @@
     "deadline": "2026-12-19",
     "prize": "$ 100",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "AR/VR",
@@ -713,7 +603,7 @@
     "deadline": "2026-12-20",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
       "3rd Year"
@@ -721,8 +611,7 @@
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "All"
@@ -740,22 +629,18 @@
     "deadline": "2026-12-20",
     "prize": "₹10,000 + ₹5,000",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "Solo",
     "requiresResume": true,
     "tags": [
       "free_entry",
-      "resume_required",
-      "no_ppt"
+      "resume_required"
     ],
     "skills": [
       "UI / UX",
@@ -778,16 +663,15 @@
     "deadline": "2026-12-22",
     "prize": "₹40,000 + ₹25,000",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "2-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "AI / ML",
@@ -806,20 +690,17 @@
     "deadline": "2026-12-22",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-2 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -842,21 +723,17 @@
     "deadline": "2026-12-22",
     "prize": "₹40,000 + ₹25,000",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "2-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -879,21 +756,17 @@
     "deadline": "2026-12-22",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -916,20 +789,16 @@
     "deadline": "2026-12-23",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "2-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Postgraduate",
@@ -949,20 +818,17 @@
     "deadline": "2026-12-23",
     "prize": "₹30,000",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "2-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -985,20 +851,16 @@
     "deadline": "2026-12-24",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "3rd Year"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Postgraduate",
@@ -1018,21 +880,47 @@
     "deadline": "2026-12-24",
     "prize": "₹5,000",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "All"
     ],
     "description": "Organized by Bridgeye. Eligibility & tags: All."
+  },
+  {
+    "id": "unstop-1856112",
+    "title": "EBHIGNA 2K27 Bug2Gold",
+    "platform": "Unstop",
+    "organizer": "Pragati university",
+    "url": "https://unstop.com/hackathons/ebhigna-2k27-bug2gold-pragati-university-1856112",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-25",
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E."
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Undergraduate"
+    ],
+    "description": "Organized by Pragati university. Eligibility & tags: Engineering Students, Undergraduate."
   },
   {
     "id": "unstop-1852831",
@@ -1045,7 +933,7 @@
     "deadline": "2026-12-25",
     "prize": "₹25,000 + ₹15,000",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
       "Final Year"
@@ -1053,8 +941,7 @@
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "AI / ML",
@@ -1073,19 +960,16 @@
     "deadline": "2026-12-25",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -1105,16 +989,15 @@
     "deadline": "2026-12-25",
     "prize": "₹40,000 + ₹30,000",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-2 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Cybersecurity",
@@ -1133,7 +1016,7 @@
     "deadline": "2026-12-27",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years",
@@ -1141,10 +1024,7 @@
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "HealthTech"
     ],
@@ -1161,18 +1041,14 @@
     "deadline": "2027-01-01",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Ended"
     ],
@@ -1189,19 +1065,15 @@
     "deadline": "2027-01-01",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA",
       "High School"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "Beginner Friendly",
@@ -1221,18 +1093,15 @@
     "deadline": "2027-01-01",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "AI / ML",
@@ -1253,18 +1122,15 @@
     "deadline": "2027-01-01",
     "prize": "$CAD 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "Beginner Friendly",
@@ -1284,19 +1150,15 @@
     "deadline": "2027-01-01",
     "prize": "$ 0",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "Beginner Friendly",
@@ -1316,19 +1178,15 @@
     "deadline": "2027-01-01",
     "prize": "$ 3,260",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "beginner"
     ],
     "skills": [
       "Education",
@@ -1348,18 +1206,14 @@
     "deadline": "2027-01-01",
     "prize": "$ 35",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "UI / UX",
       "Design",
@@ -1379,22 +1233,16 @@
     "deadline": "2027-01-02",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years",
       "3rd Year"
     ],
     "teamSize": "1-3 Members",
     "requiresResume": false,
-    "tags": [
-      "beginner",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Engineering Students",
       "Postgraduate",
@@ -1416,16 +1264,14 @@
     "deadline": "2027-01-02",
     "prize": "₹50,000 + ₹25,000",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "All"
     ],
@@ -1442,19 +1288,15 @@
     "deadline": "2027-01-03",
     "prize": "₹20,000 + ₹10,000",
     "degrees": [
-      "All Degrees",
-      "B.Tech / B.E.",
-      "B.Sc / BCA"
+      "B.Tech / B.E."
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "4-6 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "beginner",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -1473,16 +1315,14 @@
     "deadline": "2027-01-05",
     "prize": "₹10,000 + ₹7,000",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "All"
     ],
@@ -1499,19 +1339,15 @@
     "deadline": "2027-01-05",
     "prize": "₹30,000",
     "degrees": [
-      "All Degrees",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "3-3 Members",
     "requiresResume": false,
-    "tags": [
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Postgraduate",
       "Undergraduate",
@@ -1530,17 +1366,16 @@
     "deadline": "2027-01-07",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "Solo",
     "requiresResume": true,
     "tags": [
       "free_entry",
-      "resume_required",
-      "no_ppt"
+      "resume_required"
     ],
     "skills": [
       "AI / ML",
@@ -1559,19 +1394,16 @@
     "deadline": "2027-01-08",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-6 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -1591,20 +1423,17 @@
     "deadline": "2027-01-16",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-3 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -1627,17 +1456,14 @@
     "deadline": "2027-01-16",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "HealthTech"
     ],
@@ -1654,21 +1480,43 @@
     "deadline": "2027-01-17",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
     "description": "36 hours. Goa, India."
+  },
+  {
+    "id": "devfolio-peakhacks-2027",
+    "title": "PeakHacks 2027",
+    "platform": "Devfolio",
+    "organizer": "PeakHacks 2027",
+    "url": "https://peakhacks-2027.devfolio.co",
+    "mode": "offline",
+    "city": "Hamirpur",
+    "deadline": "2027-01-17",
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "All Years",
+      "3rd Year"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Build for the Hills"
   },
   {
     "id": "devfolio-woc6",
@@ -1681,17 +1529,14 @@
     "deadline": "2027-01-19",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1708,7 +1553,7 @@
     "deadline": "2027-01-24",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years",
@@ -1716,10 +1561,7 @@
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1736,17 +1578,14 @@
     "deadline": "2027-01-24",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1763,17 +1602,14 @@
     "deadline": "2027-01-24",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1790,17 +1626,14 @@
     "deadline": "2027-01-30",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1817,19 +1650,16 @@
     "deadline": "2027-01-31",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-6 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -1849,16 +1679,15 @@
     "deadline": "2027-01-31",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "All"
@@ -1876,17 +1705,14 @@
     "deadline": "2027-01-31",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1903,7 +1729,7 @@
     "deadline": "2027-01-31",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years",
@@ -1911,10 +1737,7 @@
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1931,17 +1754,14 @@
     "deadline": "2027-02-05",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1958,17 +1778,14 @@
     "deadline": "2027-02-06",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -1985,17 +1802,14 @@
     "deadline": "2027-02-07",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -2012,17 +1826,14 @@
     "deadline": "2027-02-14",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -2039,17 +1850,14 @@
     "deadline": "2027-02-19",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -2066,16 +1874,15 @@
     "deadline": "2027-02-20",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees"
+      "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "All"
@@ -2093,20 +1900,17 @@
     "deadline": "2027-02-20",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-3 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -2129,19 +1933,16 @@
     "deadline": "2027-02-25",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "2-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -2161,20 +1962,17 @@
     "deadline": "2027-02-25",
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "All Degrees",
       "B.Tech / B.E.",
-      "B.Sc / BCA",
       "M.Tech / MCA",
       "MBA / Management"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-3 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
       "Engineering Students",
@@ -2196,17 +1994,14 @@
     "deadline": "2027-02-28",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -2223,17 +2018,14 @@
     "deadline": "2027-03-07",
     "prize": "Cash Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "Open Innovation"
     ],
@@ -2250,17 +2042,14 @@
     "deadline": "2027-03-30",
     "prize": "Prizes & Bounties",
     "degrees": [
-      "B.Sc / BCA"
+      "Check Eligibility"
     ],
     "years": [
       "All Years"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
+    "tags": [],
     "skills": [
       "IoT / Hardware"
     ],

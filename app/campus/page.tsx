@@ -32,10 +32,7 @@ interface TrackedHackInfo {
   deadline: string;
 }
 
-const DEFAULT_SUBJECTS: AttendanceSubject[] = [
-  { id: "sub-1", name: "Discrete Structures", attended: 16, total: 20, target: 75 },
-  { id: "sub-2", name: "Information Science Lab", attended: 11, total: 16, target: 75 },
-];
+const DEFAULT_SUBJECTS: AttendanceSubject[] = [];
 
 const DEFAULT_COURSES: GpaCourse[] = [
   { id: "c-1", name: "Core Subject 1", credits: 4, gradePoint: 9 },
@@ -49,8 +46,8 @@ export default function CampusSurvivalPage() {
   // 1. Attendance state
   const [subjects, setSubjects] = useState<AttendanceSubject[]>([]);
   const [subName, setSubName] = useState("");
-  const [subAttended, setSubAttended] = useState("15");
-  const [subTotal, setSubTotal] = useState("20");
+  const [subAttended, setSubAttended] = useState("0");
+  const [subTotal, setSubTotal] = useState("0");
   const [subTarget, setSubTarget] = useState("75");
 
   // 2. SGPA / CGPA state
@@ -336,13 +333,18 @@ export default function CampusSurvivalPage() {
           </form>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {subjects.length === 0 && (
+              <div className="md:col-span-2 rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
+                No subjects tracked yet. Add your first subject above to calculate safe skips and recovery classes.
+              </div>
+            )}
             {subjects.map((sub) => {
               const stats = calculateAttendanceStats(sub.attended, sub.total, sub.target);
               return (
                 <article
                   key={sub.id}
                   className={`rounded-2xl p-5 border space-y-4 ${
-                    stats.isSafe
+                    !stats.hasClasses || stats.isSafe
                       ? "bg-zinc-900/75 border-zinc-800"
                       : "bg-red-950/20 border-red-500/40"
                   }`}
@@ -357,13 +359,18 @@ export default function CampusSurvivalPage() {
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-2xl font-black font-mono ${
-                          stats.isSafe ? "text-emerald-400" : "text-red-400"
+                          !stats.hasClasses
+                            ? "text-zinc-400"
+                            : stats.isSafe
+                              ? "text-emerald-400"
+                              : "text-red-400"
                         }`}
                       >
-                        {stats.percent}%
+                        {stats.hasClasses ? `${stats.percent}%` : "—"}
                       </span>
                       <button
                         type="button"
+                        aria-label={`Remove ${sub.name}`}
                         onClick={() => removeSubject(sub.id)}
                         className="text-zinc-500 hover:text-red-400 cursor-pointer"
                       >
@@ -376,27 +383,47 @@ export default function CampusSurvivalPage() {
                   <div className="w-full h-2 rounded-full bg-zinc-950 overflow-hidden border border-zinc-800">
                     <div
                       className={`h-full transition-all ${
-                        stats.isSafe ? "bg-emerald-400" : "bg-red-400"
+                        !stats.hasClasses
+                          ? "bg-zinc-700"
+                          : stats.isSafe
+                            ? "bg-emerald-400"
+                            : "bg-red-400"
                       }`}
-                      style={{ width: `${Math.min(100, stats.percent)}%` }}
+                      style={{ width: `${stats.hasClasses ? Math.min(100, stats.percent) : 0}%` }}
                     />
                   </div>
 
                   {/* Safe-skip or recovery callout */}
                   <div
                     className={`p-3 rounded-xl text-xs font-medium flex items-center gap-2 ${
-                      stats.isSafe
-                        ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-300"
-                        : "bg-red-500/15 border border-red-500/30 text-red-200"
+                      !stats.hasClasses
+                        ? "bg-zinc-800/60 border border-zinc-700/60 text-zinc-300"
+                        : stats.isSafe
+                          ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-300"
+                          : "bg-red-500/15 border border-red-500/30 text-red-200"
                     }`}
                   >
-                    {stats.isSafe ? (
+                    {!stats.hasClasses ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-zinc-400" />
+                        <span>
+                          No classes logged yet. Tap <strong>+1 Present</strong> or <strong>+1 Missed</strong> once classes begin.
+                        </span>
+                      </>
+                    ) : stats.isSafe ? (
                       <>
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
                         <span>
                           {stats.canSkip > 0
                             ? `Safe cushion: You can skip the next ${stats.canSkip} class${stats.canSkip > 1 ? "es" : ""} and stay at or above ${sub.target}%.`
                             : `Right on the edge (${sub.target}%). Attend the next class to build a skip buffer.`}
+                        </span>
+                      </>
+                    ) : stats.mustAttend < 0 ? (
+                      <>
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                        <span>
+                          100% target cannot be recovered after a missed class. Lower your target or keep tracking attendance.
                         </span>
                       </>
                     ) : (

@@ -286,12 +286,12 @@ export default function RadarPage() {
         if (platformFilter !== "All Platforms" && ev.platform !== platformFilter) return false;
 
         if (degreeFilter !== "All Degrees") {
-          const degs = ev.degrees && ev.degrees.length ? ev.degrees : ["All Degrees"];
+          const degs = ev.degrees && ev.degrees.length ? ev.degrees : ["Check Eligibility"];
           if (!degs.includes("All Degrees") && !degs.includes(degreeFilter)) return false;
         }
 
         if (yearFilter !== "All Years") {
-          const yrs = ev.years && ev.years.length ? ev.years : ["All Years"];
+          const yrs = ev.years && ev.years.length ? ev.years : ["Check Eligibility"];
           if (!yrs.includes("All Years") && !yrs.includes(yearFilter)) return false;
         }
 
@@ -631,8 +631,8 @@ export default function RadarPage() {
 
                   {/* Eligibility Summary */}
                   <p className="text-[11px] text-zinc-500 mt-2">
-                    Degrees: {(ev.degrees || ["All Degrees"]).join(", ")} • Years:{" "}
-                    {(ev.years || ["All Years"]).join(", ")}
+                    Degrees: {(ev.degrees || ["Check Eligibility"]).join(", ")} • Years:{" "}
+                    {(ev.years || ["Check Eligibility"]).join(", ")}
                   </p>
 
                   {/* Quality Tags */}

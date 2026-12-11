@@ -220,9 +220,21 @@ export default function ResumeStudioPage() {
       }
 
       const rebuilt: FixedResume = data.fixedResume;
-      if (foundEmail || foundPhone) {
-        const parts = [foundEmail, foundPhone].filter(Boolean).join(" | ");
-        rebuilt.contactLine = `${parts} | github.com/yourusername`;
+      const foundGithub = resumeText.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[A-Za-z0-9_-]+/i)?.[0];
+      const foundLinkedin = resumeText.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9_-]+/i)?.[0];
+      const existingParts = (rebuilt.contactLine || "")
+        .split("|")
+        .map((s) => s.trim())
+        .filter((s) => s && !/redacted|yourusername|example\.com/i.test(s));
+
+      const mergedParts: string[] = [];
+      for (const item of [foundEmail, foundPhone, foundGithub, foundLinkedin, ...existingParts]) {
+        if (item && !mergedParts.some((entry) => entry.toLowerCase() === item.toLowerCase())) {
+          mergedParts.push(item);
+        }
+      }
+      if (mergedParts.length > 0) {
+        rebuilt.contactLine = mergedParts.join(" | ");
       }
       setFixedResume(rebuilt);
       setAfterScore(analyzeResumeLocally(resumeToPlainText(rebuilt)));
