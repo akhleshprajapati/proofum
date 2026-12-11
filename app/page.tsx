@@ -345,6 +345,83 @@ export default function DashboardHome() {
           </div>
         </section>
       )}
+
+      {/* Trust, Privacy & Open-Source Architecture */}
+      <section className="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-6 sm:p-7 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              Security &amp; Transparency
+            </span>
+            <h2 className="text-lg sm:text-xl font-bold text-white">
+              Built for Privacy, Speed, and Real Proof of Work
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
+              No hidden trackers, no mandatory sign-up wall, and clear boundaries between local browser
+              storage and opt-in AI processing.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href="/privacy"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition"
+            >
+              Privacy Policy
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition"
+            >
+              About &amp; Disclaimers
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-xl bg-zinc-950/75 border border-zinc-800/90 p-4 space-y-1.5">
+            <p className="font-bold text-zinc-100 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              Zero-Login Local Storage
+            </p>
+            <p className="text-zinc-400 leading-relaxed">
+              Campus logs, saved hackathons, and resume drafts stay inside your browser with
+              one-click JSON backup and instant local wipe.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-zinc-950/75 border border-zinc-800/90 p-4 space-y-1.5">
+            <p className="font-bold text-zinc-100 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              Server-Side AI Guardrails
+            </p>
+            <p className="text-zinc-400 leading-relaxed">
+              Opt-in AI routes enforce origin checks, 64 KB payload caps, and automated email/phone
+              redaction before calling NVIDIA NIM.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-zinc-950/75 border border-zinc-800/90 p-4 space-y-1.5">
+            <p className="font-bold text-zinc-100 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              Open-Source &amp; Auditable
+            </p>
+            <p className="text-zinc-400 leading-relaxed">
+              Every scraper tag rule, API handler, and PDF/OCR browser worker is public on{" "}
+              <a
+                href="https://github.com/akhleshprajapati/proofos"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 underline hover:text-emerald-300"
+              >
+                GitHub
+              </a>{" "}
+              for anyone to verify.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
