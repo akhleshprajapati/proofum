@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Trash2, Shield } from "lucide-react";
 
 export default function Footer() {
@@ -20,14 +21,32 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-zinc-800/80 mt-16 py-6 text-xs text-zinc-500 print:hidden">
-      <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <p className="flex items-start gap-2 max-w-2xl leading-relaxed">
-          <Shield className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-          <span>
-            <strong className="text-zinc-300">Local-First Privacy:</strong> All workspace data stays in your browser.
-            AI features scrub emails &amp; phone numbers before sending project/resume text to NVIDIA NIM.
-          </span>
-        </p>
+      <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="space-y-2 max-w-2xl">
+          <p className="flex items-start gap-2 leading-relaxed">
+            <Shield className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <span>
+              <strong className="text-zinc-300">Local-First Privacy:</strong> Workspace data stays in your browser.
+              Opt-in AI features scrub emails &amp; phone numbers before sending text to NVIDIA NIM (and public GitHub URLs to the GitHub API).
+            </span>
+          </p>
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-4 pl-6 text-zinc-400">
+            <Link href="/privacy" className="hover:text-emerald-400 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/about" className="hover:text-emerald-400 transition-colors">
+              About &amp; Disclaimers
+            </Link>
+            <a
+              href="https://github.com/akhleshprajapati/proofos"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-400 transition-colors"
+            >
+              GitHub Source
+            </a>
+          </nav>
+        </div>
 
         <button
           type="button"

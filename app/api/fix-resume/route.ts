@@ -12,22 +12,88 @@ const MODEL_PRIORITY = [
   "qwen/qwen3-next-80b-a3b-instruct",
 ];
 
+function asText(val: unknown, fallback = ""): string {
+  return typeof val === "string" && val.trim() ? val.trim() : fallback;
+}
+
+function asBullets(val: unknown, max = 6): string[] {
+  if (!Array.isArray(val)) return [];
+  return val
+    .filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    .map((item) => item.trim())
+    .slice(0, max);
+}
+
 function extractJsonObject(rawText: string): FixedResume | null {
   const withoutThinking = rawText.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
   const match = withoutThinking.match(/\{[\s\S]*\}/);
   if (!match) return null;
 
   try {
-    const parsed = JSON.parse(match[0]) as Partial<FixedResume>;
+    const parsed = JSON.parse(match[0]) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+
+    const skills = Array.isArray(parsed.skills)
+      ? parsed.skills
+          .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === "object"))
+          .map((s) => ({
+            category: asText(s.category, "Skills"),
+            items: Array.isArray(s.items)
+              ? s.items.filter((i): i is string => typeof i === "string" && i.trim().length > 0).join(", ")
+              : asText(s.items),
+          }))
+          .filter((s) => s.items.length > 0)
+          .slice(0, 10)
+      : [];
+
+    const projects = Array.isArray(parsed.projects)
+      ? parsed.projects
+          .filter((pr): pr is Record<string, unknown> => Boolean(pr && typeof pr === "object"))
+          .map((pr) => ({
+            name: asText(pr.name),
+            tech: asText(pr.tech),
+            link: asText(pr.link),
+            bullets: asBullets(pr.bullets, 6),
+          }))
+          .filter((pr) => pr.name.length > 0)
+          .slice(0, 8)
+      : [];
+
+    const experience = Array.isArray(parsed.experience)
+      ? parsed.experience
+          .filter((ex): ex is Record<string, unknown> => Boolean(ex && typeof ex === "object"))
+          .map((ex) => ({
+            role: asText(ex.role),
+            org: asText(ex.org),
+            period: asText(ex.period),
+            bullets: asBullets(ex.bullets, 6),
+          }))
+          .filter((ex) => ex.role.length > 0 || ex.org.length > 0)
+          .slice(0, 8)
+      : [];
+
+    const education = Array.isArray(parsed.education)
+      ? parsed.education
+          .filter((ed): ed is Record<string, unknown> => Boolean(ed && typeof ed === "object"))
+          .map((ed) => ({
+            degree: asText(ed.degree),
+            school: asText(ed.school),
+            period: asText(ed.period),
+            details: asText(ed.details),
+          }))
+          .filter((ed) => ed.degree.length > 0 || ed.school.length > 0)
+          .slice(0, 5)
+      : [];
+
     return {
-      fullName: parsed.fullName || "YOUR NAME",
-      headline: parsed.headline || "Student Developer",
-      contactLine: parsed.contactLine || "email@example.com | github.com/username",
-      summary: parsed.summary || "",
-      skills: Array.isArray(parsed.skills) ? parsed.skills : [],
-      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-      experience: Array.isArray(parsed.experience) ? parsed.experience : [],
-      education: Array.isArray(parsed.education) ? parsed.education : [],
+      fullName: asText(parsed.fullName, "YOUR NAME"),
+      headline: asText(parsed.headline, "Student Developer"),
+      contactLine: asText(parsed.contactLine, "email@example.com | github.com/username"),
+      summary: asText(parsed.summary),
+      skills,
+      projects,
+      experience,
+      education,
     };
   } catch {
     return null;

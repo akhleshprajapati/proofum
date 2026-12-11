@@ -417,13 +417,16 @@ export default function PrepHubPage() {
                     {/* 60s Countdown Controls */}
                     <div className="flex items-center gap-2">
                       <span
+                        role="timer"
+                        aria-live="polite"
+                        aria-atomic="true"
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-sm font-black border ${
                           timeLeft <= 15
                             ? "bg-red-500/15 border-red-500/40 text-red-300"
                             : "bg-zinc-950 border-zinc-800 text-emerald-400"
                         }`}
                       >
-                        <Timer className="w-4 h-4" />
+                        <Timer className="w-4 h-4" aria-hidden="true" />
                         00:{String(timeLeft).padStart(2, "0")}
                       </span>
                       <button

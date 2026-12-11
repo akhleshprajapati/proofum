@@ -647,6 +647,7 @@ export default function ResumeStudioPage() {
                 <input
                   ref={fileInputRef}
                   type="file"
+                  aria-label="Upload resume file (PDF, image, or text)"
                   accept=".pdf,.png,.jpg,.jpeg,.webp,.txt"
                   onChange={handleFileUpload}
                   className="hidden"

@@ -14,6 +14,8 @@ interface RepoContext {
   language: string;
   topics: string[];
   files: string[];
+  codePaths: string[];
+  manifestSnippet: string;
   readmeSnippet: string;
 }
 
@@ -29,12 +31,14 @@ function extractJson(rawText: string): unknown | null {
 }
 
 function parseGitHubUrl(url: string): { owner: string; repo: string } | null {
-  const match = url.trim().match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
+  const match = url.trim().match(/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
   if (!match) return null;
-  return {
-    owner: match[1],
-    repo: match[2].replace(/\.git$/i, ""),
-  };
+  const owner = match[1];
+  const repo = match[2].replace(/\.git$/i, "");
+  if (!repo || owner === "." || owner === ".." || repo === "." || repo === "..") {
+    return null;
+  }
+  return { owner, repo };
 }
 
 async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
@@ -50,21 +54,28 @@ async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
   };
 
   const base = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}`;
-  const repoRes = await fetch(base, { headers });
+  const repoRes = await fetchWithTimeout(base, { headers }, 10000);
 
   if (repoRes.status === 404) {
     throw new Error("Repository not found or private. Paste your project notes below instead.");
   }
   if (!repoRes.ok) {
+    console.error(`GitHub repo fetch failed (${repoRes.status}) for ${parsed.owner}/${parsed.repo}`);
     throw new Error("GitHub API rate limit or network error. Paste project notes manually.");
   }
 
   const repoData = await repoRes.json();
+  const defaultBranch = typeof repoData.default_branch === "string" ? repoData.default_branch : "main";
 
-  // Fetch root file list & README in parallel
-  const [contentsRes, readmeRes] = await Promise.all([
-    fetch(`${base}/contents`, { headers }).catch(() => null),
-    fetch(`${base}/readme`, { headers }).catch(() => null),
+  // Fetch root contents, README, and recursive source tree in parallel
+  const [contentsRes, readmeRes, treeRes] = await Promise.all([
+    fetchWithTimeout(`${base}/contents`, { headers }, 10000).catch(() => null),
+    fetchWithTimeout(`${base}/readme`, { headers }, 10000).catch(() => null),
+    fetchWithTimeout(
+      `${base}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`,
+      { headers },
+      10000
+    ).catch(() => null),
   ]);
 
   let files: string[] = [];
@@ -80,13 +91,63 @@ async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
     }
   }
 
+  let codePaths: string[] = [];
+  if (treeRes && treeRes.ok) {
+    const treeJson = await treeRes.json();
+    if (Array.isArray(treeJson?.tree)) {
+      const ignored = /^(node_modules|\.git|\.next|dist|build|coverage|__pycache__|\.venv|vendor)\//i;
+      codePaths = treeJson.tree
+        .filter(
+          (item: { path?: unknown; type?: unknown }) =>
+            item?.type === "blob" &&
+            typeof item?.path === "string" &&
+            !ignored.test(item.path)
+        )
+        .map((item: { path: string }) => item.path)
+        .slice(0, 40);
+    }
+  }
+
+  const manifestCandidates = [
+    "package.json",
+    "requirements.txt",
+    "pyproject.toml",
+    "Cargo.toml",
+    "go.mod",
+    "pom.xml",
+    "build.gradle",
+    "Dockerfile",
+  ];
+  const rootFileSet = new Set(files);
+  const foundManifests = manifestCandidates.filter((name) => rootFileSet.has(name)).slice(0, 2);
+
+  const manifestChunks: string[] = [];
+  if (foundManifests.length > 0) {
+    const manifestResponses = await Promise.all(
+      foundManifests.map((fileName) =>
+        fetchWithTimeout(`${base}/contents/${encodeURIComponent(fileName)}`, { headers }, 8000)
+          .then(async (res) => (res.ok ? { fileName, json: await res.json() } : null))
+          .catch(() => null)
+      )
+    );
+
+    for (const entry of manifestResponses) {
+      if (entry && typeof entry.json?.content === "string") {
+        const decoded = Buffer.from(entry.json.content, "base64")
+          .toString("utf-8")
+          .slice(0, 1500);
+        manifestChunks.push(`--- ${entry.fileName} ---\n${scrubPii(decoded)}`);
+      }
+    }
+  }
+
   let readmeSnippet = "";
   if (readmeRes && readmeRes.ok) {
     const readmeJson = await readmeRes.json();
     if (typeof readmeJson?.content === "string") {
-      readmeSnippet = Buffer.from(readmeJson.content, "base64")
-        .toString("utf-8")
-        .slice(0, 3500);
+      readmeSnippet = scrubPii(
+        Buffer.from(readmeJson.content, "base64").toString("utf-8").slice(0, 3500)
+      );
     }
   }
 
@@ -96,6 +157,8 @@ async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
     language: repoData.language || "Mixed",
     topics: Array.isArray(repoData.topics) ? repoData.topics : [],
     files,
+    codePaths,
+    manifestSnippet: manifestChunks.join("\n\n"),
     readmeSnippet: readmeSnippet || "No README found.",
   };
 }
@@ -164,7 +227,7 @@ export async function POST(request: Request) {
 
     if (action === "generate") {
       const repoUrl = typeof body?.repoUrl === "string" ? body.repoUrl.trim() : "";
-      const manualNotes = typeof body?.manualNotes === "string" ? body.manualNotes.trim() : "";
+      const manualNotes = typeof body?.manualNotes === "string" ? scrubPii(body.manualNotes.trim()) : "";
 
       let repoContext: RepoContext | null = null;
       if (repoUrl) {
@@ -184,6 +247,9 @@ Primary Language: ${repoContext.language}
 Description: ${repoContext.description}
 Topics: ${repoContext.topics.join(", ") || "None"}
 Root Files & Folders: ${repoContext.files.join(", ") || "Unavailable"}
+Nested Source Paths: ${repoContext.codePaths.join(", ") || "Unavailable"}
+Dependency / Config Manifests:
+${repoContext.manifestSnippet || "None detected"}
 README Excerpt:
 ${repoContext.readmeSnippet}
 Extra Student Notes:
@@ -224,15 +290,30 @@ Respond with ONLY a valid JSON object matching this exact schema:
               files: repoContext.files.slice(0, 12),
             }
           : null,
-        projectSummary: generated.projectSummary || "Project analyzed successfully.",
-        questions: Array.isArray(generated.questions) ? generated.questions : [],
+        projectSummary:
+          typeof generated?.projectSummary === "string" && generated.projectSummary.trim()
+            ? generated.projectSummary.trim()
+            : "Project analyzed successfully.",
+        questions: Array.isArray(generated?.questions)
+          ? generated.questions
+              .filter((q): q is Record<string, unknown> => Boolean(q && typeof q === "object"))
+              .map((q, idx) => ({
+                id: typeof q.id === "number" ? q.id : idx + 1,
+                category: typeof q.category === "string" && q.category.trim() ? q.category.trim() : "Architecture",
+                question: typeof q.question === "string" ? q.question.trim() : "",
+                whatGoodLooksLike:
+                  typeof q.whatGoodLooksLike === "string" ? q.whatGoodLooksLike.trim() : "",
+              }))
+              .filter((q) => q.question.length > 0)
+              .slice(0, 5)
+          : [],
       });
     }
 
     // Action: Grade a student's 60-second defense answer
-    const question = typeof body?.question === "string" ? body.question.trim() : "";
-    const answer = typeof body?.answer === "string" ? body.answer.trim() : "";
-    const projectSummary = typeof body?.projectSummary === "string" ? body.projectSummary : "";
+    const question = typeof body?.question === "string" ? scrubPii(body.question.trim()) : "";
+    const answer = typeof body?.answer === "string" ? scrubPii(body.answer.trim()) : "";
+    const projectSummary = typeof body?.projectSummary === "string" ? scrubPii(body.projectSummary.trim()) : "";
 
     if (!question || answer.length < 15) {
       return NextResponse.json(
@@ -254,10 +335,29 @@ Respond with ONLY a valid JSON object:
   "modelAnswer": "A crisp 3-4 sentence senior-level defense answer they can practice."
 }`;
 
-    const grade = await callNvidiaJson(
+    const rawGrade = (await callNvidiaJson(
       gradeSystem,
       `Project Context: ${projectSummary}\nQuestion Asked: ${question}\nStudent's Timed Defense Answer: ${answer}`
-    );
+    )) as Record<string, unknown>;
+
+    const numScore = Number(rawGrade?.score);
+    const grade = {
+      score: Number.isFinite(numScore) ? Math.max(0, Math.min(100, Math.round(numScore))) : 0,
+      verdict:
+        typeof rawGrade?.verdict === "string" && rawGrade.verdict.trim()
+          ? rawGrade.verdict.trim()
+          : "Needs Sharper Depth",
+      strengths: Array.isArray(rawGrade?.strengths)
+        ? rawGrade.strengths.filter((s): s is string => typeof s === "string" && s.trim().length > 0).slice(0, 5)
+        : [],
+      gaps: Array.isArray(rawGrade?.gaps)
+        ? rawGrade.gaps.filter((g): g is string => typeof g === "string" && g.trim().length > 0).slice(0, 5)
+        : [],
+      modelAnswer:
+        typeof rawGrade?.modelAnswer === "string" && rawGrade.modelAnswer.trim()
+          ? rawGrade.modelAnswer.trim()
+          : "Explain your core design choice, the main trade-off you accepted, and how you tested an edge case.",
+    };
 
     return NextResponse.json({ grade });
   } catch (error) {

@@ -26,7 +26,34 @@ function extractJsonObject(rawText: string): AiFeedback | null {
   if (!match) return null;
 
   try {
-    return JSON.parse(match[0]) as AiFeedback;
+    const parsed = JSON.parse(match[0]) as Record<string, unknown>;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+
+    const roastOneLiner =
+      typeof parsed.roastOneLiner === "string" && parsed.roastOneLiner.trim()
+        ? parsed.roastOneLiner.trim()
+        : "Your resume needs sharper impact metrics and tighter technical proof.";
+
+    const redFlags = Array.isArray(parsed.redFlags)
+      ? parsed.redFlags
+          .filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+          .map((item) => item.trim())
+          .slice(0, 8)
+      : [];
+
+    const rewrites = Array.isArray(parsed.rewrites)
+      ? parsed.rewrites
+          .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
+          .map((item) => ({
+            before: typeof item.before === "string" ? item.before.trim() : "",
+            after: typeof item.after === "string" ? item.after.trim() : "",
+            why: typeof item.why === "string" ? item.why.trim() : "",
+          }))
+          .filter((item) => item.before.length > 0 && item.after.length > 0)
+          .slice(0, 6)
+      : [];
+
+    return { roastOneLiner, redFlags, rewrites };
   } catch {
     return null;
   }
