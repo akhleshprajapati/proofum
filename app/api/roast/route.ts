@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, fetchWithTimeout } from "@/lib/api-guard";
+
+export const maxDuration = 60;
 import { analyzeResumeLocally, anonymizeResumeText } from "@/lib/slop-scorer";
 
 interface AiFeedback {
@@ -30,6 +33,13 @@ function extractJsonObject(rawText: string): AiFeedback | null {
 }
 
 export async function POST(request: Request) {
+  const rl = checkRateLimit(request);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: `Rate limit reached. Try again in ${rl.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
   try {
     const body = await request.json();
     const resumeText = typeof body?.resumeText === "string" ? body.resumeText.trim() : "";
@@ -57,7 +67,7 @@ export async function POST(request: Request) {
     let usedModel = "";
 
     for (const model of MODEL_PRIORITY) {
-      const nvidiaResponse = await fetch(
+      const nvidiaResponse = await fetchWithTimeout(
         "https://integrate.api.nvidia.com/v1/chat/completions",
         {
           method: "POST",

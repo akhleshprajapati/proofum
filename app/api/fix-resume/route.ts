@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, fetchWithTimeout } from "@/lib/api-guard";
+
+export const maxDuration = 60;
 import { anonymizeResumeText } from "@/lib/slop-scorer";
 import type { FixedResume, TailorTarget } from "@/lib/resume-helpers";
 
@@ -32,6 +35,13 @@ function extractJsonObject(rawText: string): FixedResume | null {
 }
 
 export async function POST(request: Request) {
+  const rl = checkRateLimit(request);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: `Rate limit reached. Try again in ${rl.retryAfterSec}s.` },
+      { status: 429 }
+    );
+  }
   try {
     const body = await request.json();
     const resumeText = typeof body?.resumeText === "string" ? body.resumeText.trim() : "";
@@ -71,7 +81,7 @@ TAILORING RULES:
     let fixedResume: FixedResume | null = null;
 
     for (const model of MODEL_PRIORITY) {
-      const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+      const response = await fetchWithTimeout("https://integrate.api.nvidia.com/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

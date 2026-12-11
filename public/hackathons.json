@@ -584,33 +584,6 @@
     "description": "Hosted by HETIC. Themes: Low/No Code, Machine Learning/AI, Productivity."
   },
   {
-    "id": "devfolio-hackfinity27",
-    "title": "Hackfinity27",
-    "platform": "Devfolio",
-    "organizer": "Hackfinity27",
-    "url": "https://hackfinity27.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "B.Sc / BCA"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Limitless mind and endless ideas"
-  },
-  {
     "id": "devfolio-hacknorth",
     "title": "HackNorth: Polar Edition",
     "platform": "Devfolio",
@@ -636,6 +609,33 @@
       "Open Innovation"
     ],
     "description": "24 hours. One last build before the year ends."
+  },
+  {
+    "id": "devfolio-hackfinity27",
+    "title": "Hackfinity27",
+    "platform": "Devfolio",
+    "organizer": "Hackfinity27",
+    "url": "https://hackfinity27.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-18",
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "B.Sc / BCA"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Limitless mind and endless ideas"
   },
   {
     "id": "unstop-1844967",
@@ -958,7 +958,7 @@
     "years": [
       "All Years"
     ],
-    "teamSize": "2-5 Members",
+    "teamSize": "2-4 Members",
     "requiresResume": false,
     "tags": [
       "free_entry",
@@ -1149,40 +1149,6 @@
       "HealthTech"
     ],
     "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Ni). Themes: HealthTech."
-  },
-  {
-    "id": "unstop-1847820",
-    "title": "MeetAndHack Hackathon",
-    "platform": "Unstop",
-    "organizer": "BuildX",
-    "url": "https://unstop.com/hackathons/meetandhack-hackathon-buildx-1847820",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-28",
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "All Degrees",
-      "B.Tech / B.E.",
-      "B.Sc / BCA",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management"
-    ],
-    "description": "Organized by BuildX. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
     "id": "devpost-31468",
@@ -1403,8 +1369,45 @@
     "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
   },
   {
+    "id": "unstop-1854332",
+    "title": "CodeSpark India 2027 – National-Level Hackathon",
+    "platform": "Unstop",
+    "organizer": "Kakaraparti Bhavanarayana (KBN) College, Kothapet, Vijayawada",
+    "url": "https://unstop.com/hackathons/codespark-india-2027-national-level-hackathon-kakaraparti-bhavanarayana-kbn-college-kothapet-vijayawada-1854332",
+    "mode": "offline",
+    "city": "Vijayawada",
+    "deadline": "2027-01-02",
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "All Degrees",
+      "B.Tech / B.E.",
+      "B.Sc / BCA",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "All Years",
+      "3rd Year"
+    ],
+    "teamSize": "1-3 Members",
+    "requiresResume": false,
+    "tags": [
+      "beginner",
+      "no_ppt"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
+    ],
+    "description": "Organized by Kakaraparti Bhavanarayana (KBN) College, Kothapet, Vijayawada. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+  },
+  {
     "id": "unstop-1833928",
-    "title": "RAGNATHON – Hackathon",
+    "title": "Hackathon - RAGNATHON",
     "platform": "Unstop",
     "organizer": "Avantika University",
     "url": "https://unstop.com/hackathons/ragnathon-hackathon-vision-beyond-tommorow-avantika-university-1833928",

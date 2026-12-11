@@ -752,7 +752,7 @@ export default function RadarPage() {
                     </button>
 
                     <a
-                      href={ev.url}
+                      href={/^https?:\/\//i.test(ev.url) ? ev.url : "#"}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-emerald-300 transition"

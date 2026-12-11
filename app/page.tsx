@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Radar,
@@ -11,7 +11,16 @@ import {
   ShieldCheck,
   Clock,
   CheckCircle2,
+  Download,
+  Upload,
 } from "lucide-react";
+import {
+  type AttendanceSubject,
+  calculateAttendanceStats,
+  exportWorkspaceBackup,
+  importWorkspaceBackup,
+} from "@/lib/campus-helpers";
+import { PREP_TRACKS } from "@/lib/prep-sheets";
 
 interface HackathonSummary {
   id: string;
@@ -26,93 +35,194 @@ export default function DashboardHome() {
     (HackathonSummary & { stage: string })[]
   >([]);
   const [vaultCount, setVaultCount] = useState(0);
+  const [prepPercent, setPrepPercent] = useState(0);
+  const [attendanceAlerts, setAttendanceAlerts] = useState(0);
+  const [backupMessage, setBackupMessage] = useState("");
+  const importRef = useRef<HTMLInputElement>(null);
+
+  async function loadDashboard() {
+    try {
+      // 1. Resume Vault
+      const rawVault = localStorage.getItem("proofos_resume_vault");
+      if (rawVault) {
+        const parsed = JSON.parse(rawVault);
+        setVaultCount(Array.isArray(parsed) ? parsed.length : 0);
+      } else if (localStorage.getItem("proofos_latest_resume")) {
+        setVaultCount(1);
+      } else {
+        setVaultCount(0);
+      }
+
+      // 2. Prep Sheet Progress
+      const totalPrep = PREP_TRACKS.reduce((acc, t) => acc + t.items.length, 0);
+      const prepRaw = localStorage.getItem("proofos_prep_progress");
+      if (prepRaw && totalPrep > 0) {
+        const done = Object.values(JSON.parse(prepRaw) as Record<string, boolean>).filter(Boolean).length;
+        setPrepPercent(Math.round((done / totalPrep) * 100));
+      } else {
+        setPrepPercent(0);
+      }
+
+      // 3. Attendance Risk Count
+      const attRaw = localStorage.getItem("proofos_campus_attendance");
+      if (attRaw) {
+        const subs: AttendanceSubject[] = JSON.parse(attRaw);
+        const risky = subs.filter(
+          (s) => !calculateAttendanceStats(s.attended, s.total, s.target).isSafe
+        ).length;
+        setAttendanceAlerts(risky);
+      } else {
+        setAttendanceAlerts(0);
+      }
+
+      // 4. Tracked Hackathons
+      const stored = localStorage.getItem("proofos_saved_hackathons");
+      if (!stored) {
+        setTrackedEvents([]);
+        return;
+      }
+      const map: Record<string, string> = JSON.parse(stored);
+      if (Object.keys(map).length === 0) {
+        setTrackedEvents([]);
+        return;
+      }
+
+      const customRaw = localStorage.getItem("proofos_custom_hackathons");
+      const customList: HackathonSummary[] = customRaw ? JSON.parse(customRaw) : [];
+      const res = await fetch("/hackathons.json");
+      const liveList: HackathonSummary[] = res.ok ? await res.json() : [];
+
+      const combined = [...customList, ...liveList];
+      setTrackedEvents(
+        combined
+          .filter((ev) => map[ev.id])
+          .map((ev) => ({ ...ev, stage: map[ev.id] }))
+      );
+    } catch (err) {
+      console.error("Dashboard load error:", err);
+    }
+  }
 
   useEffect(() => {
-    async function loadDashboard() {
-      try {
-        const rawVault = localStorage.getItem("proofos_resume_vault");
-        if (rawVault) {
-          const parsed = JSON.parse(rawVault);
-          setVaultCount(Array.isArray(parsed) ? parsed.length : 0);
-        } else if (localStorage.getItem("proofos_latest_resume")) {
-          setVaultCount(1);
-        }
-
-        const stored = localStorage.getItem("proofos_saved_hackathons");
-        if (!stored) return;
-        const map: Record<string, string> = JSON.parse(stored);
-        if (Object.keys(map).length === 0) return;
-
-        const customRaw = localStorage.getItem("proofos_custom_hackathons");
-        const customList: HackathonSummary[] = customRaw ? JSON.parse(customRaw) : [];
-
-        const res = await fetch("/hackathons.json");
-        const liveList: HackathonSummary[] = res.ok ? await res.json() : [];
-
-        const combined = [...customList, ...liveList];
-        const matched = combined
-          .filter((ev) => map[ev.id])
-          .map((ev) => ({ ...ev, stage: map[ev.id] }));
-        setTrackedEvents(matched);
-      } catch (err) {
-        console.error("Dashboard load error:", err);
-      }
-    }
     loadDashboard();
   }, []);
 
+  async function handleImportFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const count = await importWorkspaceBackup(file);
+      setBackupMessage(`Restored ${count} workspace sections successfully!`);
+      await loadDashboard();
+    } catch (err) {
+      setBackupMessage(err instanceof Error ? err.message : "Failed to import backup.");
+    } finally {
+      if (importRef.current) importRef.current.value = "";
+      setTimeout(() => setBackupMessage(""), 4000);
+    }
+  }
+
   return (
     <main className="max-w-6xl mx-auto px-4 py-12">
-      <section className="max-w-3xl mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-4">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          Zero Login • Local-First Browser Storage • Built for Student Builders
+      {/* Hero + Backup Toolbar */}
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            Zero Login • Local-First Browser OS • 100% Free
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            One workspace to find hackathons,{" "}
+            <span className="bg-gradient-to-r from-violet-400 to-emerald-400 bg-clip-text text-transparent">
+              prove your work, and win.
+            </span>
+          </h1>
+          <p className="text-zinc-400 text-base mt-3">
+            Live quality-filtered hackathons, anti-slop ATS resume tailoring, 60-second GitHub repo defense drills, and semester survival calculators.
+          </p>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          One workspace to find hackathons,{" "}
-          <span className="bg-gradient-to-r from-violet-400 to-emerald-400 bg-clip-text text-transparent">
-            prove your work, and win.
-          </span>
-        </h1>
-        <p className="text-zinc-400 text-base sm:text-lg mt-4">
-          Stop juggling six tabs. Discover live quality-filtered hackathons, tailor
-          anti-slop ATS resumes for any event, defend your GitHub repos, and track campus life.
-        </p>
+
+        {/* 1-Click JSON Backup & Restore */}
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={importRef}
+            type="file"
+            accept=".json"
+            onChange={handleImportFile}
+            className="hidden"
+          />
+          <button
+            type="button"
+            onClick={() => {
+              exportWorkspaceBackup();
+              setBackupMessage("Workspace backup downloaded (.json)!");
+              setTimeout(() => setBackupMessage(""), 3500);
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5 text-emerald-400" />
+            Export Backup
+          </button>
+          <button
+            type="button"
+            onClick={() => importRef.current?.click()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 cursor-pointer"
+          >
+            <Upload className="w-3.5 h-3.5 text-violet-400" />
+            Restore JSON
+          </button>
+        </div>
       </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+      {backupMessage && (
+        <div className="mb-6 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+          {backupMessage}
+        </div>
+      )}
+
+      {/* 4 Live Status Cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
         <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
           <p className="text-xs uppercase tracking-wider text-zinc-400">Tracked Hackathons</p>
           <p className="text-3xl font-black text-emerald-400 mt-1">{trackedEvents.length}</p>
           <Link href="/radar" className="text-xs text-violet-300 hover:underline mt-2 inline-block">
-            Browse Live Radar →
+            Open Live Radar →
           </Link>
         </div>
 
         <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-400">Browser Resume Vault</p>
+          <p className="text-xs uppercase tracking-wider text-zinc-400">Resume Vault</p>
+          <p className="text-3xl font-black text-violet-400 mt-1">{vaultCount}</p>
+          <Link href="/resume" className="text-xs text-emerald-300 hover:underline mt-2 inline-block">
+            {vaultCount > 0 ? "Manage ATS Versions →" : "Build First ATS Resume →"}
+          </Link>
+        </div>
+
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
+          <p className="text-xs uppercase tracking-wider text-zinc-400">Prep Sheet Progress</p>
+          <p className="text-3xl font-black text-white mt-1">{prepPercent}%</p>
+          <Link href="/prep" className="text-xs text-violet-300 hover:underline mt-2 inline-block">
+            Launch Repo Griller →
+          </Link>
+        </div>
+
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
+          <p className="text-xs uppercase tracking-wider text-zinc-400">Attendance Status</p>
           <p className="text-lg font-bold text-white mt-2 flex items-center gap-2">
             <CheckCircle2
-              className={`w-5 h-5 ${vaultCount > 0 ? "text-emerald-400" : "text-zinc-600"}`}
+              className={`w-5 h-5 ${attendanceAlerts === 0 ? "text-emerald-400" : "text-red-400"}`}
             />
-            {vaultCount > 0
-              ? `${vaultCount} Saved ATS Version${vaultCount > 1 ? "s" : ""}`
-              : "No Saved Resume Yet"}
+            {attendanceAlerts === 0
+              ? "All Subjects Safe"
+              : `${attendanceAlerts} Subject${attendanceAlerts > 1 ? "s" : ""} At Risk`}
           </p>
-          <Link href="/resume" className="text-xs text-violet-300 hover:underline mt-2 inline-block">
-            Open Resume Studio →
+          <Link href="/campus" className="text-xs text-emerald-300 hover:underline mt-2 inline-block">
+            Open Campus Kit →
           </Link>
-        </div>
-
-        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-400">Next Modules (M3)</p>
-          <p className="text-lg font-bold text-white mt-2">Repo Griller + Campus Kit</p>
-          <p className="text-xs text-zinc-400 mt-1">
-            60-sec GitHub defense &amp; safe-skip calculator
-          </p>
         </div>
       </section>
 
+      {/* 4 Live Core Pillars */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
         <Link
           href="/radar"
@@ -130,8 +240,7 @@ export default function DashboardHome() {
             Smart Hackathon Radar
           </h2>
           <p className="text-sm text-zinc-400 mt-1.5">
-            Filter live events by city, degree, study year, resume screening, and skill match.
-            Includes War Room notes, `.ics` calendar export, and 1-click resume tailoring.
+            Filter live hackathons by city, degree, study year, resume screening, and skill match. Includes War Room notes, `.ics` export, and 1-click resume tailoring.
           </p>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 mt-4">
             Open Radar <ArrowRight className="w-3.5 h-3.5" />
@@ -154,8 +263,7 @@ export default function DashboardHome() {
             Anti-Slop Resume Studio
           </h2>
           <p className="text-sm text-zinc-400 mt-1.5">
-            Upload PDF/photos, roast clichés, tailor resumes for specific hackathons or JDs,
-            download scorecards, and save multiple versions locally.
+            PDF &amp; photo OCR extraction, AI-slop roaster, hackathon/JD tailoring, before-vs-after PNG scorecards, multi-version vault, and vector ATS PDF export.
           </p>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 mt-4">
             Open Resume Studio <ArrowRight className="w-3.5 h-3.5" />
@@ -164,43 +272,52 @@ export default function DashboardHome() {
 
         <Link
           href="/prep"
-          className="group bg-zinc-900/50 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-6 transition"
+          className="group bg-zinc-900/75 border border-zinc-800 hover:border-violet-400/50 rounded-2xl p-6 transition"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="p-2.5 rounded-xl bg-zinc-800 text-zinc-300">
+            <span className="p-2.5 rounded-xl bg-violet-500/15 text-violet-300">
               <Terminal className="w-5 h-5" />
             </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-semibold">
-              Milestone 3
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
+              Live
             </span>
           </div>
-          <h2 className="text-xl font-bold text-zinc-200">Prep Hub &amp; Repo Griller</h2>
+          <h2 className="text-xl font-bold text-white group-hover:text-violet-300 transition">
+            Prep Hub &amp; Repo Griller
+          </h2>
           <p className="text-sm text-zinc-400 mt-1.5">
-            60-second GitHub project cross-examination, AI Hackathon Judge Simulator,
-            and structured DSA/Core CS sheets.
+            Live GitHub repo inspection, 60-second Senior Interviewer &amp; Hackathon Judge defense drills with AI grading, plus high-ROI DSA and Core CS checklists.
           </p>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 mt-4">
+            Open Prep Hub <ArrowRight className="w-3.5 h-3.5" />
+          </span>
         </Link>
 
         <Link
           href="/campus"
-          className="group bg-zinc-900/50 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-6 transition"
+          className="group bg-zinc-900/75 border border-zinc-800 hover:border-emerald-400/50 rounded-2xl p-6 transition"
         >
           <div className="flex items-center justify-between mb-3">
-            <span className="p-2.5 rounded-xl bg-zinc-800 text-zinc-300">
+            <span className="p-2.5 rounded-xl bg-emerald-400/15 text-emerald-300">
               <GraduationCap className="w-5 h-5" />
             </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-semibold">
-              Milestone 3
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
+              Live
             </span>
           </div>
-          <h2 className="text-xl font-bold text-zinc-200">Campus Survival Kit</h2>
+          <h2 className="text-xl font-bold text-white group-hover:text-emerald-300 transition">
+            Campus Survival Kit
+          </h2>
           <p className="text-sm text-zinc-400 mt-1.5">
-            Attendance safe-skip calculator, SGPA/CGPA predictor, exam collision alerts,
-            and the Student Freebies Vault.
+            Attendance safe-skip calculator, SGPA/CGPA predictor, automatic exam-vs-hackathon collision warnings, and verified Student Freebies Vault.
           </p>
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 mt-4">
+            Open Campus Kit <ArrowRight className="w-3.5 h-3.5" />
+          </span>
         </Link>
       </section>
 
+      {/* Tracked Hackathons Quick List */}
       {trackedEvents.length > 0 && (
         <section className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6">
           <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
