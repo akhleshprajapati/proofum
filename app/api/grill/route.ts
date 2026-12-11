@@ -4,8 +4,8 @@ import { checkOrigin, checkRateLimit, fetchWithTimeout, readJsonBody, scrubPii }
 export const maxDuration = 60;
 
 const MODEL_PRIORITY = [
-  "nvidia/nemotron-3-ultra-550b-a55b",
   "qwen/qwen3-next-80b-a3b-instruct",
+  "nvidia/nemotron-3-ultra-550b-a55b",
 ];
 
 interface RepoContext {
@@ -104,7 +104,7 @@ async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
             !ignored.test(item.path)
         )
         .map((item: { path: string }) => item.path)
-        .slice(0, 40);
+        .slice(0, 25);
     }
   }
 
@@ -146,7 +146,7 @@ async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
     const readmeJson = await readmeRes.json();
     if (typeof readmeJson?.content === "string") {
       readmeSnippet = scrubPii(
-        Buffer.from(readmeJson.content, "base64").toString("utf-8").slice(0, 3500)
+        Buffer.from(readmeJson.content, "base64").toString("utf-8").slice(0, 2200)
       );
     }
   }
@@ -166,42 +166,50 @@ async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
 async function callNvidiaJson(systemPrompt: string, userPrompt: string) {
   const apiKey = process.env.NVIDIA_API_KEY;
   if (!apiKey) {
-    throw new Error("NVIDIA_API_KEY is missing in .env.local.");
+    throw new Error("NVIDIA_API_KEY is missing in environment variables.");
   }
 
   for (const model of MODEL_PRIORITY) {
-    const res = await fetchWithTimeout("https://integrate.api.nvidia.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.4,
-        max_tokens: 1500,
-        chat_template_kwargs: { enable_thinking: false },
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: userPrompt },
-        ],
-      }),
-    });
+    try {
+      const res = await fetchWithTimeout(
+        "https://integrate.api.nvidia.com/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            max_tokens: 1800,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt },
+            ],
+          }),
+        },
+        25000
+      );
 
-    if (!res.ok) {
-      console.error(`Griller NIM error (${model}):`, await res.text());
-      continue;
-    }
+      if (!res.ok) {
+        console.error(`Repo Griller NVIDIA error (${model}, ${res.status}):`, await res.text());
+        continue;
+      }
 
-    const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content;
-    if (typeof raw === "string") {
-      const parsed = extractJson(raw);
+      const data = await res.json();
+      const content = data?.choices?.[0]?.message?.content;
+      if (typeof content !== "string") continue;
+
+      const parsed = extractJson(content);
       if (parsed) return parsed;
+    } catch (err) {
+      console.error(`Repo Griller request failed (${model}):`, err instanceof Error ? err.message : err);
+      continue;
     }
   }
 
-  throw new Error("NVIDIA NIM models were busy. Try again in a moment.");
+  throw new Error("AI model timed out or was busy. Please try again in a moment.");
 }
 
 export async function POST(request: Request) {
