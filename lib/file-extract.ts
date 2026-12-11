@@ -44,7 +44,7 @@ async function extractFromPdf(
   let pdfjsLib: typeof import("pdfjs-dist");
   try {
     pdfjsLib = await import("pdfjs-dist");
-    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
   } catch {
     throw new Error("Could not load the PDF reader in your browser. Check your connection or paste your resume text.");
   }
@@ -87,7 +87,7 @@ async function extractFromPdf(
       : "Scanned PDF detected — running browser OCR on page 1..."
   );
   const firstPage = await pdf.getPage(1);
-  const viewport = firstPage.getViewport({ scale: 2 });
+  const viewport = firstPage.getViewport({ scale: 1.5 });
   const canvas = document.createElement("canvas");
   canvas.width = viewport.width;
   canvas.height = viewport.height;
