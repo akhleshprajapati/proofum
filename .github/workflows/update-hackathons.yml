@@ -1,0 +1,36 @@
+name: Update Live Hackathons Feed
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-hackathons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live hackathons
+        run: python3 scripts/fetch_hackathons.py
+
+      - name: Commit updated feed if changed
+        run: |
+          git config user.name "proofos-bot"
+          git config user.email "bot@proofos.local"
+          git add public/hackathons.json public/radar-meta.json
+          if git diff --staged --quiet; then
+            echo "No new hackathon changes to commit."
+          else
+            git commit -m "chore: auto-refresh live hackathon feed"
+            git push
+          fi

@@ -1,31 +1,8 @@
 import { NextResponse } from "next/server";
 import { anonymizeResumeText } from "@/lib/slop-scorer";
+import type { FixedResume, TailorTarget } from "@/lib/resume-helpers";
 
-export interface FixedResume {
-  fullName: string;
-  headline: string;
-  contactLine: string;
-  summary: string;
-  skills: { category: string; items: string }[];
-  projects: {
-    name: string;
-    tech: string;
-    link: string;
-    bullets: string[];
-  }[];
-  experience: {
-    role: string;
-    org: string;
-    period: string;
-    bullets: string[];
-  }[];
-  education: {
-    degree: string;
-    school: string;
-    period: string;
-    details: string;
-  }[];
-}
+export type { FixedResume };
 
 const MODEL_PRIORITY = [
   "nvidia/nemotron-3-ultra-550b-a55b",
@@ -38,7 +15,17 @@ function extractJsonObject(rawText: string): FixedResume | null {
   if (!match) return null;
 
   try {
-    return JSON.parse(match[0]) as FixedResume;
+    const parsed = JSON.parse(match[0]) as Partial<FixedResume>;
+    return {
+      fullName: parsed.fullName || "YOUR NAME",
+      headline: parsed.headline || "Student Developer",
+      contactLine: parsed.contactLine || "email@example.com | github.com/username",
+      summary: parsed.summary || "",
+      skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+      projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+      experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+      education: Array.isArray(parsed.education) ? parsed.education : [],
+    };
   } catch {
     return null;
   }
@@ -49,6 +36,10 @@ export async function POST(request: Request) {
     const body = await request.json();
     const resumeText = typeof body?.resumeText === "string" ? body.resumeText.trim() : "";
     const redFlags = Array.isArray(body?.redFlags) ? body.redFlags.join("; ") : "";
+    const tailorTarget: TailorTarget | null =
+      body?.tailorTarget && typeof body.tailorTarget.title === "string"
+        ? body.tailorTarget
+        : null;
 
     if (resumeText.length < 40) {
       return NextResponse.json(
@@ -66,6 +57,17 @@ export async function POST(request: Request) {
     }
 
     const safeText = anonymizeResumeText(resumeText).slice(0, 5000);
+    const tailoringInstructions = tailorTarget?.title
+      ? `\nTARGET TAILORING CONTEXT (${tailorTarget.source.toUpperCase()}):
+- Target Title: ${tailorTarget.title}
+- Target Skills/Tech: ${tailorTarget.skills.join(", ") || "Not specified"}
+- Target Requirements / Theme: ${tailorTarget.description.slice(0, 1200) || "General screening"}
+TAILORING RULES:
+- Reorder projects and skill categories so the ones closest to "${tailorTarget.title}" appear FIRST.
+- Adapt the headline and 2-sentence summary specifically for this ${tailorTarget.source} screening.
+- Emphasize genuine matching work from the original resume; NEVER fabricate skills or projects the student does not have.\n`
+      : "";
+
     let fixedResume: FixedResume | null = null;
 
     for (const model of MODEL_PRIORITY) {
@@ -87,13 +89,13 @@ export async function POST(request: Request) {
 Rules:
 1. Eliminate ALL AI buzzwords (spearheaded, orchestrated, leveraged, robust, seamless, cutting-edge, dynamic, passionate, synergy).
 2. Rewrite every bullet using concrete engineering verbs (Built, Reduced, Designed, Automated, Deployed, Debugged).
-3. NEVER invent fake metrics. If a bullet lacks a number, insert a clear placeholder like [ADD METRIC: e.g., 35% faster load] so the student fills in real data.
+3. NEVER invent fake metrics or fake skills. If a bullet lacks a number, insert a clear placeholder like [ADD METRIC: e.g., 35% faster load].
 4. Preserve only truthful projects, roles, and skills present in the original resume.
 5. Respond with ONLY a valid JSON object matching this exact schema:
 {
   "fullName": "Student Name (or YOUR NAME if missing)",
-  "headline": "Short concrete role focus (e.g., B.Sc. Information Science | Embedded & Full-Stack Builder)",
-  "contactLine": "email@example.com | +91 XXXXX XXXXX | github.com/username | City",
+  "headline": "Short concrete role focus",
+  "contactLine": "email@example.com | +91 XXXXX XXXXX | github.com/username",
   "summary": "2 crisp, buzzword-free sentences focused on what they actually build.",
   "skills": [{ "category": "Languages", "items": "Python, TypeScript, C++" }],
   "projects": [
@@ -124,7 +126,7 @@ Rules:
             },
             {
               role: "user",
-              content: `Rebuild this resume into a clean Anti-Slop ATS JSON.\nRed flags to fix: ${redFlags || "Generic fluff and missing metrics"}\n\nOriginal anonymized resume:\n${safeText}`,
+              content: `Rebuild this resume into a clean Anti-Slop ATS JSON.\nRed flags to fix: ${redFlags || "Generic fluff and missing metrics"}${tailoringInstructions}\nOriginal anonymized resume:\n${safeText}`,
             },
           ],
         }),

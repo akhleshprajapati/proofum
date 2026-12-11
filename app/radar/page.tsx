@@ -1,0 +1,980 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  Radar,
+  Search,
+  MapPin,
+  Clock,
+  Trophy,
+  ExternalLink,
+  Bookmark,
+  BookmarkCheck,
+  Filter,
+  CalendarPlus,
+  Plus,
+  X,
+  Sparkles,
+  Users,
+  GraduationCap,
+  ClipboardList,
+  FileText,
+  Trash2,
+  CheckSquare,
+  Square,
+  SlidersHorizontal,
+} from "lucide-react";
+import {
+  type HackathonEvent,
+  type RadarMeta,
+  type WarRoomNote,
+  DEFAULT_WAR_ROOM,
+  computeSkillMatch,
+  getDaysLeft,
+  downloadHackathonIcs,
+} from "@/lib/radar-helpers";
+import {
+  type FixedResume,
+  type TailorTarget,
+  extractSkillTokens,
+} from "@/lib/resume-helpers";
+
+type TrackStatus = "saved" | "prepping" | "submitted";
+
+const TAG_LABELS: Record<string, string> = {
+  free_entry: "Free Entry",
+  resume_required: "Resume Screening",
+  no_ppt: "No PPT Round",
+  ppi_hiring: "Hiring / PPI",
+  beginner: "Beginner Friendly",
+  travel_covered: "Travel / Food",
+};
+
+const DEGREE_OPTIONS = [
+  "All Degrees",
+  "B.Tech / B.E.",
+  "B.Sc / BCA",
+  "M.Tech / MCA",
+  "MBA / Management",
+  "High School",
+];
+
+const YEAR_OPTIONS = [
+  "All Years",
+  "1st Year",
+  "2nd Year",
+  "3rd Year",
+  "Final Year",
+  "Graduates / Pros",
+];
+
+const NEXT_STATUS: Record<TrackStatus, TrackStatus> = {
+  saved: "prepping",
+  prepping: "submitted",
+  submitted: "saved",
+};
+
+export default function RadarPage() {
+  const router = useRouter();
+  const [events, setEvents] = useState<HackathonEvent[]>([]);
+  const [customEvents, setCustomEvents] = useState<HackathonEvent[]>([]);
+  const [meta, setMeta] = useState<RadarMeta | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Filters
+  const [search, setSearch] = useState("");
+  const [modeFilter, setModeFilter] = useState<string>("all");
+  const [cityFilter, setCityFilter] = useState<string>("All Cities");
+  const [degreeFilter, setDegreeFilter] = useState<string>("All Degrees");
+  const [yearFilter, setYearFilter] = useState<string>("All Years");
+  const [platformFilter, setPlatformFilter] = useState<string>("All Platforms");
+  const [sortBy, setSortBy] = useState<"deadline" | "match">("deadline");
+  const [activeTags, setActiveTags] = useState<string[]>([]);
+
+  // Local Tracking, Resume Match (#8), War Room (#7)
+  const [tracked, setTracked] = useState<Record<string, TrackStatus>>({});
+  const [resumeTokens, setResumeTokens] = useState<string[]>([]);
+  const [warRooms, setWarRooms] = useState<Record<string, WarRoomNote>>({});
+  const [activeWarEvent, setActiveWarEvent] = useState<HackathonEvent | null>(null);
+
+  // Custom Event Modal (#6)
+  const [showCustomModal, setShowCustomModal] = useState(false);
+  const [cTitle, setCTitle] = useState("");
+  const [cCity, setCCity] = useState("Bengaluru");
+  const [cMode, setCMode] = useState<"online" | "offline" | "hybrid">("offline");
+  const [cDeadline, setCDeadline] = useState("");
+  const [cPrize, setCPrize] = useState("₹25,000 + Certificates");
+  const [cSkills, setCSkills] = useState("Python, React, AI");
+  const [cUrl, setCUrl] = useState("");
+  const [cResumeReq, setCResumeReq] = useState(false);
+
+  useEffect(() => {
+    async function loadAll() {
+      try {
+        const storedTracked = localStorage.getItem("proofos_saved_hackathons");
+        if (storedTracked) setTracked(JSON.parse(storedTracked));
+
+        const storedCustom = localStorage.getItem("proofos_custom_hackathons");
+        if (storedCustom) setCustomEvents(JSON.parse(storedCustom));
+
+        const storedWar = localStorage.getItem("proofos_warroom_notes");
+        if (storedWar) setWarRooms(JSON.parse(storedWar));
+
+        const storedResume = localStorage.getItem("proofos_latest_resume");
+        if (storedResume) {
+          const parsedResume: FixedResume = JSON.parse(storedResume);
+          setResumeTokens(extractSkillTokens(parsedResume));
+        }
+
+        const [evRes, metaRes] = await Promise.all([
+          fetch("/hackathons.json"),
+          fetch("/radar-meta.json").catch(() => null),
+        ]);
+
+        if (evRes.ok) {
+          const data: HackathonEvent[] = await evRes.json();
+          setEvents(data);
+        }
+        if (metaRes && metaRes.ok) {
+          setMeta(await metaRes.json());
+        }
+      } catch (err) {
+        console.error("Failed to load radar data:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadAll();
+  }, []);
+
+  const allEvents = useMemo(
+    () => [...customEvents, ...events],
+    [customEvents, events]
+  );
+
+  const cityOptions = useMemo(() => {
+    const cities = new Set<string>();
+    allEvents.forEach((ev) => {
+      if (ev.city) cities.add(ev.city);
+    });
+    return ["All Cities", ...Array.from(cities).sort()];
+  }, [allEvents]);
+
+  const platformOptions = useMemo(() => {
+    const plats = new Set<string>();
+    allEvents.forEach((ev) => plats.add(ev.platform));
+    return ["All Platforms", ...Array.from(plats).sort()];
+  }, [allEvents]);
+
+  function persistTracked(next: Record<string, TrackStatus>) {
+    setTracked(next);
+    localStorage.setItem("proofos_saved_hackathons", JSON.stringify(next));
+  }
+
+  function toggleTrack(id: string) {
+    const next = { ...tracked };
+    if (next[id]) delete next[id];
+    else next[id] = "saved";
+    persistTracked(next);
+  }
+
+  function cycleStatus(id: string) {
+    const current = tracked[id] ?? "saved";
+    persistTracked({ ...tracked, [id]: NEXT_STATUS[current] });
+  }
+
+  function toggleTag(tag: string) {
+    setActiveTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  }
+
+  // Upgrade #6: Add/Delete Custom College/Local Hackathon
+  function handleAddCustom(e: React.FormEvent) {
+    e.preventDefault();
+    if (!cTitle.trim() || !cDeadline) return;
+
+    const skills = cSkills
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const tags = ["free_entry"];
+    if (cResumeReq) tags.push("resume_required");
+
+    const newEv: HackathonEvent = {
+      id: `custom-${Date.now()}`,
+      title: cTitle.trim(),
+      platform: "Custom",
+      organizer: "Added by You",
+      url: cUrl.trim() || "https://proofos.local",
+      mode: cMode,
+      city: cMode === "online" ? "Online / Remote" : cCity.trim() || "Local Campus",
+      deadline: cDeadline,
+      prize: cPrize.trim() || "Prizes & Swag",
+      degrees: ["All Degrees"],
+      years: ["All Years"],
+      teamSize: "1-4 Members",
+      requiresResume: cResumeReq,
+      tags,
+      skills: skills.length ? skills : ["Open Innovation"],
+      description: `Custom event added locally (${cCity}).`,
+      isCustom: true,
+    };
+
+    const nextCustom = [newEv, ...customEvents];
+    setCustomEvents(nextCustom);
+    localStorage.setItem("proofos_custom_hackathons", JSON.stringify(nextCustom));
+    persistTracked({ ...tracked, [newEv.id]: "saved" });
+
+    setCTitle("");
+    setCUrl("");
+    setShowCustomModal(false);
+  }
+
+  function handleDeleteCustom(id: string) {
+    const nextCustom = customEvents.filter((ev) => ev.id !== id);
+    setCustomEvents(nextCustom);
+    localStorage.setItem("proofos_custom_hackathons", JSON.stringify(nextCustom));
+    if (tracked[id]) {
+      const nextTracked = { ...tracked };
+      delete nextTracked[id];
+      persistTracked(nextTracked);
+    }
+  }
+
+  // Upgrade #7: War Room Note persistence
+  function updateActiveWarNote(patch: Partial<WarRoomNote>) {
+    if (!activeWarEvent) return;
+    const current = warRooms[activeWarEvent.id] ?? DEFAULT_WAR_ROOM;
+    const updated: WarRoomNote = { ...current, ...patch };
+    const nextMap = { ...warRooms, [activeWarEvent.id]: updated };
+    setWarRooms(nextMap);
+    localStorage.setItem("proofos_warroom_notes", JSON.stringify(nextMap));
+  }
+
+  function toggleWarCheck(key: keyof WarRoomNote["checklist"]) {
+    if (!activeWarEvent) return;
+    const current = warRooms[activeWarEvent.id] ?? DEFAULT_WAR_ROOM;
+    updateActiveWarNote({
+      checklist: { ...current.checklist, [key]: !current.checklist[key] },
+    });
+  }
+
+  // Bridge to /resume: Tailor Resume for This Specific Hackathon
+  function handleTailorForHackathon(ev: HackathonEvent) {
+    const target: TailorTarget = {
+      source: "hackathon",
+      title: ev.title,
+      skills: ev.skills,
+      description: `${ev.description || ""} Platform: ${ev.platform}. Mode: ${ev.mode} (${ev.city}). Prize: ${ev.prize}. Eligible Degrees: ${(ev.degrees || ["All Degrees"]).join(", ")}.`,
+    };
+    localStorage.setItem("proofos_tailor_target", JSON.stringify(target));
+    router.push("/resume");
+  }
+
+  const filteredWithMatch = useMemo(() => {
+    const list = allEvents
+      .filter((ev) => {
+        if (modeFilter === "tracked" && !tracked[ev.id]) return false;
+        if (modeFilter !== "all" && modeFilter !== "tracked" && ev.mode !== modeFilter) {
+          return false;
+        }
+        if (cityFilter !== "All Cities" && ev.city !== cityFilter) return false;
+        if (platformFilter !== "All Platforms" && ev.platform !== platformFilter) return false;
+
+        if (degreeFilter !== "All Degrees") {
+          const degs = ev.degrees && ev.degrees.length ? ev.degrees : ["All Degrees"];
+          if (!degs.includes("All Degrees") && !degs.includes(degreeFilter)) return false;
+        }
+
+        if (yearFilter !== "All Years") {
+          const yrs = ev.years && ev.years.length ? ev.years : ["All Years"];
+          if (!yrs.includes("All Years") && !yrs.includes(yearFilter)) return false;
+        }
+
+        if (activeTags.length > 0 && !activeTags.every((t) => ev.tags.includes(t))) {
+          return false;
+        }
+
+        if (search.trim()) {
+          const q = search.toLowerCase();
+          const hay = `${ev.title} ${ev.organizer || ""} ${ev.city} ${ev.platform} ${ev.skills.join(" ")} ${ev.description || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+
+        return true;
+      })
+      .map((ev) => ({
+        ev,
+        match: computeSkillMatch(ev.skills, resumeTokens),
+      }));
+
+    list.sort((a, b) => {
+      if (sortBy === "match") {
+        if (b.match.percent !== a.match.percent) return b.match.percent - a.match.percent;
+      }
+      return a.ev.deadline.localeCompare(b.ev.deadline);
+    });
+
+    return list;
+  }, [
+    allEvents,
+    modeFilter,
+    cityFilter,
+    platformFilter,
+    degreeFilter,
+    yearFilter,
+    activeTags,
+    search,
+    tracked,
+    resumeTokens,
+    sortBy,
+  ]);
+
+  const trackedCount = Object.keys(tracked).length;
+
+  function resetAllFilters() {
+    setSearch("");
+    setModeFilter("all");
+    setCityFilter("All Cities");
+    setDegreeFilter("All Degrees");
+    setYearFilter("All Years");
+    setPlatformFilter("All Platforms");
+    setActiveTags([]);
+  }
+
+  return (
+    <main className="max-w-6xl mx-auto px-4 py-10">
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-3">
+            <Radar className="w-3.5 h-3.5 text-emerald-400" />
+            Live Multi-Platform Feed {meta ? `• Synced ${meta.lastSynced}` : ""}
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Smart Hackathon <span className="text-emerald-400">Radar</span>
+          </h1>
+          <p className="text-zinc-400 text-sm mt-1">
+            Filter real hackathons by city, degree, year, and resume screening—then tailor your resume in 1 click.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowCustomModal(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+            Add Local / College Hack
+          </button>
+          <div className="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm">
+            <span className="text-zinc-400">Showing: </span>
+            <span className="font-bold text-white">{filteredWithMatch.length}</span>
+            <span className="text-zinc-600 mx-1.5">|</span>
+            <span className="text-zinc-400">Tracked: </span>
+            <span className="font-bold text-emerald-400">{trackedCount}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Skill-Match Connection Banner (#8) */}
+      {resumeTokens.length === 0 && (
+        <div className="mb-6 p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span className="text-violet-200 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+            Save a resume in Resume Studio to unlock automatic Skill-Match % scores on every hackathon card.
+          </span>
+          <Link
+            href="/resume"
+            className="px-3 py-1.5 rounded-lg bg-emerald-400 text-zinc-950 font-semibold hover:bg-emerald-300"
+          >
+            Open Resume Studio
+          </Link>
+        </div>
+      )}
+
+      {/* Search + Mode + Eligibility Dropdowns + Quality Chips */}
+      <section className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+        <div className="flex flex-col md:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search title, organizer, city, skill (AI, Python, IoT, Web3)..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {["all", "online", "offline", "hybrid", "tracked"].map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setModeFilter(mode)}
+                className={`px-3 py-2 rounded-xl text-xs font-semibold capitalize transition cursor-pointer ${
+                  modeFilter === mode
+                    ? "bg-emerald-400 text-zinc-950"
+                    : "bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-zinc-100"
+                }`}
+              >
+                {mode === "tracked" ? `Tracked (${trackedCount})` : mode}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Requirement Dropdowns: City, Degree, Study Year, Platform, Sort */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-zinc-800/80">
+          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+            <span className="flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-emerald-400" /> City / Location
+            </span>
+            <select
+              value={cityFilter}
+              onChange={(e) => setCityFilter(e.target.value)}
+              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+            >
+              {cityOptions.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+            <span className="flex items-center gap-1">
+              <GraduationCap className="w-3 h-3 text-violet-400" /> Eligible Degree
+            </span>
+            <select
+              value={degreeFilter}
+              onChange={(e) => setDegreeFilter(e.target.value)}
+              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+            >
+              {DEGREE_OPTIONS.map((d) => (
+                <option key={d} value={d}>
+                  {d}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+            <span className="flex items-center gap-1">
+              <Users className="w-3 h-3 text-emerald-400" /> Study Year
+            </span>
+            <select
+              value={yearFilter}
+              onChange={(e) => setYearFilter(e.target.value)}
+              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+            >
+              {YEAR_OPTIONS.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+            <span className="flex items-center gap-1">
+              <SlidersHorizontal className="w-3 h-3 text-violet-400" /> Platform
+            </span>
+            <select
+              value={platformFilter}
+              onChange={(e) => setPlatformFilter(e.target.value)}
+              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+            >
+              {platformOptions.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+            <span>Sort Order</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as "deadline" | "match")}
+              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+            >
+              <option value="deadline">Soonest Deadline</option>
+              <option value="match">Best Resume Skill Match</option>
+            </select>
+          </label>
+        </div>
+
+        {/* Quality & Requirement Chips */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-zinc-500 flex items-center gap-1 mr-1">
+              <Filter className="w-3.5 h-3.5" />
+              Requirements:
+            </span>
+            {Object.entries(TAG_LABELS).map(([key, label]) => {
+              const active = activeTags.includes(key);
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => toggleTag(key)}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                    active
+                      ? "bg-violet-500/20 border-violet-400 text-violet-200"
+                      : "bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={resetAllFilters}
+            className="text-xs text-zinc-400 hover:text-emerald-300 underline cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+      </section>
+
+      {/* Hackathon Cards */}
+      {loading ? (
+        <p className="text-zinc-400 text-sm">Loading live hackathons...</p>
+      ) : filteredWithMatch.length === 0 ? (
+        <div className="text-center py-14 bg-zinc-900/40 border border-zinc-800 rounded-2xl">
+          <p className="text-zinc-300 font-medium">No hackathons match those filters.</p>
+          <button
+            type="button"
+            onClick={resetAllFilters}
+            className="mt-3 text-xs px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-300 cursor-pointer"
+          >
+            Reset All Filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {filteredWithMatch.map(({ ev, match }) => {
+            const daysLeft = getDaysLeft(ev.deadline);
+            const status = tracked[ev.id];
+            const needsResume = Boolean(ev.requiresResume || ev.tags.includes("resume_required"));
+            const hasWarNotes = Boolean(warRooms[ev.id]?.pitchIdea || warRooms[ev.id]?.repoUrl);
+
+            return (
+              <article
+                key={ev.id}
+                className="bg-zinc-900/75 border border-zinc-800 hover:border-violet-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4 transition"
+              >
+                <div>
+                  {/* Top Badges Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-violet-500/15 border border-violet-500/30 text-violet-300">
+                        {ev.platform}
+                      </span>
+                      {resumeTokens.length > 0 && match.percent > 0 && (
+                        <span className="px-2.5 py-0.5 text-xs font-bold rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">
+                          {match.percent}% Skill Match
+                        </span>
+                      )}
+                      {needsResume && (
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                          Resume Screening
+                        </span>
+                      )}
+                    </div>
+
+                    <span
+                      className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md ${
+                        daysLeft <= 10
+                          ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                          : "bg-zinc-800 text-zinc-300"
+                      }`}
+                    >
+                      <Clock className="w-3 h-3" />
+                      {daysLeft > 0 ? `${daysLeft}d left` : "Closing Soon"}
+                    </span>
+                  </div>
+
+                  <h2 className="text-lg font-bold text-white leading-snug">{ev.title}</h2>
+                  {ev.organizer && (
+                    <p className="text-xs text-zinc-500 mt-0.5">{ev.organizer}</p>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-400 mt-2.5">
+                    <span className="inline-flex items-center gap-1 capitalize">
+                      <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                      {ev.mode} • {ev.city}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-zinc-200 font-medium">
+                      <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                      {ev.prize}
+                    </span>
+                    {ev.teamSize && (
+                      <span className="inline-flex items-center gap-1">
+                        <Users className="w-3.5 h-3.5 text-violet-400" />
+                        {ev.teamSize}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Eligibility Summary */}
+                  <p className="text-[11px] text-zinc-500 mt-2">
+                    Degrees: {(ev.degrees || ["All Degrees"]).join(", ")} • Years:{" "}
+                    {(ev.years || ["All Years"]).join(", ")}
+                  </p>
+
+                  {/* Quality Tags */}
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {ev.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/10 border border-emerald-500/25 text-emerald-300"
+                      >
+                        {TAG_LABELS[tag] ?? tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Skills (highlight matched skills from resume) */}
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {ev.skills.map((skill) => {
+                      const isHit = match.matched.includes(skill);
+                      return (
+                        <span
+                          key={skill}
+                          className={`px-2 py-0.5 rounded-md text-[11px] border ${
+                            isHit
+                              ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-200 font-medium"
+                              : "bg-zinc-950 border-zinc-800 text-zinc-400"
+                          }`}
+                        >
+                          {isHit ? `✓ ${skill}` : skill}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Action Bar */}
+                <div className="space-y-2.5 pt-3 border-t border-zinc-800/80">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleTrack(ev.id)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                        status
+                          ? "bg-emerald-400/15 text-emerald-300 border border-emerald-400/30"
+                          : "bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
+                      }`}
+                    >
+                      {status ? (
+                        <>
+                          <BookmarkCheck className="w-3.5 h-3.5" />
+                          Tracked
+                        </>
+                      ) : (
+                        <>
+                          <Bookmark className="w-3.5 h-3.5" />
+                          Track
+                        </>
+                      )}
+                    </button>
+
+                    {status && (
+                      <button
+                        type="button"
+                        onClick={() => cycleStatus(ev.id)}
+                        className="px-2.5 py-1.5 rounded-lg text-xs font-medium capitalize bg-violet-500/20 text-violet-200 border border-violet-500/30 hover:bg-violet-500/30 cursor-pointer"
+                      >
+                        {status}
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveWarEvent(ev)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                        hasWarNotes
+                          ? "bg-violet-500/20 border-violet-400/40 text-violet-200"
+                          : "bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-700"
+                      }`}
+                    >
+                      <ClipboardList className="w-3.5 h-3.5" />
+                      War Room
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => downloadHackathonIcs(ev)}
+                      title="Download .ics calendar reminder"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-emerald-400/40 hover:text-emerald-300 transition cursor-pointer"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5" />
+                      .ics
+                    </button>
+
+                    {ev.isCustom && (
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteCustom(ev.id)}
+                        title="Delete custom hackathon"
+                        className="p-1.5 rounded-lg text-zinc-500 hover:text-red-400 cursor-pointer ml-auto"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleTailorForHackathon(ev)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                        needsResume
+                          ? "bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
+                          : "bg-violet-500/15 text-violet-200 border border-violet-500/30 hover:bg-violet-500/25"
+                      }`}
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      Tailor Resume for This Hack
+                    </button>
+
+                    <a
+                      href={ev.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-emerald-300 transition"
+                    >
+                      Open Event
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Upgrade #7: Slide-Over Hackathon War Room Drawer */}
+      {activeWarEvent && (
+        <div className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex justify-end">
+          <div className="w-full max-w-md bg-zinc-950 border-l border-zinc-800 h-full overflow-y-auto p-6 space-y-5">
+            <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">
+                  Hackathon War Room (Saved Locally)
+                </p>
+                <h2 className="text-lg font-bold text-white mt-1">
+                  {activeWarEvent.title}
+                </h2>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Deadline: {activeWarEvent.deadline} • {activeWarEvent.city}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveWarEvent(null)}
+                className="p-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {(() => {
+              const note = warRooms[activeWarEvent.id] ?? DEFAULT_WAR_ROOM;
+              return (
+                <div className="space-y-4">
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-semibold text-zinc-300">
+                      Team Members &amp; Roles
+                    </span>
+                    <input
+                      value={note.teamMembers}
+                      onChange={(e) => updateActiveWarNote({ teamMembers: e.target.value })}
+                      placeholder="e.g., Akhlesh (Backend/Hardware), Pranav (Frontend)"
+                      className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-semibold text-zinc-300">
+                      GitHub Repository / Demo Link
+                    </span>
+                    <input
+                      value={note.repoUrl}
+                      onChange={(e) => updateActiveWarNote({ repoUrl: e.target.value })}
+                      placeholder="https://github.com/username/hack-project"
+                      className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                    />
+                  </label>
+
+                  <label className="block space-y-1.5">
+                    <span className="text-xs font-semibold text-zinc-300">
+                      Pitch &amp; Architecture Scratchpad
+                    </span>
+                    <textarea
+                      rows={5}
+                      value={note.pitchIdea}
+                      onChange={(e) => updateActiveWarNote({ pitchIdea: e.target.value })}
+                      placeholder="Problem statement, MVP scope, tech stack, and judging points..."
+                      className="w-full rounded-xl bg-zinc-900 border border-zinc-800 p-3 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                    />
+                  </label>
+
+                  <div className="space-y-2 pt-2 border-t border-zinc-800">
+                    <p className="text-xs font-semibold text-zinc-300">
+                      Submission Readiness Checklist
+                    </p>
+                    {(
+                      [
+                        ["readme", "Clean GitHub README + Setup Steps"],
+                        ["demo", "Working Live Demo / Deployed URL"],
+                        ["video", "2-Minute Demo Pitch Video Recorded"],
+                        ["submitted", "Resume / Final Portal Form Submitted"],
+                      ] as const
+                    ).map(([key, label]) => {
+                      const checked = note.checklist[key];
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => toggleWarCheck(key)}
+                          className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-left text-xs cursor-pointer"
+                        >
+                          {checked ? (
+                            <CheckSquare className="w-4 h-4 text-emerald-400 shrink-0" />
+                          ) : (
+                            <Square className="w-4 h-4 text-zinc-500 shrink-0" />
+                          )}
+                          <span className={checked ? "line-through text-zinc-500" : "text-zinc-200"}>
+                            {label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleTailorForHackathon(activeWarEvent)}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4" />
+                    Tailor Resume for {activeWarEvent.title.slice(0, 26)}
+                  </button>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {/* Upgrade #6: Add Custom Local / College Hackathon Modal */}
+      {showCustomModal && (
+        <div className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <form
+            onSubmit={handleAddCustom}
+            className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-white">Add College / Local Hackathon</h2>
+              <button
+                type="button"
+                onClick={() => setShowCustomModal(false)}
+                className="text-zinc-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <input
+              required
+              value={cTitle}
+              onChange={(e) => setCTitle(e.target.value)}
+              placeholder="Hackathon Name (e.g., Campus AI Sprint)"
+              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+            />
+
+            <div className="grid grid-cols-2 gap-3">
+              <select
+                value={cMode}
+                onChange={(e) => setCMode(e.target.value as "online" | "offline" | "hybrid")}
+                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+              >
+                <option value="offline">Offline</option>
+                <option value="online">Online</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+              <input
+                value={cCity}
+                onChange={(e) => setCCity(e.target.value)}
+                placeholder="City (e.g., Bengaluru)"
+                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                required
+                type="date"
+                value={cDeadline}
+                onChange={(e) => setCDeadline(e.target.value)}
+                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+              />
+              <input
+                value={cPrize}
+                onChange={(e) => setCPrize(e.target.value)}
+                placeholder="Prize Pool"
+                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+              />
+            </div>
+
+            <input
+              value={cSkills}
+              onChange={(e) => setCSkills(e.target.value)}
+              placeholder="Skills (comma-separated: Python, ESP32, React)"
+              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+            />
+
+            <input
+              value={cUrl}
+              onChange={(e) => setCUrl(e.target.value)}
+              placeholder="Registration URL (optional)"
+              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+            />
+
+            <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={cResumeReq}
+                onChange={(e) => setCResumeReq(e.target.checked)}
+                className="accent-emerald-400"
+              />
+              Requires resume submission / screening
+            </label>
+
+            <button
+              type="submit"
+              className="w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 cursor-pointer"
+            >
+              Save to My Radar
+            </button>
+          </form>
+        </div>
+      )}
+    </main>
+  );
+}
