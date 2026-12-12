@@ -317,7 +317,7 @@ export default function DashboardHome() {
               rel="noopener noreferrer"
               className="font-mono text-[11px] text-slate-500 hover:text-[#1D4ED8] underline underline-offset-2"
             >
-              MIT Open Source
+              All Rights Reserved
             </a>
           </div>
         </div>
@@ -930,10 +930,10 @@ export default function DashboardHome() {
           <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE]/90 p-5 space-y-2">
             <div className="flex items-center justify-between">
               <p className="font-bold text-[#0F172A] text-sm">
-                MIT-Licensed Source
+                All Rights Reserved
               </p>
               <span className="font-mono text-[10px] font-semibold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
-                MIT
+                © 2026
               </span>
             </div>
             <p className="text-slate-600 leading-relaxed">

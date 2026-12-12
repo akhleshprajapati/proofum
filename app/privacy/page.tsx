@@ -195,9 +195,9 @@ export default function PrivacyPolicyPage() {
 
         {/* 5. Transparency & Contact */}
         <section className="rounded-2xl bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] p-6 space-y-3">
-          <h2 className="text-lg font-bold text-[#0F172A]">5. Open-Source Verification &amp; Contact</h2>
+          <h2 className="text-lg font-bold text-[#0F172A]">5. Transparency &amp; Contact</h2>
           <p className="text-sm text-slate-700 leading-relaxed">
-            ProofOS is open source. You can inspect every API route, guardrail, and scraper script
+            ProofOS is an independent student project (All Rights Reserved). You can inspect every API route, guardrail, and scraper script
             directly in the repository, or open an issue for privacy questions and security
             reports:
           </p>

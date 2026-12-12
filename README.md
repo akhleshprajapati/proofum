@@ -5,7 +5,7 @@
 ProofOS is a free, zero-login, local-first student builder workspace built with Next.js (App Router), TypeScript, Tailwind CSS, and NVIDIA NIM. Every workspace record stays in your browser (`localStorage`) with 1-click JSON export and instant wipe.
 
 - **Live App:** https://proofos-xi.vercel.app/
-- **License:** [MIT](./LICENSE)
+- **License:** [All Rights Reserved](./LICENSE)
 
 ---
 
@@ -82,7 +82,7 @@ proofos/
 ├── lib/                            # Guardrails, GitHub reader, Proof Card, helpers
 ├── scripts/fetch_hackathons.py     # Automated hackathon aggregator
 ├── public/hackathons.json          # Auto-synced hackathon feed
-└── LICENSE                         # MIT License
+└── LICENSE                         # All Rights Reserved
 ```
 
 ---

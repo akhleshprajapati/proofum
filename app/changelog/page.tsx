@@ -42,9 +42,9 @@ const RELEASES = [
   {
     version: "v1.0",
     date: "2026-12-12",
-    title: "Open-Source Credibility & Goal-First Homepage",
+    title: "Credibility & Goal-First Homepage",
     items: [
-      "Added MIT License, updated README with live production link, and redesigned the homepage around 4 clickable student goals, a labeled Sample Preview, and a first-time Quick Start bar.",
+      "Updated README with live production link, and redesigned the homepage around 4 clickable student goals, a labeled Sample Preview, and a first-time Quick Start bar.",
     ],
   },
 ];

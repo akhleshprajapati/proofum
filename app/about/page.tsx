@@ -135,7 +135,7 @@ export default function AboutPage() {
               are personal planning estimates and do not replace official university records.
             </li>
             <li>
-              <strong>Non-affiliation:</strong> ProofOS is an independent open-source student
+              <strong>Non-affiliation:</strong> ProofOS is an independent student
               project and is not affiliated with Devpost, Unstop, Devfolio, GitHub, or NVIDIA.
             </li>
           </ul>

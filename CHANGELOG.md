@@ -19,4 +19,4 @@ All notable updates to **ProofOS** are documented here.
 - **Hackathon Radar (`/radar`):** Implemented 3-state eligibility filtering (`Confirmed Fit`, `Verify Eligibility`, `Not Eligible`), separate feed error state with Retry, local **Student Fit Profile**, unconfirmed deadline guards, and 1-click **Report** GitHub Issue links.
 
 ## v1.0 — Sprint 1 (2026-12-12)
-- Added **MIT License**, updated `README.md` with live production link and accurate module structure, and redesigned `/` with a goal-first hero, labeled **Sample Preview**, and **Quick Start** workspace bar.
+- Updated `README.md` with live production link and accurate module structure, and redesigned `/` with a goal-first hero, labeled **Sample Preview**, and **Quick Start** workspace bar.

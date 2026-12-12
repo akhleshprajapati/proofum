@@ -106,7 +106,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:text-[#93C5FD] transition-colors"
                 >
-                  Open-Source Code (GitHub)
+                  Project Repository (GitHub)
                   <ExternalLink className="w-3 h-3 text-slate-500" />
                 </a>
               </li>
@@ -166,7 +166,7 @@ export default function Footer() {
         <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-slate-400">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <p>&copy; 2026 ProofOS &bull; Independent open-source student project.</p>
+            <p>&copy; 2026 ProofOS &bull; All rights reserved.</p>
           </div>
           <p className="max-w-xl sm:text-right leading-relaxed text-slate-400">
             Opt-in AI features scrub emails &amp; phone numbers server-side before processing via
