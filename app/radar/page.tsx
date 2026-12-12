@@ -29,6 +29,9 @@ import {
   Flag,
   RefreshCw,
   UserCheck,
+  Landmark,
+  Presentation,
+  Wallet,
 } from "lucide-react";
 import {
   type HackathonEvent,
@@ -52,6 +55,74 @@ import {
 } from "@/lib/resume-helpers";
 
 type TrackStatus = "saved" | "prepping" | "submitted";
+type RadarTab =
+  | "hackathons"
+  | "scholarships"
+  | "funding"
+  | "conferences"
+  | "fees_stipends";
+
+const RADAR_TABS: {
+  id: RadarTab;
+  label: string;
+  live: boolean;
+}[] = [
+  { id: "hackathons", label: "Hackathons", live: true },
+  { id: "scholarships", label: "Scholarships", live: false },
+  { id: "funding", label: "Funding & Grants", live: false },
+  { id: "conferences", label: "Conferences", live: false },
+  { id: "fees_stipends", label: "Fees & Stipends", live: false },
+];
+
+const COMING_SOON_INFO: Record<
+  Exclude<RadarTab, "hackathons">,
+  {
+    title: string;
+    summary: string;
+    planned: string[];
+  }
+> = {
+  scholarships: {
+    title: "Student Scholarships",
+    summary:
+      "Verified India and global student scholarships, tuition waivers, and merit grants—filtered by degree, year, and confirmed deadlines.",
+    planned: [
+      "Degree & year eligibility checks (same 3-state model as Hackathons)",
+      "Confirmed application windows with zero guessed deadlines",
+      "Direct official portal links and required-document checklists",
+    ],
+  },
+  funding: {
+    title: "Student Funding & Micro-Grants",
+    summary:
+      "Hardware, prototype, open-source, and campus builder micro-grants for students shipping real engineering projects.",
+    planned: [
+      "Hardware & cloud credit grants for student prototypes",
+      "Fellowships and campus builder funds without equity lock-in",
+      "Clear eligibility, grant size, and application timelines",
+    ],
+  },
+  conferences: {
+    title: "Tech Conferences & Student Tracks",
+    summary:
+      "Student-discounted developer conferences, research symposia, Call for Proposals (CFPs), and diversity or travel-grant programs.",
+    planned: [
+      "City & online filters with student ticket pricing",
+      "CFP deadlines and travel-scholarship indicators",
+      "Calendar (.ics) reminders synced with your Campus Kit",
+    ],
+  },
+  fees_stipends: {
+    title: "Fees, Stipends & Travel Coverage",
+    summary:
+      "Dedicated transparency tracker for registration fees, travel reimbursements, accommodation grants, and event stipends.",
+    planned: [
+      "Verified free-entry vs. paid-ticket breakdown",
+      "Travel reimbursement and hostel/stay coverage tags",
+      "Community-verified updates via 1-click issue reports",
+    ],
+  },
+};
 
 const TAG_LABELS: Record<string, string> = {
   free_entry: "Free Entry",
@@ -92,6 +163,7 @@ export default function RadarPage() {
   const [includeUnclear, setIncludeUnclear] = useState(true);
   const [showFitPanel, setShowFitPanel] = useState(false);
   const [fitProfile, setFitProfile] = useState<StudentFitProfile>(DEFAULT_FIT_PROFILE);
+  const [activeRadarTab, setActiveRadarTab] = useState<RadarTab>("hackathons");
 
   function updateFitProfile(patch: Partial<StudentFitProfile>) {
     setFitProfile((prev) => {
@@ -445,6 +517,57 @@ export default function RadarPage() {
         </div>
       </div>
 
+            {/* Radar Category Tabs */}
+      <nav
+        aria-label="Opportunity categories"
+        className="mb-6 flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-[#DBEAFE] shadow-2xs"
+      >
+        {RADAR_TABS.map((tab) => {
+          const isActive = activeRadarTab === tab.id;
+          const Icon =
+            tab.id === "hackathons"
+              ? Radar
+              : tab.id === "scholarships"
+              ? GraduationCap
+              : tab.id === "funding"
+              ? Landmark
+              : tab.id === "conferences"
+              ? Presentation
+              : Wallet;
+
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveRadarTab(tab.id)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                isActive
+                  ? "bg-[#1D4ED8] text-white shadow-xs"
+                  : "text-slate-600 hover:bg-[#EFF6FF] hover:text-[#0F172A]"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{tab.label}</span>
+              <span
+                className={`px-1.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
+                  tab.live
+                    ? isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                    : isActive
+                    ? "bg-white/20 text-white"
+                    : "bg-slate-100 text-slate-500 border border-slate-200"
+                }`}
+              >
+                {tab.live ? "Live" : "Soon"}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {activeRadarTab === "hackathons" ? (
+        <>
       {/* Skill-Match Connection Banner (#8) */}
       {resumeTokens.length === 0 && (
         <div className="mb-6 p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -1015,6 +1138,70 @@ export default function RadarPage() {
           })}
         </div>
       )}
+
+      
+        </>
+      ) : (() => {
+        const info = COMING_SOON_INFO[activeRadarTab];
+        const suggestUrl = `https://github.com/akhleshprajapati/proofos/issues/new?${new URLSearchParams({
+          title: `[Radar Source] Suggest verified source for ${info.title}`,
+          body: `Category: ${info.title}\nOfficial URL / Feed:\nWhy it is useful for students:\n`,
+        }).toString()}`;
+
+        return (
+          <section className="rounded-3xl bg-white border border-[#DBEAFE] p-7 sm:p-10 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.1)] max-w-3xl mx-auto space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                <Clock className="w-3.5 h-3.5" />
+                Coming Soon
+              </span>
+              <span className="font-mono text-[11px] text-slate-500">
+                Zero placeholder data &middot; Verified sources only
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A]">
+                {info.title}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {info.summary}
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE] p-5 space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+                Planned Before Launch
+              </p>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+                {info.planned.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setActiveRadarTab("hackathons")}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer"
+              >
+                <Radar className="w-3.5 h-3.5" />
+                Back to Live Hackathons
+              </button>
+              <a
+                href={suggestUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#EFF6FF] text-[#0F172A] border border-[#DBEAFE] transition"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                Suggest a Verified Source
+              </a>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Upgrade #7: Slide-Over Hackathon War Room Drawer */}
       {activeWarEvent && (
