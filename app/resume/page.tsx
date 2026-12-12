@@ -937,6 +937,98 @@ export default function ResumeStudioPage() {
               </p>
             </details>
 
+            {/* Pre-Export ATS Sanity Check + Removed Buzzwords Explanation */}
+            {(() => {
+              const plain = resumeToPlainText(fixedResume);
+              const wordCount = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+              const liveAnalysis = afterScore ?? analyzeResumeLocally(plain);
+              const removedBuzzwords = (beforeScore?.foundBuzzwords || []).filter(
+                (w) => !liveAnalysis.foundBuzzwords.includes(w)
+              );
+              const checks = [
+                {
+                  label: "Single-column semantic PDF layout",
+                  ok: true,
+                  detail: "ATS-safe print sheet (no tables/columns)",
+                },
+                {
+                  label: "No unfinished [ADD METRIC] placeholders",
+                  ok: pendingMetrics === 0,
+                  detail:
+                    pendingMetrics === 0
+                      ? "All placeholders resolved"
+                      : `${pendingMetrics} placeholder(s) still need real numbers`,
+                },
+                {
+                  label: "Zero flagged fluff buzzwords",
+                  ok: liveAnalysis.foundBuzzwords.length === 0,
+                  detail:
+                    liveAnalysis.foundBuzzwords.length === 0
+                      ? "Clean technical phrasing"
+                      : `Still present: ${liveAnalysis.foundBuzzwords.slice(0, 4).join(", ")}`,
+                },
+                {
+                  label: "1-page length range (220–650 words)",
+                  ok: wordCount >= 220 && wordCount <= 650,
+                  detail: `${wordCount} words detected`,
+                },
+                {
+                  label: "Header name & metric-backed lines",
+                  ok: Boolean(fixedResume.fullName.trim()) && liveAnalysis.metricCount >= 2,
+                  detail: `${liveAnalysis.metricCount} metric-backed line(s) found`,
+                },
+              ];
+              const passed = checks.filter((c) => c.ok).length;
+
+              return (
+                <div className="mb-5 rounded-2xl bg-white border border-[#DBEAFE] p-4 space-y-3 print:hidden">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-[#0F172A]">
+                      Pre-Export ATS Sanity Check
+                    </p>
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-bold border ${
+                        passed === checks.length
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : "bg-amber-50 text-amber-700 border-amber-200"
+                      }`}
+                    >
+                      {passed}/{checks.length} checks passed
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                    {checks.map((c) => (
+                      <div
+                        key={c.label}
+                        className={`rounded-xl px-3 py-2 border ${
+                          c.ok
+                            ? "bg-emerald-50/50 border-emerald-200/70 text-emerald-900"
+                            : "bg-amber-50/60 border-amber-200 text-amber-900"
+                        }`}
+                      >
+                        <p className="font-semibold">
+                          {c.ok ? "✓" : "!"} {c.label}
+                        </p>
+                        <p className="text-[11px] opacity-80 mt-0.5">{c.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {removedBuzzwords.length > 0 && (
+                    <p className="text-[11px] text-slate-600 pt-1 border-t border-slate-100">
+                      <strong className="text-[#0F172A]">Why it improved:</strong> removed{" "}
+                      {removedBuzzwords.length} generic buzzword(s) (
+                      <span className="font-mono text-[#1D4ED8]">
+                        {removedBuzzwords.join(", ")}
+                      </span>
+                      ) in favor of concrete stack &amp; project actions.
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
+
             {/* Toolbar + Metric Gate + Vault Version Name */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 print:hidden">
               <div>

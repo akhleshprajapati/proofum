@@ -133,6 +133,7 @@ export default function PrepHubPage() {
   const [grillRepoName, setGrillRepoName] = useState("");
   const [grillInspection, setGrillInspection] = useState<InspectionReceipt | null>(null);
   const [copiedCaseStudy, setCopiedCaseStudy] = useState(false);
+  const [copiedPitch, setCopiedPitch] = useState(false);
   const [questions, setQuestions] = useState<GrillQuestion[]>([]);
   const [activeQIndex, setActiveQIndex] = useState(0);
   const [answerText, setAnswerText] = useState("");
@@ -369,6 +370,41 @@ export default function PrepHubPage() {
       setTimeout(() => setCopiedCaseStudy(false), 2500);
     } catch {
       setRepoError("Could not copy to clipboard. Check browser clipboard permissions.");
+    }
+  }
+
+  async function handleCopyPitchOutline() {
+    if (!exploreResult) return;
+    const { repoMeta, overview } = exploreResult;
+    const slides = [
+      `# 5-Slide Pitch Outline: ${repoMeta.repoName}`,
+      "",
+      "## Slide 1 — Problem & One-Liner",
+      `- ${overview.oneLiner}`,
+      "",
+      "## Slide 2 — How It Works (Architecture)",
+      `- ${overview.howItWorks}`,
+      ...overview.architectureFlow.slice(0, 4).map((step, i) => `  ${i + 1}. ${step}`),
+      "",
+      "## Slide 3 — Tech Stack & Key Files",
+      `- Stack: ${overview.techStack.join(", ")}`,
+      ...overview.keyFiles.slice(0, 3).map((f) => `- ${f.path}: ${f.role}`),
+      "",
+      "## Slide 4 — Verified Engineering Proof",
+      ...(overview.resumeBullets?.length
+        ? overview.resumeBullets.map((b) => `- ${b}`)
+        : ["- Add 2-3 verified engineering milestones or demo metrics here."]),
+      "",
+      "## Slide 5 — Live Demo & Trade-offs",
+      "- Demo flow: show happy path + 1 handled edge case.",
+      "- Next milestone: list 1 known limitation and how you plan to solve it.",
+    ];
+    try {
+      await navigator.clipboard.writeText(slides.join("\n"));
+      setCopiedPitch(true);
+      setTimeout(() => setCopiedPitch(false), 2500);
+    } catch {
+      setRepoError("Could not copy pitch outline. Check browser clipboard permissions.");
     }
   }
 
@@ -823,6 +859,25 @@ export default function PrepHubPage() {
                           </span>
                         )}
                       </div>
+                      {exploreResult.repoMeta.inspection.uninspectedFiles.length > 0 && (
+                        <div className="pt-2 border-t border-[#DBEAFE]/80 space-y-1.5">
+                          <p className="text-[11px] font-semibold text-slate-600">
+                            Not sampled yet (click any file to deep-dive):
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {exploreResult.repoMeta.inspection.uninspectedFiles.map((f) => (
+                              <button
+                                key={f}
+                                type="button"
+                                onClick={() => handleDeepDive(f)}
+                                className="px-2 py-0.5 rounded-md font-mono text-[11px] bg-amber-50/70 border border-amber-200 text-amber-800 hover:bg-amber-100 transition cursor-pointer"
+                              >
+                                + {f}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -845,6 +900,18 @@ export default function PrepHubPage() {
                                 <Copy className="w-3.5 h-3.5 text-[#1D4ED8]" />
                               )}
                               {copiedCaseStudy ? "Copied .md" : "Copy Case Study"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleCopyPitchOutline}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A] hover:border-[#3B82F6] transition cursor-pointer"
+                            >
+                              {copiedPitch ? (
+                                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                              )}
+                              {copiedPitch ? "Copied Pitch" : "5-Slide Pitch"}
                             </button>
                             <button
                               type="button"
@@ -1101,6 +1168,11 @@ export default function PrepHubPage() {
                       <span className="text-slate-400">
                         ({grillInspection.totalFilesFound} total files)
                       </span>
+                      {grillInspection.uninspectedFiles.length > 0 && (
+                        <span className="w-full text-[10px] text-slate-500">
+                          Not sampled in fast scan: {grillInspection.uninspectedFiles.slice(0, 4).join(", ")}
+                        </span>
+                      )}
                     </div>
                   )}
 

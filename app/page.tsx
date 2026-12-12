@@ -16,6 +16,9 @@ import {
   ShieldCheck,
   Sparkles,
   Terminal,
+  CheckSquare,
+  History,
+  Square,
   Upload,
 } from "lucide-react";
 import {
@@ -65,6 +68,39 @@ const GOAL_TILES = [
   },
 ];
 
+const WEEKLY_MISSIONS = [
+  {
+    id: "radar",
+    label: "Shortlist 1 student-fit hackathon on Radar",
+    href: "/radar",
+  },
+  {
+    id: "resume",
+    label: "Cut fluff & verify real metrics in Resume Studio",
+    href: "/resume",
+  },
+  {
+    id: "prep",
+    label: "Inspect 1 GitHub repo & pass a 60s code defense",
+    href: "/prep",
+  },
+  {
+    id: "campus",
+    label: "Verify attendance buffer & exam deadlines",
+    href: "/campus",
+  },
+];
+
+function getCurrentIsoWeekKey(): string {
+  const now = new Date();
+  const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+}
+
 export default function DashboardHome() {
   const [trackedEvents, setTrackedEvents] = useState<
     (HackathonSummary & { stage: string })[]
@@ -75,10 +111,39 @@ export default function DashboardHome() {
   const [hasAttendanceData, setHasAttendanceData] = useState(false);
   const [backupMessage, setBackupMessage] = useState("");
   const [previewTab, setPreviewTab] = useState<"diff" | "grill">("diff");
+  const [missionWeek, setMissionWeek] = useState("");
+  const [missionDone, setMissionDone] = useState<Record<string, boolean>>({});
+
+  function toggleMissionItem(id: string) {
+    setMissionDone((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      const activeWeek = missionWeek || getCurrentIsoWeekKey();
+      if (!missionWeek) setMissionWeek(activeWeek);
+      localStorage.setItem(
+        "proofos_weekly_mission",
+        JSON.stringify({ week: activeWeek, done: next })
+      );
+      return next;
+    });
+  }
   const importRef = useRef<HTMLInputElement>(null);
 
   async function loadDashboard() {
     try {
+      const currentWeek = getCurrentIsoWeekKey();
+      setMissionWeek(currentWeek);
+      const missionRaw = localStorage.getItem("proofos_weekly_mission");
+      if (missionRaw) {
+        const parsedMission = JSON.parse(missionRaw);
+        if (parsedMission?.week === currentWeek && parsedMission?.done) {
+          setMissionDone(parsedMission.done);
+        } else {
+          setMissionDone({});
+        }
+      } else {
+        setMissionDone({});
+      }
+
       const rawVault = localStorage.getItem("proofos_resume_vault");
       if (rawVault) {
         const parsed = JSON.parse(rawVault);
@@ -493,6 +558,67 @@ export default function DashboardHome() {
         )}
       </section>
 
+      {/* 2B. Weekly Builder Checklist (Local-First, Auto-Resets Weekly) */}
+      <section className="rounded-2xl bg-white border border-[#DBEAFE] p-5 shadow-2xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Weekly Builder Checklist
+            </span>
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
+              {missionWeek || "This week"}
+            </span>
+          </div>
+          <span className="font-mono text-xs font-bold text-[#0F172A]">
+            {WEEKLY_MISSIONS.filter((m) => missionDone[m.id]).length} / {WEEKLY_MISSIONS.length} done
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {WEEKLY_MISSIONS.map((item) => {
+            const done = Boolean(missionDone[item.id]);
+            return (
+              <div
+                key={item.id}
+                className={`rounded-xl border p-3 flex items-start justify-between gap-2 transition ${
+                  done
+                    ? "bg-emerald-50/70 border-emerald-200"
+                    : "bg-[#F8FAFF] border-[#DBEAFE]"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleMissionItem(item.id)}
+                  className="flex items-start gap-2 text-left text-xs cursor-pointer flex-1"
+                >
+                  {done ? (
+                    <CheckSquare className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                  ) : (
+                    <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                  )}
+                  <span
+                    className={
+                      done
+                        ? "line-through text-slate-500 leading-snug"
+                        : "text-[#0F172A] font-medium leading-snug"
+                    }
+                  >
+                    {item.label}
+                  </span>
+                </button>
+                <Link
+                  href={item.href}
+                  title="Open module"
+                  className="text-slate-400 hover:text-[#1D4ED8] shrink-0 mt-0.5"
+                >
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* 3. Unified Bento Grid */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -753,6 +879,13 @@ export default function DashboardHome() {
               className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#1D4ED8] transition-colors"
             >
               Privacy Policy
+            </Link>
+            <Link
+              href="/changelog"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-full text-xs font-semibold bg-[#F8FAFF] hover:bg-[#EFF6FF] text-[#0F172A] border border-[#DBEAFE] transition-colors"
+            >
+              <History className="w-3.5 h-3.5 text-[#1D4ED8]" />
+              Changelog
             </Link>
             <Link
               href="/about"
