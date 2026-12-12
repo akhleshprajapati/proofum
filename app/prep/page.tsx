@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowRight,
@@ -24,10 +25,15 @@ import {
   Download,
   Mic,
   MicOff,
+  Check,
+  Copy,
+  FileText,
   Trash2,
 } from "lucide-react";
 import { PREP_TRACKS, type PrepTrack } from "@/lib/prep-sheets";
 import { downloadProofCardPng } from "@/lib/proof-card";
+import type { InspectionReceipt } from "@/lib/github-repo";
+import type { TailorTarget } from "@/lib/resume-helpers";
 
 type MainTab = "repo" | "sheets";
 type RepoMode = "explore" | "grill";
@@ -40,6 +46,7 @@ interface RepoOverview {
   techStack: string[];
   architectureFlow: string[];
   keyFiles: { path: string; role: string }[];
+  resumeBullets?: string[];
 }
 
 interface RepoExploreResult {
@@ -48,6 +55,7 @@ interface RepoExploreResult {
     language: string;
     defaultBranch: string;
     fileCount: number;
+    inspection?: InspectionReceipt;
   };
   codePaths: string[];
   overview: RepoOverview;
@@ -64,6 +72,7 @@ interface DeepDiveResult {
 interface GrillQuestion {
   id: number;
   category: string;
+  groundedIn?: string;
   question: string;
   whatGoodLooksLike: string;
 }
@@ -120,7 +129,10 @@ export default function PrepHubPage() {
   const [difficulty, setDifficulty] = useState<Difficulty>("sde1");
   const [grilling, setGrilling] = useState(false);
   const [projectSummary, setProjectSummary] = useState("");
+  const router = useRouter();
   const [grillRepoName, setGrillRepoName] = useState("");
+  const [grillInspection, setGrillInspection] = useState<InspectionReceipt | null>(null);
+  const [copiedCaseStudy, setCopiedCaseStudy] = useState(false);
   const [questions, setQuestions] = useState<GrillQuestion[]>([]);
   const [activeQIndex, setActiveQIndex] = useState(0);
   const [answerText, setAnswerText] = useState("");
@@ -276,6 +288,7 @@ export default function PrepHubPage() {
 
     setGrilling(true);
     setQuestions([]);
+    setGrillInspection(null);
     setGradesByIdx({});
     setActiveQIndex(0);
     setAnswerText("");
@@ -299,6 +312,7 @@ export default function PrepHubPage() {
 
       setProjectSummary(data.projectSummary || "");
       setGrillRepoName(data.repoMeta?.repoName || "Custom Project");
+      setGrillInspection(data.repoMeta?.inspection || null);
       setQuestions(Array.isArray(data.questions) ? data.questions : []);
       setSecondsLeft(60);
       setTimerRunning(true);
@@ -306,6 +320,55 @@ export default function PrepHubPage() {
       setRepoError(err instanceof Error ? err.message : "Failed to start Repo Griller.");
     } finally {
       setGrilling(false);
+    }
+  }
+
+  function handleSendRepoToResume() {
+    if (!exploreResult) return;
+    const bullets = exploreResult.overview.resumeBullets || [];
+    const target: TailorTarget = {
+      source: "jd",
+      title: `Project: ${exploreResult.repoMeta.repoName}`,
+      skills: exploreResult.overview.techStack || [exploreResult.repoMeta.language],
+      description: [
+        exploreResult.overview.oneLiner,
+        exploreResult.overview.howItWorks,
+        bullets.length ? `Verified Repo Bullets:\n- ${bullets.join("\n- ")}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+    };
+    localStorage.setItem("proofos_tailor_target", JSON.stringify(target));
+    router.push("/resume");
+  }
+
+  async function handleCopyCaseStudy() {
+    if (!exploreResult) return;
+    const { repoMeta, overview } = exploreResult;
+    const lines = [
+      `# ${repoMeta.repoName}`,
+      "",
+      overview.oneLiner,
+      "",
+      "## How It Works",
+      overview.howItWorks,
+      "",
+      `## Tech Stack`,
+      overview.techStack.join(", "),
+      "",
+      "## Architecture Flow",
+      ...overview.architectureFlow.map((s, i) => `${i + 1}. ${s}`),
+      ...(overview.resumeBullets?.length
+        ? ["", "## Resume Bullets (Verify Metrics Before Exporting)", ...overview.resumeBullets.map((b) => `- ${b}`)]
+        : []),
+      ...(repoMeta.inspection ? ["", `> ${repoMeta.inspection.scopeNote}`] : []),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopiedCaseStudy(true);
+      setTimeout(() => setCopiedCaseStudy(false), 2500);
+    } catch {
+      setRepoError("Could not copy to clipboard. Check browser clipboard permissions.");
     }
   }
 
@@ -677,6 +740,10 @@ export default function PrepHubPage() {
               />
             )}
 
+            <p className="text-[11px] text-slate-500">
+              Opt-in AI notice: public repo files are fetched from GitHub and submitted text is scrubbed for email/phone before calling NVIDIA NIM.
+            </p>
+
             {repoError && (
               <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -724,6 +791,83 @@ export default function PrepHubPage() {
                     <p className="text-sm text-slate-600 leading-relaxed">
                       {exploreResult.overview.howItWorks}
                     </p>
+
+                  {exploreResult.repoMeta.inspection && (
+                    <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE] p-4 space-y-2 text-xs">
+                      <p className="font-bold text-[#0F172A]">
+                        Repository Inspection Receipt
+                      </p>
+                      <p className="text-slate-600">
+                        {exploreResult.repoMeta.inspection.scopeNote}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5 pt-0.5">
+                        {exploreResult.repoMeta.inspection.inspectedSources.map((f) => (
+                          <span
+                            key={f}
+                            className="px-2 py-0.5 rounded-md font-mono text-[11px] bg-white border border-[#BFDBFE] text-[#1D4ED8]"
+                          >
+                            {f}
+                          </span>
+                        ))}
+                        {exploreResult.repoMeta.inspection.inspectedManifests.map((f) => (
+                          <span
+                            key={f}
+                            className="px-2 py-0.5 rounded-md font-mono text-[11px] bg-emerald-50 border border-emerald-200 text-emerald-700"
+                          >
+                            {f}
+                          </span>
+                        ))}
+                        {exploreResult.repoMeta.inspection.readmeInspected && (
+                          <span className="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-100 border border-slate-200 text-slate-700">
+                            README
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {exploreResult.overview.resumeBullets &&
+                    exploreResult.overview.resumeBullets.length > 0 && (
+                      <div className="rounded-2xl bg-white border border-[#BFDBFE] p-4 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+                            Evidence-Backed Resume Bullets
+                          </p>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={handleCopyCaseStudy}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A] hover:border-[#3B82F6] transition cursor-pointer"
+                            >
+                              {copiedCaseStudy ? (
+                                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                              )}
+                              {copiedCaseStudy ? "Copied .md" : "Copy Case Study"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleSendRepoToResume}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              Send to Resume Studio
+                            </button>
+                          </div>
+                        </div>
+                        <ul className="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                          {exploreResult.overview.resumeBullets.map((b, i) => (
+                            <li key={i} className="leading-relaxed">
+                              {b}
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="text-[11px] text-slate-500">
+                          Verify every claim and replace any [ADD METRIC] placeholder with your own numbers before exporting.
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-2">
@@ -939,10 +1083,38 @@ export default function PrepHubPage() {
                     })}
                   </div>
 
+                  {grillInspection && (
+                    <div className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3.5 py-2.5 text-[11px] text-slate-600 flex flex-wrap items-center gap-2">
+                      <span className="font-bold text-[#0F172A]">Inspected:</span>
+                      {[
+                        ...grillInspection.inspectedSources,
+                        ...grillInspection.inspectedManifests,
+                        ...(grillInspection.readmeInspected ? ["README"] : []),
+                      ].map((f) => (
+                        <span
+                          key={f}
+                          className="px-2 py-0.5 rounded bg-white border border-[#DBEAFE] font-mono text-[#1D4ED8]"
+                        >
+                          {f}
+                        </span>
+                      ))}
+                      <span className="text-slate-400">
+                        ({grillInspection.totalFilesFound} total files)
+                      </span>
+                    </div>
+                  )}
+
                   <div className="rounded-2xl bg-[#0F172A] text-white p-5 space-y-2">
-                    <span className="font-mono text-[11px] text-[#93C5FD] uppercase">
-                      {activeQuestion.category}
-                    </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] text-[#93C5FD] uppercase">
+                        {activeQuestion.category}
+                      </span>
+                      {activeQuestion.groundedIn && (
+                        <span className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-mono text-[10px] text-slate-300">
+                          Source: {activeQuestion.groundedIn}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-sm sm:text-base font-medium leading-relaxed">
                       {activeQuestion.question}
                     </p>
@@ -961,24 +1133,29 @@ export default function PrepHubPage() {
                       Hint: {activeQuestion.whatGoodLooksLike}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
-                      {speechSupported && (
-                        <button
-                          type="button"
-                          onClick={toggleVoiceDefense}
-                          className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
-                            isListening
-                              ? "bg-red-50 text-red-700 border-red-200 animate-pulse"
-                              : "bg-white text-[#0F172A] border-[#DBEAFE] hover:border-[#3B82F6]"
-                          }`}
-                        >
-                          {isListening ? (
-                            <MicOff className="w-4 h-4" />
-                          ) : (
-                            <Mic className="w-4 h-4 text-[#1D4ED8]" />
-                          )}
-                          {isListening ? "Stop Mic" : "Speak Answer"}
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={toggleVoiceDefense}
+                        title={
+                          speechSupported
+                            ? "Speak your 60-second defense locally"
+                            : "Voice Defense requires Chrome, Edge, or Brave"
+                        }
+                        className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                          isListening
+                            ? "bg-red-50 text-red-700 border-red-200 animate-pulse"
+                            : speechSupported
+                            ? "bg-white text-[#0F172A] border-[#DBEAFE] hover:border-[#3B82F6]"
+                            : "bg-slate-50 text-slate-500 border-slate-200 hover:border-slate-300"
+                        }`}
+                      >
+                        {isListening ? (
+                          <MicOff className="w-4 h-4" />
+                        ) : (
+                          <Mic className="w-4 h-4 text-[#1D4ED8]" />
+                        )}
+                        {isListening ? "Stop Mic" : "Speak Answer"}
+                      </button>
                       <button
                         type="button"
                         disabled={grading}

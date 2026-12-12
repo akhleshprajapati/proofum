@@ -1,5 +1,14 @@
 import { fetchWithTimeout, scrubPii } from "@/lib/api-guard";
 
+export interface InspectionReceipt {
+  inspectedSources: string[];
+  inspectedManifests: string[];
+  readmeInspected: boolean;
+  totalFilesFound: number;
+  uninspectedFiles: string[];
+  scopeNote: string;
+}
+
 export interface RepoContext {
   repoName: string;
   defaultBranch: string;
@@ -11,6 +20,7 @@ export interface RepoContext {
   manifestSnippet: string;
   sourceSnippets: string;
   readmeSnippet: string;
+  inspection: InspectionReceipt;
 }
 
 export function parseGitHubUrl(url: string): { owner: string; repo: string } | null {
@@ -32,17 +42,16 @@ function githubHeaders() {
   };
 }
 
-function pickCoreSourceFiles(codePaths: string[]): string[] {
+function rankCoreSourceFiles(codePaths: string[]): string[] {
   const codeExt = /\.(ts|tsx|js|jsx|py|go|rs|java|kt|cpp|c|ino|rb|php)$/i;
   const skip = /(test|spec|config|eslint|prettier|tailwind|postcss|next\.config|vite\.config|d\.ts)/i;
   const priority = /(^|\/)(main|index|app|server|page|route|layout|cli|bot|model)\.[^/]+$/i;
 
   const candidates = codePaths.filter((p) => codeExt.test(p) && !skip.test(p));
-  const prioritized = [
+  return [
     ...candidates.filter((p) => priority.test(p)),
     ...candidates.filter((p) => !priority.test(p)),
   ];
-  return prioritized.slice(0, 3);
 }
 
 export async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
@@ -90,20 +99,25 @@ export async function fetchPublicRepoContext(repoUrl: string): Promise<RepoConte
   }
 
   let codePaths: string[] = [];
+  let totalFilesFound = 0;
   if (treeRes && treeRes.ok) {
     const treeJson = await treeRes.json();
     if (Array.isArray(treeJson?.tree)) {
       const ignored = /^(node_modules|\.git|\.next|dist|build|coverage|__pycache__|\.venv|vendor)\//i;
-      codePaths = treeJson.tree
+      const allBlobs = treeJson.tree
         .filter(
           (item: { path?: unknown; type?: unknown }) =>
             item?.type === "blob" &&
             typeof item?.path === "string" &&
             !ignored.test(item.path)
         )
-        .map((item: { path: string }) => item.path)
-        .slice(0, 40);
+        .map((item: { path: string }) => item.path);
+      totalFilesFound = allBlobs.length;
+      codePaths = allBlobs.slice(0, 40);
     }
+  }
+  if (totalFilesFound === 0) {
+    totalFilesFound = files.length;
   }
 
   const manifestCandidates = [
@@ -118,7 +132,8 @@ export async function fetchPublicRepoContext(repoUrl: string): Promise<RepoConte
   ];
   const rootFileSet = new Set(files);
   const foundManifests = manifestCandidates.filter((name) => rootFileSet.has(name)).slice(0, 2);
-  const coreSources = pickCoreSourceFiles(codePaths);
+  const rankedSources = rankCoreSourceFiles(codePaths);
+  const coreSources = rankedSources.slice(0, 3);
 
   const [manifestResponses, sourceResponses] = await Promise.all([
     Promise.all(
@@ -139,30 +154,44 @@ export async function fetchPublicRepoContext(repoUrl: string): Promise<RepoConte
   ]);
 
   const manifestChunks: string[] = [];
+  const inspectedManifests: string[] = [];
   for (const entry of manifestResponses) {
     if (entry && typeof entry.json?.content === "string") {
       const decoded = Buffer.from(entry.json.content, "base64").toString("utf-8").slice(0, 1400);
       manifestChunks.push(`--- ${entry.fileName} ---\n${scrubPii(decoded)}`);
+      inspectedManifests.push(entry.fileName);
     }
   }
 
   const sourceChunks: string[] = [];
+  const inspectedSources: string[] = [];
   for (const entry of sourceResponses) {
     if (entry && typeof entry.json?.content === "string") {
       const decoded = Buffer.from(entry.json.content, "base64").toString("utf-8").slice(0, 1200);
       sourceChunks.push(`--- ${entry.filePath} ---\n${scrubPii(decoded)}`);
+      inspectedSources.push(entry.filePath);
     }
   }
 
   let readmeSnippet = "";
+  let readmeInspected = false;
   if (readmeRes && readmeRes.ok) {
     const readmeJson = await readmeRes.json();
     if (typeof readmeJson?.content === "string") {
       readmeSnippet = scrubPii(
         Buffer.from(readmeJson.content, "base64").toString("utf-8").slice(0, 2200)
       );
+      readmeInspected = readmeSnippet.trim().length > 0;
     }
   }
+
+  const inspectedSet = new Set([...inspectedSources, ...inspectedManifests]);
+  const uninspectedFiles = rankedSources
+    .filter((path) => !inspectedSet.has(path))
+    .slice(0, 6);
+
+  const readTotal = inspectedSources.length + inspectedManifests.length + (readmeInspected ? 1 : 0);
+  const scopeNote = `Sampled ${readTotal} key file${readTotal === 1 ? "" : "s"} out of ${totalFilesFound} detected repo files (fast public-API scope, not a full line-by-line audit).`;
 
   return {
     repoName: repoData.full_name || `${parsed.owner}/${parsed.repo}`,
@@ -175,6 +204,14 @@ export async function fetchPublicRepoContext(repoUrl: string): Promise<RepoConte
     manifestSnippet: manifestChunks.join("\n\n"),
     sourceSnippets: sourceChunks.join("\n\n"),
     readmeSnippet: readmeSnippet || "No README found.",
+    inspection: {
+      inspectedSources,
+      inspectedManifests,
+      readmeInspected,
+      totalFilesFound,
+      uninspectedFiles,
+      scopeNote,
+    },
   };
 }
 

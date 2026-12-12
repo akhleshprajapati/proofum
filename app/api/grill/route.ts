@@ -9,6 +9,14 @@ const MODEL_PRIORITY = [
   "nvidia/nemotron-3.5-bolt-e4b",
 ];
 
+const VALID_CATEGORIES = [
+  "Architecture",
+  "Trade-offs",
+  "Edge Cases",
+  "Security",
+  "Pitch Defense",
+] as const;
+
 type Difficulty = "fresher" | "sde1" | "senior";
 
 function extractJson(rawText: string): unknown | null {
@@ -25,6 +33,29 @@ function extractJson(rawText: string): unknown | null {
 function clampScore(val: unknown, fallback: number): number {
   const n = Number(val);
   return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : fallback;
+}
+
+function normalizeCategory(raw: unknown, idx: number): string {
+  const fallback = VALID_CATEGORIES[idx % VALID_CATEGORIES.length];
+  if (typeof raw !== "string") return fallback;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.includes("|") || trimmed.length > 26) {
+    return fallback;
+  }
+  const exact = VALID_CATEGORIES.find((c) => c.toLowerCase() === trimmed.toLowerCase());
+  return exact || trimmed;
+}
+
+function normalizeVerdict(raw: unknown, score: number): string {
+  if (typeof raw === "string") {
+    const trimmed = raw.trim();
+    if (trimmed && !trimmed.includes("|") && trimmed.length <= 42) {
+      return trimmed;
+    }
+  }
+  if (score >= 75) return "Strong Builder Proof";
+  if (score >= 50) return "Needs Sharper Depth";
+  return "Hand-Wavy / Bluff Risk";
 }
 
 async function callNvidiaJson(systemPrompt: string, userPrompt: string) {
@@ -126,6 +157,8 @@ Description: ${repoContext.description}
 Topics: ${repoContext.topics.join(", ") || "None"}
 Root Files & Folders: ${repoContext.files.join(", ") || "Unavailable"}
 Nested Source Paths: ${repoContext.codePaths.join(", ") || "Unavailable"}
+Inspected Manifests: ${repoContext.inspection.inspectedManifests.join(", ") || "None"}
+Inspected Source Files: ${repoContext.inspection.inspectedSources.join(", ") || "None"}
 Dependency / Config Manifests:
 ${repoContext.manifestSnippet || "None detected"}
 Core Source File Excerpts:
@@ -150,13 +183,17 @@ ${manualNotes.slice(0, 1000)}`
       const systemPrompt = `You are ${roleDescription}.
 ${difficultyGuide[difficulty]}
 Generate exactly 5 tough, specific, high-signal questions referencing the actual stack, files, source code excerpts, or claims in the project.
+Rules:
+- Set "category" for each question to EXACTLY ONE label from: "Architecture", "Trade-offs", "Edge Cases", "Security", "Pitch Defense". Never join multiple labels with "|".
+- Set "groundedIn" to the exact inspected file path (e.g. "app/api/grill/route.ts" or "package.json") if the question comes from inspected code, or "README / general structure" if not tied to a read source file.
 Respond with ONLY a valid JSON object matching this exact schema:
 {
   "projectSummary": "1 concise sentence summarizing what this project appears to do.",
   "questions": [
     {
       "id": 1,
-      "category": "Architecture | Trade-offs | Edge Cases | Security | Pitch Defense",
+      "category": "Architecture",
+      "groundedIn": "app/api/grill/route.ts",
       "question": "Specific, probing question tailored directly to this project",
       "whatGoodLooksLike": "Short checklist of what a genuine builder should mention"
     }
@@ -173,8 +210,9 @@ Respond with ONLY a valid JSON object matching this exact schema:
           ? {
               repoName: repoContext.repoName,
               language: repoContext.language,
-              fileCount: repoContext.codePaths.length || repoContext.files.length,
+              fileCount: repoContext.inspection.totalFilesFound,
               files: repoContext.files.slice(0, 12),
+              inspection: repoContext.inspection,
             }
           : null,
         projectSummary:
@@ -186,7 +224,11 @@ Respond with ONLY a valid JSON object matching this exact schema:
               .filter((q): q is Record<string, unknown> => Boolean(q && typeof q === "object"))
               .map((q, idx) => ({
                 id: typeof q.id === "number" ? q.id : idx + 1,
-                category: typeof q.category === "string" && q.category.trim() ? q.category.trim() : "Architecture",
+                category: normalizeCategory(q.category, idx),
+                groundedIn:
+                  typeof q.groundedIn === "string" && q.groundedIn.trim()
+                    ? q.groundedIn.trim().slice(0, 80)
+                    : "README / general structure",
                 question: typeof q.question === "string" ? q.question.trim() : "",
                 whatGoodLooksLike:
                   typeof q.whatGoodLooksLike === "string" ? q.whatGoodLooksLike.trim() : "",
@@ -213,10 +255,11 @@ Respond with ONLY a valid JSON object matching this exact schema:
       persona === "judge" ? "hackathon judge" : "senior engineering interviewer"
     } grading a student's 60-second project defense answer at ${difficulty.toUpperCase()} level.
 Call out vague hand-waving or buzzwords immediately, and reward specific technical reasoning.
+Choose EXACTLY ONE value for "verdict" from: "Strong Builder Proof", "Needs Sharper Depth", or "Hand-Wavy / Bluff Risk".
 Respond with ONLY a valid JSON object:
 {
   "score": 78,
-  "verdict": "Strong Builder Proof | Needs Sharper Depth | Hand-Wavy / Bluff Risk",
+  "verdict": "Strong Builder Proof",
   "rubric": {
     "architecture": 80,
     "edgeCases": 70,
@@ -240,10 +283,7 @@ Respond with ONLY a valid JSON object:
 
     const grade = {
       score: overall,
-      verdict:
-        typeof rawGrade?.verdict === "string" && rawGrade.verdict.trim()
-          ? rawGrade.verdict.trim()
-          : "Needs Sharper Depth",
+      verdict: normalizeVerdict(rawGrade?.verdict, overall),
       rubric: {
         architecture: clampScore(rawRubric.architecture, overall),
         edgeCases: clampScore(rawRubric.edgeCases, overall),

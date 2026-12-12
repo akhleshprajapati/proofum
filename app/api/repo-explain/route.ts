@@ -106,6 +106,8 @@ Description: ${repoContext.description}
 Topics: ${repoContext.topics.join(", ") || "None"}
 Root Files: ${repoContext.files.join(", ") || "Unavailable"}
 Source Paths: ${repoContext.codePaths.join(", ") || "Unavailable"}
+Inspected Manifests: ${repoContext.inspection.inspectedManifests.join(", ") || "None"}
+Inspected Source Files: ${repoContext.inspection.inspectedSources.join(", ") || "None"}
 Manifests:
 ${repoContext.manifestSnippet || "None"}
 Core Source Excerpts:
@@ -113,7 +115,7 @@ ${repoContext.sourceSnippets || "None"}
 README Excerpt:
 ${repoContext.readmeSnippet}`;
 
-      const systemPrompt = `You are a clear, practical senior software engineer helping a student understand a GitHub repository quickly.
+      const systemPrompt = `You are a clear, practical senior software engineer helping a student understand a GitHub repository and document it honestly.
 Respond with ONLY a valid JSON object matching this exact schema:
 {
   "oneLiner": "1 plain-English sentence explaining what this project does and who it is for.",
@@ -125,6 +127,9 @@ Respond with ONLY a valid JSON object matching this exact schema:
       "path": "exact file path from Source Paths or Root Files",
       "role": "Short 1-sentence explanation of what this file does"
     }
+  ],
+  "resumeBullets": [
+    "3 concise, engineering-focused resume bullet points grounded strictly in the detected stack and inspected files. NEVER invent user counts, latency numbers, or percentages — use [ADD METRIC] if an outcome number is missing."
   ]
 }
 Pick up to 6 of the most important files from Source Paths so the student can click them for a deep dive.`;
@@ -159,6 +164,9 @@ Pick up to 6 of the most important files from Source Paths so the student can cl
               .filter((f) => f.path.length > 0)
               .slice(0, 6)
           : [],
+        resumeBullets: Array.isArray(raw?.resumeBullets)
+          ? raw.resumeBullets.filter((s): s is string => typeof s === "string" && s.trim().length > 0).slice(0, 3)
+          : [],
       };
 
       return NextResponse.json({
@@ -166,7 +174,8 @@ Pick up to 6 of the most important files from Source Paths so the student can cl
           repoName: repoContext.repoName,
           language: repoContext.language,
           defaultBranch: repoContext.defaultBranch,
-          fileCount: repoContext.codePaths.length || repoContext.files.length,
+          fileCount: repoContext.inspection.totalFilesFound,
+          inspection: repoContext.inspection,
         },
         codePaths: repoContext.codePaths.slice(0, 30),
         overview,
