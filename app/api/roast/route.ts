@@ -102,23 +102,24 @@ export async function POST(request: Request) {
     let usedModel = "";
 
     for (const model of MODEL_PRIORITY) {
-      const nvidiaResponse = await fetchWithTimeout(
-        "https://integrate.api.nvidia.com/v1/chat/completions",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`,
-          },
-          body: JSON.stringify({
-            model,
-            temperature: 0.4,
-            max_tokens: 1024,
-            chat_template_kwargs: { enable_thinking: false },
-            messages: [
-              {
-                role: "system",
-                content: `You are a brutally honest senior engineering hiring manager reviewing a student resume.
+      try {
+        const nvidiaResponse = await fetchWithTimeout(
+          "https://integrate.api.nvidia.com/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              temperature: 0.4,
+              max_tokens: 1024,
+              chat_template_kwargs: { enable_thinking: false },
+              messages: [
+                {
+                  role: "system",
+                  content: `You are a brutally honest senior engineering hiring manager reviewing a student resume.
 Respond with ONLY a valid JSON object (no markdown fences, no extra commentary) using this exact structure:
 {
   "roastOneLiner": "One sharp, witty, honest sentence summarizing the biggest weakness.",
@@ -132,32 +133,36 @@ Respond with ONLY a valid JSON object (no markdown fences, no extra commentary) 
   ]
 }
 Never use clichés like spearheaded, orchestrated, leveraged, robust, seamless, or cutting-edge. Provide up to 3 rewrites.`,
-              },
-              {
-                role: "user",
-                content: `Roast this anonymized student resume:\n\n${safeText}`,
-              },
-            ],
-          }),
-        }
-      );
+                },
+                {
+                  role: "user",
+                  content: `Roast this anonymized student resume:\n\n${safeText}`,
+                },
+              ],
+            }),
+          }
+        );
 
-      if (!nvidiaResponse.ok) {
-        const errText = await nvidiaResponse.text();
-        console.error(`NVIDIA NIM error (${model}):`, errText);
+        if (!nvidiaResponse.ok) {
+          const errText = await nvidiaResponse.text();
+          console.error(`NVIDIA NIM error (${model}):`, errText);
+          continue;
+        }
+
+        const data = await nvidiaResponse.json();
+        const rawContent = data?.choices?.[0]?.message?.content;
+
+        if (typeof rawContent === "string") {
+          const parsed = extractJsonObject(rawContent);
+          if (parsed) {
+            aiFeedback = parsed;
+            usedModel = model;
+            break;
+          }
+        }
+      } catch (err) {
+        console.error(`NVIDIA NIM request failed (${model}):`, err);
         continue;
-      }
-
-      const data = await nvidiaResponse.json();
-      const rawContent = data?.choices?.[0]?.message?.content;
-
-      if (typeof rawContent === "string") {
-        const parsed = extractJsonObject(rawContent);
-        if (parsed) {
-          aiFeedback = parsed;
-          usedModel = model;
-          break;
-        }
       }
     }
 
