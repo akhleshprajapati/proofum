@@ -232,24 +232,24 @@ export default function CampusSurvivalPage() {
   }, [exams, trackedHacks]);
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10">
+    <main className="max-w-6xl mx-auto px-4 py-10 animate-fade-up">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium mb-3">
             <GraduationCap className="w-3.5 h-3.5" />
             100% Local-First Semester Utilities
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Campus <span className="text-emerald-400">Survival Kit</span>
+            Campus <span className="text-emerald-700">Survival Kit</span>
           </h1>
-          <p className="text-zinc-400 text-sm mt-1">
+          <p className="text-slate-600 text-sm mt-1">
             Protect your attendance margin, forecast SGPA/CGPA, catch exam-hackathon clashes, and claim free student dev tools.
           </p>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
+        <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-white border border-[#DBEAFE]">
           {(
             [
               ["attendance", "Attendance", BookOpen],
@@ -264,8 +264,8 @@ export default function CampusSurvivalPage() {
               onClick={() => setActiveTab(key)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
                 activeTab === key
-                  ? "bg-emerald-400 text-zinc-950"
-                  : "text-zinc-400 hover:text-zinc-100"
+                  ? "bg-[#1D4ED8] text-white"
+                  : "text-slate-600 hover:text-[#0F172A]"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -280,19 +280,19 @@ export default function CampusSurvivalPage() {
         <section className="space-y-6">
           <form
             onSubmit={handleAddSubject}
-            className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
+            className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
           >
-            <label className="space-y-1 text-xs text-zinc-400 lg:col-span-2">
+            <label className="space-y-1 text-xs text-slate-600 lg:col-span-2">
               <span>Subject / Course Name</span>
               <input
                 required
                 value={subName}
                 onChange={(e) => setSubName(e.target.value)}
                 placeholder="e.g., Discrete Structures or Probability"
-                className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
               />
             </label>
-            <label className="space-y-1 text-xs text-zinc-400">
+            <label className="space-y-1 text-xs text-slate-600">
               <span>Attended / Total</span>
               <div className="flex items-center gap-1.5">
                 <input
@@ -300,19 +300,19 @@ export default function CampusSurvivalPage() {
                   min={0}
                   value={subAttended}
                   onChange={(e) => setSubAttended(e.target.value)}
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                  className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
                 />
-                <span className="text-zinc-500">/</span>
+                <span className="text-slate-500">/</span>
                 <input
                   type="number"
                   min={0}
                   value={subTotal}
                   onChange={(e) => setSubTotal(e.target.value)}
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                  className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
                 />
               </div>
             </label>
-            <label className="space-y-1 text-xs text-zinc-400">
+            <label className="space-y-1 text-xs text-slate-600">
               <span>Target %</span>
               <input
                 type="number"
@@ -320,12 +320,12 @@ export default function CampusSurvivalPage() {
                 max={100}
                 value={subTarget}
                 onChange={(e) => setSubTarget(e.target.value)}
-                className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
               />
             </label>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add Subject
@@ -334,7 +334,7 @@ export default function CampusSurvivalPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {subjects.length === 0 && (
-              <div className="md:col-span-2 rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
+              <div className="md:col-span-2 rounded-2xl border border-dashed border-[#DBEAFE] bg-[#F8FAFF] p-8 text-center text-sm text-slate-600">
                 No subjects tracked yet. Add your first subject above to calculate safe skips and recovery classes.
               </div>
             )}
@@ -345,14 +345,14 @@ export default function CampusSurvivalPage() {
                   key={sub.id}
                   className={`rounded-2xl p-5 border space-y-4 ${
                     !stats.hasClasses || stats.isSafe
-                      ? "bg-zinc-900/75 border-zinc-800"
-                      : "bg-red-950/20 border-red-500/40"
+                      ? "bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border-[#DBEAFE]"
+                      : "bg-red-50/80 border-red-200"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="text-base font-bold text-white">{sub.name}</h2>
-                      <p className="text-xs text-zinc-400 mt-0.5">
+                      <h2 className="text-base font-bold text-[#0F172A]">{sub.name}</h2>
+                      <p className="text-xs text-slate-600 mt-0.5">
                         {sub.attended} / {sub.total} classes attended • Target: {sub.target}%
                       </p>
                     </div>
@@ -360,10 +360,10 @@ export default function CampusSurvivalPage() {
                       <span
                         className={`text-2xl font-black font-mono ${
                           !stats.hasClasses
-                            ? "text-zinc-400"
+                            ? "text-slate-600"
                             : stats.isSafe
-                              ? "text-emerald-400"
-                              : "text-red-400"
+                              ? "text-emerald-700"
+                              : "text-red-700"
                         }`}
                       >
                         {stats.hasClasses ? `${stats.percent}%` : "—"}
@@ -372,7 +372,7 @@ export default function CampusSurvivalPage() {
                         type="button"
                         aria-label={`Remove ${sub.name}`}
                         onClick={() => removeSubject(sub.id)}
-                        className="text-zinc-500 hover:text-red-400 cursor-pointer"
+                        className="text-slate-500 hover:text-red-700 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -380,14 +380,14 @@ export default function CampusSurvivalPage() {
                   </div>
 
                   {/* Progress bar */}
-                  <div className="w-full h-2 rounded-full bg-zinc-950 overflow-hidden border border-zinc-800">
+                  <div className="w-full h-2 rounded-full bg-[#F8FAFF] overflow-hidden border border-[#DBEAFE]">
                     <div
                       className={`h-full transition-all ${
                         !stats.hasClasses
-                          ? "bg-zinc-700"
+                          ? "bg-slate-200"
                           : stats.isSafe
-                            ? "bg-emerald-400"
-                            : "bg-red-400"
+                            ? "bg-emerald-600"
+                            : "bg-red-500"
                       }`}
                       style={{ width: `${stats.hasClasses ? Math.min(100, stats.percent) : 0}%` }}
                     />
@@ -397,15 +397,15 @@ export default function CampusSurvivalPage() {
                   <div
                     className={`p-3 rounded-xl text-xs font-medium flex items-center gap-2 ${
                       !stats.hasClasses
-                        ? "bg-zinc-800/60 border border-zinc-700/60 text-zinc-300"
+                        ? "bg-slate-100 border border-[#BFDBFE] text-slate-700"
                         : stats.isSafe
-                          ? "bg-emerald-500/10 border border-emerald-500/25 text-emerald-300"
-                          : "bg-red-500/15 border border-red-500/30 text-red-200"
+                          ? "bg-emerald-50 border border-emerald-200 text-emerald-700"
+                          : "bg-red-50 border border-red-200 text-red-800"
                     }`}
                   >
                     {!stats.hasClasses ? (
                       <>
-                        <CheckCircle2 className="w-4 h-4 shrink-0 text-zinc-400" />
+                        <CheckCircle2 className="w-4 h-4 shrink-0 text-slate-600" />
                         <span>
                           No classes logged yet. Tap <strong>+1 Present</strong> or <strong>+1 Missed</strong> once classes begin.
                         </span>
@@ -443,21 +443,21 @@ export default function CampusSurvivalPage() {
                     <button
                       type="button"
                       onClick={() => markClass(sub.id, 1, 1)}
-                      className="flex-1 py-2 rounded-xl text-xs font-bold bg-emerald-400/15 hover:bg-emerald-400/25 text-emerald-300 border border-emerald-400/30 cursor-pointer"
+                      className="flex-1 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer"
                     >
                       +1 Present
                     </button>
                     <button
                       type="button"
                       onClick={() => markClass(sub.id, 0, 1)}
-                      className="flex-1 py-2 rounded-xl text-xs font-bold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 cursor-pointer"
+                      className="flex-1 py-2 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 cursor-pointer"
                     >
                       +1 Missed
                     </button>
                     <button
                       type="button"
                       onClick={() => markClass(sub.id, -1, -1)}
-                      className="px-3 py-2 rounded-xl text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer"
+                      className="px-3 py-2 rounded-xl text-xs bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-slate-700 cursor-pointer"
                       title="Undo 1 attended class"
                     >
                       -1
@@ -475,30 +475,30 @@ export default function CampusSurvivalPage() {
         <section className="space-y-6">
           {/* Live Score Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
-              <p className="text-xs uppercase tracking-wider text-zinc-400">Predicted SGPA</p>
-              <p className="text-4xl font-black text-emerald-400 mt-1 font-mono">
+            <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
+              <p className="text-xs uppercase tracking-wider text-slate-600">Predicted SGPA</p>
+              <p className="text-4xl font-black text-emerald-700 mt-1 font-mono">
                 {gpaSummary.sgpa}
               </p>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Based on {gpaSummary.semCredits} semester credits (10-pt scale)
               </p>
             </div>
 
-            <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
-              <p className="text-xs uppercase tracking-wider text-zinc-400">Projected Cumulative CGPA</p>
-              <p className="text-4xl font-black text-violet-400 mt-1 font-mono">
+            <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
+              <p className="text-xs uppercase tracking-wider text-slate-600">Projected Cumulative CGPA</p>
+              <p className="text-4xl font-black text-[#1D4ED8] mt-1 font-mono">
                 {gpaSummary.projectedCgpa ?? "—"}
               </p>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {gpaSummary.projectedCgpa
                   ? "Combined with previous semesters"
                   : "Enter previous CGPA & credits below"}
               </p>
             </div>
 
-            <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5 space-y-2">
-              <p className="text-xs uppercase tracking-wider text-zinc-400">Previous Record (Optional)</p>
+            <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 space-y-2">
+              <p className="text-xs uppercase tracking-wider text-slate-600">Previous Record (Optional)</p>
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="number"
@@ -508,7 +508,7 @@ export default function CampusSurvivalPage() {
                   value={prevCgpa}
                   onChange={(e) => saveGpaState(courses, e.target.value, prevCredits)}
                   placeholder="Prev CGPA"
-                  className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                  className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
                 />
                 <input
                   type="number"
@@ -516,20 +516,20 @@ export default function CampusSurvivalPage() {
                   value={prevCredits}
                   onChange={(e) => saveGpaState(courses, prevCgpa, e.target.value)}
                   placeholder="Prev Credits"
-                  className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                  className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
                 />
               </div>
             </div>
           </div>
 
           {/* Course Rows */}
-          <div className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-5 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
-              <h2 className="text-base font-bold text-white">Semester Courses</h2>
+          <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-[#DBEAFE]">
+              <h2 className="text-base font-bold text-[#0F172A]">Semester Courses</h2>
               <button
                 type="button"
                 onClick={addCourseRow}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Course
               </button>
@@ -538,15 +538,15 @@ export default function CampusSurvivalPage() {
             {courses.map((course) => (
               <div
                 key={course.id}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-zinc-950 border border-zinc-800 rounded-xl p-3"
+                className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-[#F8FAFF] border border-[#DBEAFE] rounded-xl p-3"
               >
                 <input
                   value={course.name}
                   onChange={(e) => updateCourse(course.id, { name: e.target.value })}
                   placeholder="Course name"
-                  className="sm:col-span-5 rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                  className="sm:col-span-5 rounded-lg bg-white border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
                 />
-                <label className="sm:col-span-3 flex items-center gap-2 text-xs text-zinc-400">
+                <label className="sm:col-span-3 flex items-center gap-2 text-xs text-slate-600">
                   <span>Credits:</span>
                   <input
                     type="number"
@@ -556,7 +556,7 @@ export default function CampusSurvivalPage() {
                     onChange={(e) =>
                       updateCourse(course.id, { credits: parseFloat(e.target.value) || 0 })
                     }
-                    className="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-2 text-xs text-zinc-100"
+                    className="w-full rounded-lg bg-white border border-[#DBEAFE] px-2.5 py-2 text-xs text-[#0F172A]"
                   />
                 </label>
                 <select
@@ -564,7 +564,7 @@ export default function CampusSurvivalPage() {
                   onChange={(e) =>
                     updateCourse(course.id, { gradePoint: parseFloat(e.target.value) })
                   }
-                  className="sm:col-span-3 rounded-lg bg-zinc-900 border border-zinc-800 px-2.5 py-2 text-xs text-zinc-100"
+                  className="sm:col-span-3 rounded-lg bg-white border border-[#DBEAFE] px-2.5 py-2 text-xs text-[#0F172A]"
                 >
                   {GRADE_SCALE.map((g) => (
                     <option key={g.points} value={g.points}>
@@ -575,7 +575,7 @@ export default function CampusSurvivalPage() {
                 <button
                   type="button"
                   onClick={() => removeCourse(course.id)}
-                  className="sm:col-span-1 flex justify-end text-zinc-500 hover:text-red-400 cursor-pointer"
+                  className="sm:col-span-1 flex justify-end text-slate-500 hover:text-red-700 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -590,28 +590,28 @@ export default function CampusSurvivalPage() {
         <section className="space-y-6">
           {/* Collision Warnings */}
           {collisions.length > 0 ? (
-            <div className="bg-amber-500/10 border border-amber-500/40 rounded-2xl p-5 space-y-2.5">
-              <h2 className="text-sm font-bold text-amber-300 flex items-center gap-2">
+            <div className="bg-amber-50 border border-amber-300 rounded-2xl p-5 space-y-2.5">
+              <h2 className="text-sm font-bold text-amber-700 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
                 {collisions.length} Exam–Hackathon Collision Warning{collisions.length > 1 ? "s" : ""} Detected!
               </h2>
               {collisions.map((c, idx) => (
                 <div
                   key={idx}
-                  className="text-xs text-zinc-200 bg-zinc-950/70 border border-amber-500/20 rounded-xl p-3 flex flex-wrap justify-between gap-2"
+                  className="text-xs text-[#0F172A] bg-[#F8FAFF] border border-amber-200 rounded-xl p-3 flex flex-wrap justify-between gap-2"
                 >
                   <span>
                     <strong>{c.exam.title}</strong> ({c.exam.date}) clashes with tracked hackathon{" "}
-                    <strong className="text-emerald-300">{c.hack.title}</strong> (Deadline: {c.hack.deadline})
+                    <strong className="text-emerald-700">{c.hack.title}</strong> (Deadline: {c.hack.deadline})
                   </span>
-                  <span className="font-mono text-amber-300 font-bold">
+                  <span className="font-mono text-amber-700 font-bold">
                     {c.gapDays === 0 ? "SAME DAY" : `${c.gapDays} day(s) apart`}
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 text-xs text-emerald-300 flex items-center gap-2">
+            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-700 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>
                 No collisions detected between your {exams.length} logged exam(s) and {trackedHacks.length} tracked hackathon(s).
@@ -622,19 +622,19 @@ export default function CampusSurvivalPage() {
           {/* Add Exam Form */}
           <form
             onSubmit={handleAddExam}
-            className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+            className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
           >
-            <label className="space-y-1 text-xs text-zinc-400 sm:col-span-2">
+            <label className="space-y-1 text-xs text-slate-600 sm:col-span-2">
               <span>Exam / Quiz / Lab Viva Name</span>
               <input
                 required
                 value={examTitle}
                 onChange={(e) => setExamTitle(e.target.value)}
                 placeholder="e.g., Discrete Structures Midterm"
-                className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+                className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
               />
             </label>
-            <label className="space-y-1 text-xs text-zinc-400">
+            <label className="space-y-1 text-xs text-slate-600">
               <span>Date &amp; Type</span>
               <div className="flex gap-1.5">
                 <input
@@ -642,12 +642,12 @@ export default function CampusSurvivalPage() {
                   type="date"
                   value={examDate}
                   onChange={(e) => setExamDate(e.target.value)}
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 py-2 text-xs text-zinc-100"
+                  className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-2.5 py-2 text-xs text-[#0F172A]"
                 />
                 <select
                   value={examType}
                   onChange={(e) => setExamType(e.target.value as CampusExam["type"])}
-                  className="rounded-xl bg-zinc-950 border border-zinc-800 px-2 py-2 text-xs text-zinc-100"
+                  className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-2 py-2 text-xs text-[#0F172A]"
                 >
                   <option value="Midterm">Midterm</option>
                   <option value="Endsem">Endsem</option>
@@ -658,42 +658,42 @@ export default function CampusSurvivalPage() {
             </label>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Log Exam
             </button>
           </form>
 
           {/* Exam List */}
-          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 space-y-2.5">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
-              <h2 className="text-base font-bold text-white">Upcoming Academic Dates</h2>
-              <Link href="/radar" className="text-xs text-emerald-400 hover:underline">
+          <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 space-y-2.5">
+            <div className="flex items-center justify-between pb-2 border-b border-[#DBEAFE]">
+              <h2 className="text-base font-bold text-[#0F172A]">Upcoming Academic Dates</h2>
+              <Link href="/radar" className="text-xs text-emerald-700 hover:underline">
                 Manage Tracked Hackathons →
               </Link>
             </div>
             {exams.length === 0 ? (
-              <p className="text-xs text-zinc-500 py-4 text-center">
+              <p className="text-xs text-slate-500 py-4 text-center">
                 No exams added yet. Log your midterm or quiz dates above to automatically check for hackathon schedule clashes.
               </p>
             ) : (
               exams.map((ex) => (
                 <div
                   key={ex.id}
-                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs"
+                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-xs"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 font-semibold">
+                    <span className="px-2 py-0.5 rounded bg-[#DBEAFE] text-[#1D4ED8] font-semibold">
                       {ex.type}
                     </span>
-                    <span className="font-semibold text-zinc-100">{ex.title}</span>
+                    <span className="font-semibold text-[#0F172A]">{ex.title}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-zinc-400">{ex.date}</span>
+                    <span className="font-mono text-slate-600">{ex.date}</span>
                     <button
                       type="button"
                       onClick={() => removeExam(ex.id)}
-                      className="text-zinc-500 hover:text-red-400 cursor-pointer"
+                      className="text-slate-500 hover:text-red-700 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -717,18 +717,18 @@ export default function CampusSurvivalPage() {
                   onClick={() => setPerkFilter(cat)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition ${
                     perkFilter === cat
-                      ? "bg-violet-600 text-white"
-                      : "bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-100"
+                      ? "bg-[#1D4ED8] text-white"
+                      : "bg-white border border-[#DBEAFE] text-slate-600 hover:text-[#0F172A]"
                   }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
-            <span className="text-xs text-zinc-400 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="text-xs text-slate-600 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
               Claimed:{" "}
-              <strong className="text-emerald-400">
+              <strong className="text-emerald-700">
                 {Object.values(claimedPerks).filter(Boolean).length} / {STUDENT_PERKS.length}
               </strong>
             </span>
@@ -743,40 +743,40 @@ export default function CampusSurvivalPage() {
                     key={perk.id}
                     className={`rounded-2xl p-5 border flex flex-col justify-between gap-4 transition ${
                       isClaimed
-                        ? "bg-emerald-500/10 border-emerald-500/30"
-                        : "bg-zinc-900/75 border-zinc-800 hover:border-violet-500/40"
+                        ? "bg-emerald-50 border-emerald-200"
+                        : "bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border-[#DBEAFE] hover:border-[#3B82F6]"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-violet-500/15 border border-violet-500/30 text-violet-300">
+                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
                           {perk.category}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300">
+                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700">
                           {perk.value}
                         </span>
                       </div>
-                      <h2 className="text-base font-bold text-white">{perk.name}</h2>
-                      <p className="text-xs text-zinc-300 mt-1.5 leading-relaxed">{perk.summary}</p>
-                      <p className="text-[11px] text-zinc-500 mt-2">
+                      <h2 className="text-base font-bold text-[#0F172A]">{perk.name}</h2>
+                      <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">{perk.summary}</p>
+                      <p className="text-[11px] text-slate-500 mt-2">
                         <strong>How to verify:</strong> {perk.eligibility}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#DBEAFE]">
                       <button
                         type="button"
                         onClick={() => togglePerkClaimed(perk.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-300 hover:text-emerald-300 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-[#1D4ED8] cursor-pointer"
                       >
                         {isClaimed ? (
                           <>
-                            <CheckSquare className="w-4 h-4 text-emerald-400" />
+                            <CheckSquare className="w-4 h-4 text-emerald-700" />
                             Claimed
                           </>
                         ) : (
                           <>
-                            <Square className="w-4 h-4 text-zinc-500" />
+                            <Square className="w-4 h-4 text-slate-500" />
                             Mark Claimed
                           </>
                         )}
@@ -786,7 +786,7 @@ export default function CampusSurvivalPage() {
                         href={perk.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-[#1D4ED8]"
                       >
                         Claim Offer <ExternalLink className="w-3.5 h-3.5" />
                       </a>

@@ -347,18 +347,18 @@ export default function RadarPage() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10">
+    <main className="max-w-6xl mx-auto px-4 py-10 animate-fade-up">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-3">
-            <Radar className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-medium mb-3">
+            <Radar className="w-3.5 h-3.5 text-[#1D4ED8]" />
             Live Multi-Platform Feed {meta ? `• Synced ${meta.lastSynced}` : ""}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Smart Hackathon <span className="text-emerald-400">Radar</span>
+            Smart Hackathon <span className="text-[#1D4ED8]">Radar</span>
           </h1>
-          <p className="text-zinc-400 text-sm mt-1">
+          <p className="text-slate-600 text-sm mt-1">
             Filter real hackathons by city, degree, year, and resume screening—then tailor your resume in 1 click.
           </p>
         </div>
@@ -367,31 +367,31 @@ export default function RadarPage() {
           <button
             type="button"
             onClick={() => setShowCustomModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Local / College Hack
           </button>
-          <div className="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm">
-            <span className="text-zinc-400">Showing: </span>
-            <span className="font-bold text-white">{filteredWithMatch.length}</span>
+          <div className="px-4 py-2.5 rounded-xl bg-white border border-[#DBEAFE] text-xs sm:text-sm">
+            <span className="text-slate-600">Showing: </span>
+            <span className="font-bold text-[#0F172A]">{filteredWithMatch.length}</span>
             <span className="text-zinc-600 mx-1.5">|</span>
-            <span className="text-zinc-400">Tracked: </span>
-            <span className="font-bold text-emerald-400">{trackedCount}</span>
+            <span className="text-slate-600">Tracked: </span>
+            <span className="font-bold text-[#1D4ED8]">{trackedCount}</span>
           </div>
         </div>
       </div>
 
       {/* Skill-Match Connection Banner (#8) */}
       {resumeTokens.length === 0 && (
-        <div className="mb-6 p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span className="text-violet-200 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="mb-6 p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span className="text-[#1D4ED8] flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#1D4ED8] shrink-0" />
             Save a resume in Resume Studio to unlock automatic Skill-Match % scores on every hackathon card.
           </span>
           <Link
             href="/resume"
-            className="px-3 py-1.5 rounded-lg bg-emerald-400 text-zinc-950 font-semibold hover:bg-emerald-300"
+            className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white font-semibold hover:bg-[#0F172A]"
           >
             Open Resume Studio
           </Link>
@@ -399,16 +399,16 @@ export default function RadarPage() {
       )}
 
       {/* Search + Mode + Eligibility Dropdowns + Quality Chips */}
-      <section className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+      <section className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
         <div className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search title, organizer, city, skill (AI, Python, IoT, Web3)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
             />
           </div>
 
@@ -420,8 +420,8 @@ export default function RadarPage() {
                 onClick={() => setModeFilter(mode)}
                 className={`px-3 py-2 rounded-xl text-xs font-semibold capitalize transition cursor-pointer ${
                   modeFilter === mode
-                    ? "bg-emerald-400 text-zinc-950"
-                    : "bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-zinc-100"
+                    ? "bg-[#1D4ED8] text-white"
+                    : "bg-[#F8FAFF] text-slate-600 border border-[#DBEAFE] hover:text-[#0F172A]"
                 }`}
               >
                 {mode === "tracked" ? `Tracked (${trackedCount})` : mode}
@@ -431,15 +431,15 @@ export default function RadarPage() {
         </div>
 
         {/* Requirement Dropdowns: City, Degree, Study Year, Platform, Sort */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-zinc-800/80">
-          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-[#DBEAFE]">
+          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
             <span className="flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-emerald-400" /> City / Location
+              <MapPin className="w-3 h-3 text-[#1D4ED8]" /> City / Location
             </span>
             <select
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
-              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
             >
               {cityOptions.map((c) => (
                 <option key={c} value={c}>
@@ -449,14 +449,14 @@ export default function RadarPage() {
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
             <span className="flex items-center gap-1">
-              <GraduationCap className="w-3 h-3 text-violet-400" /> Eligible Degree
+              <GraduationCap className="w-3 h-3 text-[#1D4ED8]" /> Eligible Degree
             </span>
             <select
               value={degreeFilter}
               onChange={(e) => setDegreeFilter(e.target.value)}
-              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
             >
               {DEGREE_OPTIONS.map((d) => (
                 <option key={d} value={d}>
@@ -466,14 +466,14 @@ export default function RadarPage() {
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
             <span className="flex items-center gap-1">
-              <Users className="w-3 h-3 text-emerald-400" /> Study Year
+              <Users className="w-3 h-3 text-[#1D4ED8]" /> Study Year
             </span>
             <select
               value={yearFilter}
               onChange={(e) => setYearFilter(e.target.value)}
-              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
             >
               {YEAR_OPTIONS.map((y) => (
                 <option key={y} value={y}>
@@ -483,14 +483,14 @@ export default function RadarPage() {
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
             <span className="flex items-center gap-1">
-              <SlidersHorizontal className="w-3 h-3 text-violet-400" /> Platform
+              <SlidersHorizontal className="w-3 h-3 text-[#1D4ED8]" /> Platform
             </span>
             <select
               value={platformFilter}
               onChange={(e) => setPlatformFilter(e.target.value)}
-              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
             >
               {platformOptions.map((p) => (
                 <option key={p} value={p}>
@@ -500,12 +500,12 @@ export default function RadarPage() {
             </select>
           </label>
 
-          <label className="flex flex-col gap-1 text-[11px] text-zinc-400">
+          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
             <span>Sort Order</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "deadline" | "match")}
-              className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
             >
               <option value="deadline">Soonest Deadline</option>
               <option value="match">Best Resume Skill Match</option>
@@ -514,9 +514,9 @@ export default function RadarPage() {
         </div>
 
         {/* Quality & Requirement Chips */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DBEAFE]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-zinc-500 flex items-center gap-1 mr-1">
+            <span className="text-xs text-slate-500 flex items-center gap-1 mr-1">
               <Filter className="w-3.5 h-3.5" />
               Requirements:
             </span>
@@ -529,8 +529,8 @@ export default function RadarPage() {
                   onClick={() => toggleTag(key)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
                     active
-                      ? "bg-violet-500/20 border-violet-400 text-violet-200"
-                      : "bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                      ? "bg-[#DBEAFE] border-[#3B82F6] text-[#1D4ED8]"
+                      : "bg-[#F8FAFF] border-[#DBEAFE] text-slate-600 hover:border-[#93C5FD]"
                   }`}
                 >
                   {label}
@@ -542,7 +542,7 @@ export default function RadarPage() {
           <button
             type="button"
             onClick={resetAllFilters}
-            className="text-xs text-zinc-400 hover:text-emerald-300 underline cursor-pointer"
+            className="text-xs text-slate-600 hover:text-[#1D4ED8] underline cursor-pointer"
           >
             Reset Filters
           </button>
@@ -551,14 +551,14 @@ export default function RadarPage() {
 
       {/* Hackathon Cards */}
       {loading ? (
-        <p className="text-zinc-400 text-sm">Loading live hackathons...</p>
+        <p className="text-slate-600 text-sm">Loading live hackathons...</p>
       ) : filteredWithMatch.length === 0 ? (
-        <div className="text-center py-14 bg-zinc-900/40 border border-zinc-800 rounded-2xl">
-          <p className="text-zinc-300 font-medium">No hackathons match those filters.</p>
+        <div className="text-center py-14 bg-[#F8FAFF] border border-[#DBEAFE] rounded-2xl">
+          <p className="text-slate-700 font-medium">No hackathons match those filters.</p>
           <button
             type="button"
             onClick={resetAllFilters}
-            className="mt-3 text-xs px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-300 cursor-pointer"
+            className="mt-3 text-xs px-4 py-2 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#1D4ED8] cursor-pointer"
           >
             Reset All Filters
           </button>
@@ -574,22 +574,22 @@ export default function RadarPage() {
             return (
               <article
                 key={ev.id}
-                className="bg-zinc-900/75 border border-zinc-800 hover:border-violet-500/40 rounded-2xl p-5 flex flex-col justify-between gap-4 transition"
+                className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] hover:border-[#3B82F6] rounded-2xl p-5 flex flex-col justify-between gap-4 transition"
               >
                 <div>
                   {/* Top Badges Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-violet-500/15 border border-violet-500/30 text-violet-300">
+                      <span className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
                         {ev.platform}
                       </span>
                       {resumeTokens.length > 0 && match.percent > 0 && (
-                        <span className="px-2.5 py-0.5 text-xs font-bold rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">
+                        <span className="px-2.5 py-0.5 text-xs font-bold rounded-md bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8]">
                           {match.percent}% Skill Match
                         </span>
                       )}
                       {needsResume && (
-                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 border border-amber-200 text-amber-700">
                           Resume Screening
                         </span>
                       )}
@@ -598,8 +598,8 @@ export default function RadarPage() {
                     <span
                       className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md ${
                         daysLeft <= 10
-                          ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                          : "bg-zinc-800 text-zinc-300"
+                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          : "bg-[#EFF6FF] text-slate-700"
                       }`}
                     >
                       <Clock className="w-3 h-3" />
@@ -607,30 +607,30 @@ export default function RadarPage() {
                     </span>
                   </div>
 
-                  <h2 className="text-lg font-bold text-white leading-snug">{ev.title}</h2>
+                  <h2 className="text-lg font-bold text-[#0F172A] leading-snug">{ev.title}</h2>
                   {ev.organizer && (
-                    <p className="text-xs text-zinc-500 mt-0.5">{ev.organizer}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{ev.organizer}</p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-zinc-400 mt-2.5">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 mt-2.5">
                     <span className="inline-flex items-center gap-1 capitalize">
-                      <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                      <MapPin className="w-3.5 h-3.5 text-[#1D4ED8]" />
                       {ev.mode} • {ev.city}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-zinc-200 font-medium">
-                      <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="inline-flex items-center gap-1 text-[#0F172A] font-medium">
+                      <Trophy className="w-3.5 h-3.5 text-amber-700" />
                       {ev.prize}
                     </span>
                     {ev.teamSize && (
                       <span className="inline-flex items-center gap-1">
-                        <Users className="w-3.5 h-3.5 text-violet-400" />
+                        <Users className="w-3.5 h-3.5 text-[#1D4ED8]" />
                         {ev.teamSize}
                       </span>
                     )}
                   </div>
 
                   {/* Eligibility Summary */}
-                  <p className="text-[11px] text-zinc-500 mt-2">
+                  <p className="text-[11px] text-slate-500 mt-2">
                     Degrees: {(ev.degrees || ["Check Eligibility"]).join(", ")} • Years:{" "}
                     {(ev.years || ["Check Eligibility"]).join(", ")}
                   </p>
@@ -640,7 +640,7 @@ export default function RadarPage() {
                     {ev.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/10 border border-emerald-500/25 text-emerald-300"
+                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]"
                       >
                         {TAG_LABELS[tag] ?? tag}
                       </span>
@@ -656,8 +656,8 @@ export default function RadarPage() {
                           key={skill}
                           className={`px-2 py-0.5 rounded-md text-[11px] border ${
                             isHit
-                              ? "bg-emerald-500/20 border-emerald-400/40 text-emerald-200 font-medium"
-                              : "bg-zinc-950 border-zinc-800 text-zinc-400"
+                              ? "bg-[#DBEAFE] border-[#93C5FD] text-[#1D4ED8] font-medium"
+                              : "bg-[#F8FAFF] border-[#DBEAFE] text-slate-600"
                           }`}
                         >
                           {isHit ? `✓ ${skill}` : skill}
@@ -668,15 +668,15 @@ export default function RadarPage() {
                 </div>
 
                 {/* Action Bar */}
-                <div className="space-y-2.5 pt-3 border-t border-zinc-800/80">
+                <div className="space-y-2.5 pt-3 border-t border-[#DBEAFE]">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => toggleTrack(ev.id)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                         status
-                          ? "bg-emerald-400/15 text-emerald-300 border border-emerald-400/30"
-                          : "bg-zinc-800 hover:bg-zinc-700 text-zinc-200"
+                          ? "bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]"
+                          : "bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A]"
                       }`}
                     >
                       {status ? (
@@ -696,7 +696,7 @@ export default function RadarPage() {
                       <button
                         type="button"
                         onClick={() => cycleStatus(ev.id)}
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-medium capitalize bg-violet-500/20 text-violet-200 border border-violet-500/30 hover:bg-violet-500/30 cursor-pointer"
+                        className="px-2.5 py-1.5 rounded-lg text-xs font-medium capitalize bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE] cursor-pointer"
                       >
                         {status}
                       </button>
@@ -707,8 +707,8 @@ export default function RadarPage() {
                       onClick={() => setActiveWarEvent(ev)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition cursor-pointer ${
                         hasWarNotes
-                          ? "bg-violet-500/20 border-violet-400/40 text-violet-200"
-                          : "bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-700"
+                          ? "bg-[#DBEAFE] border-[#93C5FD] text-[#1D4ED8]"
+                          : "bg-[#F8FAFF] border-[#DBEAFE] text-slate-700 hover:border-[#93C5FD]"
                       }`}
                     >
                       <ClipboardList className="w-3.5 h-3.5" />
@@ -719,7 +719,7 @@ export default function RadarPage() {
                       type="button"
                       onClick={() => downloadHackathonIcs(ev)}
                       title="Download .ics calendar reminder"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-emerald-400/40 hover:text-emerald-300 transition cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F8FAFF] border border-[#DBEAFE] text-slate-700 hover:border-[#3B82F6] hover:text-[#1D4ED8] transition cursor-pointer"
                     >
                       <CalendarPlus className="w-3.5 h-3.5" />
                       .ics
@@ -730,7 +730,7 @@ export default function RadarPage() {
                         type="button"
                         onClick={() => handleDeleteCustom(ev.id)}
                         title="Delete custom hackathon"
-                        className="p-1.5 rounded-lg text-zinc-500 hover:text-red-400 cursor-pointer ml-auto"
+                        className="p-1.5 rounded-lg text-slate-500 hover:text-red-700 cursor-pointer ml-auto"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -743,8 +743,8 @@ export default function RadarPage() {
                       onClick={() => handleTailorForHackathon(ev)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                         needsResume
-                          ? "bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
-                          : "bg-violet-500/15 text-violet-200 border border-violet-500/30 hover:bg-violet-500/25"
+                          ? "bg-[#1D4ED8] text-white hover:bg-[#0F172A]"
+                          : "bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE]"
                       }`}
                     >
                       <FileText className="w-3.5 h-3.5" />
@@ -755,7 +755,7 @@ export default function RadarPage() {
                       href={/^https?:\/\//i.test(ev.url) ? ev.url : "#"}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-300 hover:text-emerald-300 transition"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-[#1D4ED8] transition"
                     >
                       Open Event
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -770,24 +770,24 @@ export default function RadarPage() {
 
       {/* Upgrade #7: Slide-Over Hackathon War Room Drawer */}
       {activeWarEvent && (
-        <div className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm flex justify-end">
-          <div className="w-full max-w-md bg-zinc-950 border-l border-zinc-800 h-full overflow-y-auto p-6 space-y-5">
-            <div className="flex items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+        <div className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs backdrop-blur-sm flex justify-end">
+          <div className="w-full max-w-md bg-[#F8FAFF] border-l border-[#DBEAFE] h-full overflow-y-auto p-6 space-y-5">
+            <div className="flex items-start justify-between gap-3 border-b border-[#DBEAFE] pb-4">
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-emerald-400 font-bold">
+                <p className="text-[11px] uppercase tracking-wider text-[#1D4ED8] font-bold">
                   Hackathon War Room (Saved Locally)
                 </p>
-                <h2 className="text-lg font-bold text-white mt-1">
+                <h2 className="text-lg font-bold text-[#0F172A] mt-1">
                   {activeWarEvent.title}
                 </h2>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Deadline: {activeWarEvent.deadline} • {activeWarEvent.city}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveWarEvent(null)}
-                className="p-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-white text-slate-600 hover:text-[#0F172A] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -798,31 +798,31 @@ export default function RadarPage() {
               return (
                 <div className="space-y-4">
                   <label className="block space-y-1.5">
-                    <span className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-slate-700">
                       Team Members &amp; Roles
                     </span>
                     <input
                       value={note.teamMembers}
                       onChange={(e) => updateActiveWarNote({ teamMembers: e.target.value })}
                       placeholder="e.g., Akhlesh (Backend/Hardware), Pranav (Frontend)"
-                      className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
                     />
                   </label>
 
                   <label className="block space-y-1.5">
-                    <span className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-slate-700">
                       GitHub Repository / Demo Link
                     </span>
                     <input
                       value={note.repoUrl}
                       onChange={(e) => updateActiveWarNote({ repoUrl: e.target.value })}
                       placeholder="https://github.com/username/hack-project"
-                      className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
                     />
                   </label>
 
                   <label className="block space-y-1.5">
-                    <span className="text-xs font-semibold text-zinc-300">
+                    <span className="text-xs font-semibold text-slate-700">
                       Pitch &amp; Architecture Scratchpad
                     </span>
                     <textarea
@@ -830,12 +830,12 @@ export default function RadarPage() {
                       value={note.pitchIdea}
                       onChange={(e) => updateActiveWarNote({ pitchIdea: e.target.value })}
                       placeholder="Problem statement, MVP scope, tech stack, and judging points..."
-                      className="w-full rounded-xl bg-zinc-900 border border-zinc-800 p-3 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"
+                      className="w-full rounded-xl bg-white border border-[#DBEAFE] p-3 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
                     />
                   </label>
 
-                  <div className="space-y-2 pt-2 border-t border-zinc-800">
-                    <p className="text-xs font-semibold text-zinc-300">
+                  <div className="space-y-2 pt-2 border-t border-[#DBEAFE]">
+                    <p className="text-xs font-semibold text-slate-700">
                       Submission Readiness Checklist
                     </p>
                     {(
@@ -852,14 +852,14 @@ export default function RadarPage() {
                           key={key}
                           type="button"
                           onClick={() => toggleWarCheck(key)}
-                          className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-left text-xs cursor-pointer"
+                          className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#DBEAFE] hover:border-[#93C5FD] text-left text-xs cursor-pointer"
                         >
                           {checked ? (
-                            <CheckSquare className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <CheckSquare className="w-4 h-4 text-[#1D4ED8] shrink-0" />
                           ) : (
-                            <Square className="w-4 h-4 text-zinc-500 shrink-0" />
+                            <Square className="w-4 h-4 text-slate-500 shrink-0" />
                           )}
-                          <span className={checked ? "line-through text-zinc-500" : "text-zinc-200"}>
+                          <span className={checked ? "line-through text-slate-500" : "text-[#0F172A]"}>
                             {label}
                           </span>
                         </button>
@@ -870,7 +870,7 @@ export default function RadarPage() {
                   <button
                     type="button"
                     onClick={() => handleTailorForHackathon(activeWarEvent)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] cursor-pointer"
                   >
                     <FileText className="w-4 h-4" />
                     Tailor Resume for {activeWarEvent.title.slice(0, 26)}
@@ -884,17 +884,17 @@ export default function RadarPage() {
 
       {/* Upgrade #6: Add Custom Local / College Hackathon Modal */}
       {showCustomModal && (
-        <div className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-xs backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleAddCustom}
-            className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl p-6 space-y-4"
+            className="w-full max-w-md bg-[#F8FAFF] border border-[#DBEAFE] rounded-2xl p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white">Add College / Local Hackathon</h2>
+              <h2 className="text-lg font-bold text-[#0F172A]">Add College / Local Hackathon</h2>
               <button
                 type="button"
                 onClick={() => setShowCustomModal(false)}
-                className="text-zinc-400 hover:text-white cursor-pointer"
+                className="text-slate-600 hover:text-[#0F172A] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -905,14 +905,14 @@ export default function RadarPage() {
               value={cTitle}
               onChange={(e) => setCTitle(e.target.value)}
               placeholder="Hackathon Name (e.g., Campus AI Sprint)"
-              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+              className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
             />
 
             <div className="grid grid-cols-2 gap-3">
               <select
                 value={cMode}
                 onChange={(e) => setCMode(e.target.value as "online" | "offline" | "hybrid")}
-                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                className="rounded-xl bg-white border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
               >
                 <option value="offline">Offline</option>
                 <option value="online">Online</option>
@@ -922,7 +922,7 @@ export default function RadarPage() {
                 value={cCity}
                 onChange={(e) => setCCity(e.target.value)}
                 placeholder="City (e.g., Bengaluru)"
-                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+                className="rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
               />
             </div>
 
@@ -932,13 +932,13 @@ export default function RadarPage() {
                 type="date"
                 value={cDeadline}
                 onChange={(e) => setCDeadline(e.target.value)}
-                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100"
+                className="rounded-xl bg-white border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
               />
               <input
                 value={cPrize}
                 onChange={(e) => setCPrize(e.target.value)}
                 placeholder="Prize Pool"
-                className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+                className="rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
               />
             </div>
 
@@ -946,17 +946,17 @@ export default function RadarPage() {
               value={cSkills}
               onChange={(e) => setCSkills(e.target.value)}
               placeholder="Skills (comma-separated: Python, ESP32, React)"
-              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+              className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
             />
 
             <input
               value={cUrl}
               onChange={(e) => setCUrl(e.target.value)}
               placeholder="Registration URL (optional)"
-              className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100"
+              className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
             />
 
-            <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={cResumeReq}
@@ -968,7 +968,7 @@ export default function RadarPage() {
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 cursor-pointer"
+              className="w-full py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] cursor-pointer"
             >
               Save to My Radar
             </button>

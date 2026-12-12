@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
@@ -31,10 +44,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col print:bg-white print:text-black">
+    <html lang="en" className={`${jakarta.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-[#F8FAFF] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col selection:bg-[#DBEAFE] selection:text-[#0F172A] print:bg-white print:text-black">
+        {/* Global Subtle Grid + Nordic Ambient Top Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
+        >
+          <div className="absolute inset-0 bg-proof-grid [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.45),transparent_65%)]" />
+          <div className="animate-drift-glow absolute left-1/2 -translate-x-1/2 -top-36 w-[980px] h-[440px] rounded-full bg-gradient-to-r from-[#DBEAFE]/85 via-[#93C5FD]/35 to-[#EFF6FF]/80 blur-3xl" />
+        </div>
+
         <Navbar />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1 pb-24 md:pb-0">{children}</div>
         <Footer />
       </body>
     </html>

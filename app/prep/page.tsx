@@ -194,31 +194,31 @@ export default function PrepHubPage() {
     PREP_TRACKS.find((t) => t.id === selectedTrackId) ?? PREP_TRACKS[0];
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10">
+    <main className="max-w-6xl mx-auto px-4 py-10 animate-fade-up">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-3">
-            <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-medium mb-3">
+            <Terminal className="w-3.5 h-3.5 text-[#1D4ED8]" />
             Live Repo Inspection • 60-Second Defense Drills • Zero-Bloat Prep
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Prep Hub &amp; <span className="text-emerald-400">Repo Griller</span>
+            Prep Hub &amp; <span className="text-[#1D4ED8]">Repo Griller</span>
           </h1>
-          <p className="text-zinc-400 text-sm mt-1">
+          <p className="text-slate-600 text-sm mt-1">
             Prove you actually built your GitHub projects before an interviewer or hackathon judge calls your bluff.
           </p>
         </div>
 
         {/* Main Tab Switcher */}
-        <div className="inline-flex p-1 rounded-xl bg-zinc-900 border border-zinc-800">
+        <div className="inline-flex p-1 rounded-xl bg-white border border-[#DBEAFE]">
           <button
             type="button"
             onClick={() => setActiveTab("griller")}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
               activeTab === "griller"
-                ? "bg-emerald-400 text-zinc-950"
-                : "text-zinc-400 hover:text-zinc-100"
+                ? "bg-[#1D4ED8] text-white"
+                : "text-slate-600 hover:text-[#0F172A]"
             }`}
           >
             <GitBranch className="w-3.5 h-3.5" />
@@ -229,8 +229,8 @@ export default function PrepHubPage() {
             onClick={() => setActiveTab("sheets")}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition cursor-pointer ${
               activeTab === "sheets"
-                ? "bg-violet-500 text-white"
-                : "text-zinc-400 hover:text-zinc-100"
+                ? "bg-[#1D4ED8] text-white"
+                : "text-slate-600 hover:text-[#0F172A]"
             }`}
           >
             <ListChecks className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export default function PrepHubPage() {
         <section className="space-y-6">
           <form
             onSubmit={handleStartGrill}
-            className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-4"
+            className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 sm:p-6 space-y-4"
           >
             {/* Persona Switcher */}
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -254,8 +254,8 @@ export default function PrepHubPage() {
                   onClick={() => setPersona("interviewer")}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                     persona === "interviewer"
-                      ? "bg-violet-500/20 border-violet-400 text-violet-200"
-                      : "bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#DBEAFE] border-[#3B82F6] text-[#1D4ED8]"
+                      : "bg-[#F8FAFF] border-[#DBEAFE] text-slate-600 hover:text-[#0F172A]"
                   }`}
                 >
                   <Code2 className="w-4 h-4" />
@@ -266,8 +266,8 @@ export default function PrepHubPage() {
                   onClick={() => setPersona("judge")}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                     persona === "judge"
-                      ? "bg-emerald-500/20 border-emerald-400 text-emerald-200"
-                      : "bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#DBEAFE] border-[#1D4ED8] text-[#1D4ED8]"
+                      : "bg-[#F8FAFF] border-[#DBEAFE] text-slate-600 hover:text-[#0F172A]"
                   }`}
                 >
                   <Gavel className="w-4 h-4" />
@@ -282,7 +282,7 @@ export default function PrepHubPage() {
                   setManualNotes("");
                   setError("");
                 }}
-                className="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-300 cursor-pointer"
+                className="text-xs px-3 py-1.5 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#1D4ED8] cursor-pointer"
               >
                 Test on ProofOS Repo
               </button>
@@ -290,23 +290,23 @@ export default function PrepHubPage() {
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
                   Public GitHub Repository URL (inspects real files &amp; README)
                 </label>
                 <div className="relative">
-                  <GitBranch className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <GitBranch className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={repoUrl}
                     onChange={(e) => setRepoUrl(e.target.value)}
                     placeholder="https://github.com/username/project-repo"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500 font-mono"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
                   Or paste architecture / project notes (required if repo is private)
                 </label>
                 <textarea
@@ -314,26 +314,26 @@ export default function PrepHubPage() {
                   value={manualNotes}
                   onChange={(e) => setManualNotes(e.target.value)}
                   placeholder="Optional extra context: hardware used, API trade-offs, bottlenecks, or private repo description..."
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 text-xs text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] p-3.5 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-slate-500">
                 Reads public GitHub metadata via free API • Generates 5 tailored defense questions
               </span>
               <button
                 type="submit"
                 disabled={generating || (!repoUrl.trim() && manualNotes.trim().length < 30)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 disabled:opacity-40 transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] disabled:opacity-40 transition cursor-pointer"
               >
                 {generating ? (
                   <>
@@ -353,19 +353,19 @@ export default function PrepHubPage() {
           {/* Inspected Repo Summary */}
           {questions.length > 0 && (
             <div className="space-y-5">
-              <div className="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="bg-white border border-[#DBEAFE] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-violet-300">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
                     {repoMeta ? `${repoMeta.repoName} (${repoMeta.language})` : "Project Scope"}
                   </p>
-                  <p className="text-sm text-zinc-200 mt-1">{projectSummary}</p>
+                  <p className="text-sm text-[#0F172A] mt-1">{projectSummary}</p>
                 </div>
                 {repoMeta && repoMeta.files.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 max-w-md">
                     {repoMeta.files.slice(0, 8).map((f) => (
                       <span
                         key={f}
-                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-zinc-950 border border-zinc-800 text-zinc-400"
+                        className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-[#F8FAFF] border border-[#DBEAFE] text-slate-600"
                       >
                         {f}
                       </span>
@@ -386,10 +386,10 @@ export default function PrepHubPage() {
                       onClick={() => selectQuestion(idx)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-2 ${
                         isCurrent
-                          ? "bg-violet-600 border-violet-400 text-white"
+                          ? "bg-[#1D4ED8] border-[#3B82F6] text-white"
                           : graded
-                          ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
-                          : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200"
+                          ? "bg-[#EFF6FF] border-[#BFDBFE] text-[#1D4ED8]"
+                          : "bg-white border-[#DBEAFE] text-slate-600 hover:text-[#0F172A]"
                       }`}
                     >
                       <span>Q{idx + 1}</span>
@@ -397,7 +397,7 @@ export default function PrepHubPage() {
                         {q.category}
                       </span>
                       {graded && (
-                        <span className="px-1.5 py-0.5 rounded bg-zinc-950/60 text-[10px]">
+                        <span className="px-1.5 py-0.5 rounded bg-[#F8FAFF] text-[10px]">
                           {graded.score}/100
                         </span>
                       )}
@@ -408,9 +408,9 @@ export default function PrepHubPage() {
 
               {/* Active Defense Arena */}
               {activeQuestion && (
-                <div className="bg-zinc-900/80 border border-violet-500/30 rounded-2xl p-6 space-y-4">
+                <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#BFDBFE] rounded-2xl p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                    <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                       Question {activeIdx + 1} of {questions.length} • {activeQuestion.category}
                     </span>
 
@@ -422,8 +422,8 @@ export default function PrepHubPage() {
                         aria-atomic="true"
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-sm font-black border ${
                           timeLeft <= 15
-                            ? "bg-red-500/15 border-red-500/40 text-red-300"
-                            : "bg-zinc-950 border-zinc-800 text-emerald-400"
+                            ? "bg-red-50 border-red-200 text-red-700"
+                            : "bg-[#F8FAFF] border-[#DBEAFE] text-[#1D4ED8]"
                         }`}
                       >
                         <Timer className="w-4 h-4" aria-hidden="true" />
@@ -432,7 +432,7 @@ export default function PrepHubPage() {
                       <button
                         type="button"
                         onClick={() => setTimerRunning((r) => !r)}
-                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 inline-flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Play className="w-3.5 h-3.5" />
                         {timerRunning ? "Pause" : "Start"}
@@ -443,7 +443,7 @@ export default function PrepHubPage() {
                           setTimeLeft(60);
                           setTimerRunning(false);
                         }}
-                        className="p-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 cursor-pointer"
+                        className="p-1.5 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-slate-700 cursor-pointer"
                         title="Reset 60s timer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -451,7 +451,7 @@ export default function PrepHubPage() {
                     </div>
                   </div>
 
-                  <h2 className="text-lg sm:text-xl font-bold text-white leading-snug">
+                  <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] leading-snug">
                     {activeQuestion.question}
                   </h2>
 
@@ -462,18 +462,18 @@ export default function PrepHubPage() {
                       setAnswers((prev) => ({ ...prev, [activeIdx]: e.target.value }))
                     }
                     placeholder="Defend your design decision like you are speaking to a senior engineer or hackathon judge. Mention concrete files, trade-offs, or edge cases..."
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-400"
+                    className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] p-4 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
                   />
 
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-slate-500">
                       Tip: Answer out loud while typing key points before the 60s clock hits zero.
                     </p>
                     <button
                       type="button"
                       onClick={handleGradeAnswer}
                       disabled={grading}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-400 text-zinc-950 hover:bg-emerald-300 disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] disabled:opacity-40 cursor-pointer"
                     >
                       {grading ? (
                         <>
@@ -491,47 +491,47 @@ export default function PrepHubPage() {
 
                   {/* AI Grade Card */}
                   {activeGrade && (
-                    <div className="mt-4 pt-5 border-t border-zinc-800 space-y-4">
+                    <div className="mt-4 pt-5 border-t border-[#DBEAFE] space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
-                          <span className="text-3xl font-black text-emerald-400">
+                          <span className="text-3xl font-black text-[#1D4ED8]">
                             {activeGrade.score}/100
                           </span>
-                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-500/30">
+                          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE]">
                             {activeGrade.verdict}
                           </span>
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
-                          <p className="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                        <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] space-y-1.5">
+                          <p className="text-xs font-bold text-[#1D4ED8] flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5" /> What Landed Well
                           </p>
                           {activeGrade.strengths.map((s, i) => (
-                            <p key={i} className="text-xs text-zinc-200">
+                            <p key={i} className="text-xs text-[#0F172A]">
                               • {s}
                             </p>
                           ))}
                         </div>
 
-                        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
-                          <p className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+                          <p className="text-xs font-bold text-amber-700 flex items-center gap-1.5">
                             <AlertTriangle className="w-3.5 h-3.5" /> Gaps / Follow-Up Risks
                           </p>
                           {activeGrade.gaps.map((g, i) => (
-                            <p key={i} className="text-xs text-zinc-200">
+                            <p key={i} className="text-xs text-[#0F172A]">
                               • {g}
                             </p>
                           ))}
                         </div>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
-                        <p className="text-xs font-bold text-violet-300 mb-1">
+                      <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE]">
+                        <p className="text-xs font-bold text-[#1D4ED8] mb-1">
                           Model Senior-Level Defense Answer
                         </p>
-                        <p className="text-xs text-zinc-300 leading-relaxed">
+                        <p className="text-xs text-slate-700 leading-relaxed">
                           {activeGrade.modelAnswer}
                         </p>
                       </div>
@@ -548,19 +548,19 @@ export default function PrepHubPage() {
       {activeTab === "sheets" && (
         <section className="space-y-6">
           {/* Overall Progress Bar */}
-          <div className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-5">
+          <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
             <div className="flex items-center justify-between text-sm mb-2">
-              <span className="font-bold text-white flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-emerald-400" />
+              <span className="font-bold text-[#0F172A] flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-[#1D4ED8]" />
                 Overall Prep Completion
               </span>
-              <span className="font-mono text-emerald-400 font-bold">
+              <span className="font-mono text-[#1D4ED8] font-bold">
                 {doneCount} / {totalItems} ({overallPercent}%)
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-zinc-950 overflow-hidden border border-zinc-800">
+            <div className="w-full h-2.5 rounded-full bg-[#F8FAFF] overflow-hidden border border-[#DBEAFE]">
               <div
-                className="h-full bg-gradient-to-r from-violet-500 to-emerald-400 transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] transition-all duration-300"
                 style={{ width: `${overallPercent}%` }}
               />
             </div>
@@ -578,12 +578,12 @@ export default function PrepHubPage() {
                   onClick={() => setSelectedTrackId(track.id)}
                   className={`p-4 rounded-2xl text-left border transition cursor-pointer ${
                     isSelected
-                      ? "bg-violet-500/15 border-violet-400"
-                      : "bg-zinc-900/60 border-zinc-800 hover:border-zinc-700"
+                      ? "bg-[#EFF6FF] border-[#3B82F6]"
+                      : "bg-white border-[#DBEAFE] hover:border-[#93C5FD]"
                   }`}
                 >
-                  <p className="text-sm font-bold text-white">{track.name}</p>
-                  <p className="text-xs text-emerald-400 font-mono mt-1">
+                  <p className="text-sm font-bold text-[#0F172A]">{track.name}</p>
+                  <p className="text-xs text-[#1D4ED8] font-mono mt-1">
                     {trackDone}/{track.items.length} completed
                   </p>
                 </button>
@@ -592,10 +592,10 @@ export default function PrepHubPage() {
           </div>
 
           {/* Active Checklist Items */}
-          <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-3">
-            <div className="pb-3 border-b border-zinc-800">
-              <h2 className="text-lg font-bold text-white">{currentTrack.name}</h2>
-              <p className="text-xs text-zinc-400 mt-0.5">{currentTrack.subtitle}</p>
+          <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 sm:p-6 space-y-3">
+            <div className="pb-3 border-b border-[#DBEAFE]">
+              <h2 className="text-lg font-bold text-[#0F172A]">{currentTrack.name}</h2>
+              <p className="text-xs text-slate-600 mt-0.5">{currentTrack.subtitle}</p>
             </div>
 
             {currentTrack.items.map((item) => {
@@ -607,29 +607,29 @@ export default function PrepHubPage() {
                   onClick={() => toggleChecklistItem(item.id)}
                   className={`w-full flex items-start gap-3 p-3.5 rounded-xl border text-left transition cursor-pointer ${
                     isDone
-                      ? "bg-emerald-500/10 border-emerald-500/25"
-                      : "bg-zinc-950 border-zinc-800 hover:border-zinc-700"
+                      ? "bg-[#EFF6FF] border-[#BFDBFE]"
+                      : "bg-[#F8FAFF] border-[#DBEAFE] hover:border-[#93C5FD]"
                   }`}
                 >
                   {isDone ? (
-                    <CheckSquare className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckSquare className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" />
                   ) : (
-                    <Square className="w-5 h-5 text-zinc-500 shrink-0 mt-0.5" />
+                    <Square className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
                   )}
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={`text-sm font-semibold ${
-                          isDone ? "line-through text-zinc-400" : "text-zinc-100"
+                          isDone ? "line-through text-slate-600" : "text-[#0F172A]"
                         }`}
                       >
                         {item.title}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-800 text-violet-300">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#EFF6FF] text-[#1D4ED8]">
                         {item.tag}
                       </span>
                     </div>
-                    <p className="text-xs text-zinc-400 mt-1">{item.hint}</p>
+                    <p className="text-xs text-slate-600 mt-1">{item.hint}</p>
                   </div>
                 </button>
               );

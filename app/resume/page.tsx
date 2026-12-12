@@ -464,21 +464,21 @@ export default function ResumeStudioPage() {
   const beforeScore = result?.localAnalysis ?? (resumeText.length >= 40 ? analyzeResumeLocally(resumeText) : null);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-violet-500/30 print:bg-white print:text-black">
-      <main className="max-w-5xl mx-auto px-4 py-10 print:p-0 print:max-w-none">
+    <div className="min-h-screen bg-[#F8FAFF] text-[#0F172A] selection:bg-[#DBEAFE] print:bg-white print:text-black">
+      <main className="max-w-5xl mx-auto px-4 py-10 print:p-0 print:max-w-none animate-fade-up">
         <div className="print:hidden">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-4">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-medium mb-4">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1D4ED8]" />
               Zero Database • Multi-Version Vault • Hackathon &amp; JD Tailoring
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
               Roast the slop.{" "}
-              <span className="bg-gradient-to-r from-violet-400 to-emerald-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] bg-clip-text text-transparent">
                 Tailor real proof.
               </span>
             </h1>
-            <p className="text-zinc-400 text-base">
+            <p className="text-slate-600 text-base">
               Upload a PDF or photo, roast generic fluff, tailor for any specific hackathon
               or internship role, and export an ATS-clean vector PDF.
             </p>
@@ -486,10 +486,10 @@ export default function ResumeStudioPage() {
 
           {/* Upgrade #1: Multi-Version Browser Vault Bar */}
           {vault.length > 0 && (
-            <section className="mb-6 bg-zinc-900/60 border border-zinc-800 rounded-2xl p-4">
+            <section className="mb-6 bg-white border border-[#DBEAFE] rounded-2xl p-4">
               <div className="flex items-center justify-between gap-2 mb-2.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                  <FolderOpen className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                  <FolderOpen className="w-3.5 h-3.5 text-[#1D4ED8]" />
                   Saved Resume Vault ({vault.length} local versions)
                 </span>
               </div>
@@ -497,21 +497,21 @@ export default function ResumeStudioPage() {
                 {vault.map((ver) => (
                   <div
                     key={ver.id}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-xs"
                   >
                     <button
                       type="button"
                       onClick={() => handleLoadVersion(ver)}
-                      className="text-zinc-200 hover:text-emerald-300 font-medium cursor-pointer"
+                      className="text-[#0F172A] hover:text-[#1D4ED8] font-medium cursor-pointer"
                     >
                       {ver.label}
-                      <span className="text-zinc-500 ml-1.5">({ver.updatedAt})</span>
+                      <span className="text-slate-500 ml-1.5">({ver.updatedAt})</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDeleteVersion(ver.id)}
                       title="Delete version"
-                      className="text-zinc-500 hover:text-red-400 cursor-pointer ml-1"
+                      className="text-slate-500 hover:text-red-700 cursor-pointer ml-1"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -522,11 +522,11 @@ export default function ResumeStudioPage() {
           )}
 
           {/* Upgrade #4 + Hackathon-Specific Resume Tailoring */}
-          <section className="mb-6 bg-zinc-900/70 border border-violet-500/30 rounded-2xl p-4 sm:p-5">
+          <section className="mb-6 bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#BFDBFE] rounded-2xl p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Target className="w-4 h-4 text-violet-400" />
-                <span className="text-sm font-bold text-white">
+                <Target className="w-4 h-4 text-[#1D4ED8]" />
+                <span className="text-sm font-bold text-[#0F172A]">
                   {targetTitle
                     ? `Tailoring for: ${targetTitle}`
                     : "Tailor for a Specific Hackathon or Job Description (Optional)"}
@@ -541,7 +541,7 @@ export default function ResumeStudioPage() {
                       setTargetSkillsText("");
                       setTargetDescription("");
                     }}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-400 hover:text-red-300 cursor-pointer"
+                    className="text-xs px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-slate-600 hover:text-red-700 cursor-pointer"
                   >
                     Clear Target
                   </button>
@@ -549,7 +549,7 @@ export default function ResumeStudioPage() {
                 <button
                   type="button"
                   onClick={() => setShowTailor((prev) => !prev)}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-violet-500/20 text-violet-200 border border-violet-500/30 hover:bg-violet-500/30 cursor-pointer"
+                  className="text-xs px-3 py-1.5 rounded-lg bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE] cursor-pointer"
                 >
                   {showTailor ? "Hide Panel" : "Configure Target"}
                 </button>
@@ -557,15 +557,15 @@ export default function ResumeStudioPage() {
             </div>
 
             {showTailor && (
-              <div className="mt-4 pt-4 border-t border-zinc-800 space-y-3">
+              <div className="mt-4 pt-4 border-t border-[#DBEAFE] space-y-3">
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => setTargetSource("hackathon")}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                       targetSource === "hackathon"
-                        ? "bg-emerald-400 text-zinc-950"
-                        : "bg-zinc-950 text-zinc-400 border border-zinc-800"
+                        ? "bg-[#0F172A] text-white"
+                        : "bg-[#F8FAFF] text-slate-600 border border-[#DBEAFE]"
                     }`}
                   >
                     Hackathon Screening Resume
@@ -575,8 +575,8 @@ export default function ResumeStudioPage() {
                     onClick={() => setTargetSource("jd")}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
                       targetSource === "jd"
-                        ? "bg-emerald-400 text-zinc-950"
-                        : "bg-zinc-950 text-zinc-400 border border-zinc-800"
+                        ? "bg-[#0F172A] text-white"
+                        : "bg-[#F8FAFF] text-slate-600 border border-[#DBEAFE]"
                     }`}
                   >
                     Internship / Job Description
@@ -588,13 +588,13 @@ export default function ResumeStudioPage() {
                     value={targetTitle}
                     onChange={(e) => setTargetTitle(e.target.value)}
                     placeholder="e.g., Smart Campus IoT Hack or Frontend Intern"
-                    className="rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500"
+                    className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
                   />
                   <input
                     value={targetSkillsText}
                     onChange={(e) => setTargetSkillsText(e.target.value)}
                     placeholder="Required skills (comma-separated: Python, ESP32, React)"
-                    className="rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500"
+                    className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
                   />
                 </div>
 
@@ -603,16 +603,16 @@ export default function ResumeStudioPage() {
                   value={targetDescription}
                   onChange={(e) => setTargetDescription(e.target.value)}
                   placeholder="Paste the hackathon problem statement, judging criteria, or job description here..."
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500"
+                  className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] p-3 text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
                 />
 
                 {(targetMatch.matched.length > 0 || targetMatch.missing.length > 0) && (
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                  <div className="p-3 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-zinc-400 font-medium">
+                      <span className="text-slate-600 font-medium">
                         Live Keyword Alignment
                       </span>
-                      <span className="font-bold text-emerald-400">
+                      <span className="font-bold text-[#1D4ED8]">
                         {targetMatch.score}% Match
                       </span>
                     </div>
@@ -620,7 +620,7 @@ export default function ResumeStudioPage() {
                       {targetMatch.matched.map((kw) => (
                         <span
                           key={kw}
-                          className="px-2 py-0.5 text-[11px] rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300"
+                          className="px-2 py-0.5 text-[11px] rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]"
                         >
                           ✓ {kw}
                         </span>
@@ -628,7 +628,7 @@ export default function ResumeStudioPage() {
                       {targetMatch.missing.map((kw) => (
                         <span
                           key={kw}
-                          className="px-2 py-0.5 text-[11px] rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300"
+                          className="px-2 py-0.5 text-[11px] rounded-md bg-amber-50 border border-amber-200 text-amber-700"
                         >
                           Missing: {kw}
                         </span>
@@ -641,8 +641,8 @@ export default function ResumeStudioPage() {
           </section>
 
           {/* Input Card */}
-          <section className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5 sm:p-6 shadow-xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-zinc-800">
+          <section className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#DBEAFE]">
               <div className="flex flex-wrap items-center gap-2">
                 <input
                   ref={fileInputRef}
@@ -656,13 +656,13 @@ export default function ResumeStudioPage() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={Boolean(extractStatus)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer disabled:opacity-50"
                 >
                   <Upload className="w-4 h-4" />
                   Upload PDF or Photo (JPG/PNG)
                 </button>
                 {extractStatus && (
-                  <span className="text-xs text-emerald-300 flex items-center gap-1.5">
+                  <span className="text-xs text-[#1D4ED8] flex items-center gap-1.5">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                     {extractStatus}
                   </span>
@@ -675,14 +675,14 @@ export default function ResumeStudioPage() {
                   setResumeText(SAMPLE_SLOP_RESUME);
                   setError("");
                 }}
-                className="text-xs px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-emerald-300 transition cursor-pointer"
+                className="text-xs px-3 py-2 rounded-xl bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#1D4ED8] transition cursor-pointer"
               >
                 Load Sample Slop Resume
               </button>
             </div>
 
-            <label htmlFor="resume-input" className="text-xs font-medium text-zinc-400 flex items-center gap-1.5 mb-2">
-              <FileText className="w-3.5 h-3.5 text-violet-400" />
+            <label htmlFor="resume-input" className="text-xs font-medium text-slate-600 flex items-center gap-1.5 mb-2">
+              <FileText className="w-3.5 h-3.5 text-[#1D4ED8]" />
               Base resume text (auto-loaded from vault if saved, or paste/upload fresh)
             </label>
 
@@ -692,17 +692,17 @@ export default function ResumeStudioPage() {
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
               placeholder="Upload a PDF/photo above, or paste your resume bullets here..."
-              className="w-full rounded-xl bg-zinc-950 border border-zinc-800 p-4 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-violet-500 resize-y font-mono"
+              className="w-full rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] p-4 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] resize-y font-mono"
             />
 
             {error && (
-              <div className="mt-3 p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+              <div className="mt-3 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
                 {error}
               </div>
             )}
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-slate-500">
                 {resumeText.length} characters • Emails &amp; phone numbers stay local on your device
               </span>
               <div className="flex flex-wrap gap-2">
@@ -710,7 +710,7 @@ export default function ResumeStudioPage() {
                   type="button"
                   onClick={handleRoast}
                   disabled={loading || Boolean(extractStatus) || resumeText.trim().length < 40}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-emerald-400 text-zinc-950 hover:bg-emerald-300 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-[#0F172A] text-white hover:bg-[#1D4ED8] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -728,7 +728,7 @@ export default function ResumeStudioPage() {
                   type="button"
                   onClick={handleGenerateFixedResume}
                   disabled={fixing || Boolean(extractStatus) || resumeText.trim().length < 40}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-violet-600 text-white hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-[#1D4ED8] text-white hover:bg-[#0F172A] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
                 >
                   {fixing ? (
                     <>
@@ -750,47 +750,47 @@ export default function ResumeStudioPage() {
           {result && (
             <section className="mt-8 space-y-6">
               {result.warning && (
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-sm">
+                <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-sm">
                   {result.warning}
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
-                  <p className="text-xs uppercase tracking-wider text-zinc-400">AI-Slop Risk</p>
-                  <p className="text-4xl font-black text-violet-400 mt-1">
+                <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
+                  <p className="text-xs uppercase tracking-wider text-slate-600">AI-Slop Risk</p>
+                  <p className="text-4xl font-black text-[#1D4ED8] mt-1">
                     {result.localAnalysis.slopScore}%
                   </p>
-                  <p className="text-sm font-medium text-zinc-300 mt-2">
+                  <p className="text-sm font-medium text-slate-700 mt-2">
                     {result.localAnalysis.verdict}
                   </p>
                 </div>
 
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
-                  <p className="text-xs uppercase tracking-wider text-zinc-400">Human Proof Score</p>
-                  <p className="text-4xl font-black text-emerald-400 mt-1">
+                <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
+                  <p className="text-xs uppercase tracking-wider text-slate-600">Human Proof Score</p>
+                  <p className="text-4xl font-black text-[#1D4ED8] mt-1">
                     {result.localAnalysis.humanProofScore}%
                   </p>
-                  <p className="text-xs text-zinc-400 mt-2">
+                  <p className="text-xs text-slate-600 mt-2">
                     {result.localAnalysis.metricCount} metric-backed lines out of{" "}
                     {result.localAnalysis.bulletCount} analyzed
                   </p>
                 </div>
 
-                <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-5">
-                  <p className="text-xs uppercase tracking-wider text-zinc-400">Clichés Detected</p>
+                <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
+                  <p className="text-xs uppercase tracking-wider text-slate-600">Clichés Detected</p>
                   <div className="flex flex-wrap gap-1.5 mt-3">
                     {result.localAnalysis.foundBuzzwords.length > 0 ? (
                       result.localAnalysis.foundBuzzwords.map((word) => (
                         <span
                           key={word}
-                          className="px-2 py-0.5 text-xs rounded-md bg-red-500/15 border border-red-500/30 text-red-300"
+                          className="px-2 py-0.5 text-xs rounded-md bg-red-50 border border-red-200 text-red-700"
                         >
                           {word}
                         </span>
                       ))
                     ) : (
-                      <span className="text-sm text-emerald-400">Zero banned AI buzzwords!</span>
+                      <span className="text-sm text-[#1D4ED8]">Zero banned AI buzzwords!</span>
                     )}
                   </div>
                 </div>
@@ -798,18 +798,18 @@ export default function ResumeStudioPage() {
 
               {result.aiFeedback && (
                 <>
-                  <div className="bg-gradient-to-r from-violet-950/60 to-zinc-900 border border-violet-500/30 rounded-2xl p-6">
-                    <p className="text-xs uppercase tracking-wider text-violet-300 font-semibold flex items-center gap-1.5">
+                  <div className="bg-gradient-to-r from-[#EFF6FF] to-[#F8FAFF] border border-[#BFDBFE] rounded-2xl p-6">
+                    <p className="text-xs uppercase tracking-wider text-[#1D4ED8] font-semibold flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4" />
                       Recruiter First-Impression Roast
                     </p>
-                    <p className="text-lg sm:text-xl font-semibold text-white mt-2">
+                    <p className="text-lg sm:text-xl font-semibold text-[#0F172A] mt-2">
                       &ldquo;{result.aiFeedback.roastOneLiner}&rdquo;
                     </p>
                     <div className="mt-4 space-y-2">
                       {result.aiFeedback.redFlags.map((flag, i) => (
-                        <div key={i} className="flex items-start gap-2 text-sm text-zinc-300">
-                          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <div key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                          <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                           <span>{flag}</span>
                         </div>
                       ))}
@@ -817,20 +817,20 @@ export default function ResumeStudioPage() {
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-lg font-bold text-zinc-100">Top Bullet Upgrades</h3>
+                    <h3 className="text-lg font-bold text-[#0F172A]">Top Bullet Upgrades</h3>
                     {result.aiFeedback.rewrites.map((item, idx) => (
                       <div
                         key={idx}
-                        className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-4 space-y-2"
+                        className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-4 space-y-2"
                       >
-                        <div className="text-sm text-red-300/90 line-through decoration-red-500/50">
+                        <div className="text-sm text-red-700 line-through decoration-red-500/50">
                           {item.before}
                         </div>
-                        <div className="flex items-start gap-2 text-sm text-emerald-300 font-medium">
-                          <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" />
+                        <div className="flex items-start gap-2 text-sm text-[#1D4ED8] font-medium">
+                          <ArrowRight className="w-4 h-4 shrink-0 mt-0.5 text-[#1D4ED8]" />
                           <span>{item.after}</span>
                         </div>
-                        <p className="text-xs text-zinc-400 border-t border-zinc-800 pt-2">
+                        <p className="text-xs text-slate-600 border-t border-[#DBEAFE] pt-2">
                           Why this wins: {item.why}
                         </p>
                       </div>
@@ -846,26 +846,26 @@ export default function ResumeStudioPage() {
           <section className="mt-10 print:mt-0">
             {/* Upgrade #3: Before vs. After Proof & Shareable Scorecard */}
             {beforeScore && afterScore && (
-              <div className="mb-5 bg-gradient-to-r from-zinc-900 to-violet-950/40 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 print:hidden">
+              <div className="mb-5 bg-gradient-to-r from-white to-white border border-[#BFDBFE] rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 print:hidden">
                 <div className="flex flex-wrap items-center gap-6">
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-zinc-400">
+                    <p className="text-[11px] uppercase tracking-wider text-slate-600">
                       AI-Slop Risk Drop
                     </p>
                     <p className="text-xl font-black mt-0.5">
-                      <span className="text-red-400">{beforeScore.slopScore}%</span>
-                      <span className="text-zinc-500 mx-2">→</span>
-                      <span className="text-emerald-400">{afterScore.slopScore}%</span>
+                      <span className="text-red-700">{beforeScore.slopScore}%</span>
+                      <span className="text-slate-500 mx-2">→</span>
+                      <span className="text-[#1D4ED8]">{afterScore.slopScore}%</span>
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-zinc-400">
+                    <p className="text-[11px] uppercase tracking-wider text-slate-600">
                       Human Proof Gain
                     </p>
                     <p className="text-xl font-black mt-0.5">
-                      <span className="text-violet-300">{beforeScore.humanProofScore}%</span>
-                      <span className="text-zinc-500 mx-2">→</span>
-                      <span className="text-emerald-400">{afterScore.humanProofScore}%</span>
+                      <span className="text-[#1D4ED8]">{beforeScore.humanProofScore}%</span>
+                      <span className="text-slate-500 mx-2">→</span>
+                      <span className="text-[#1D4ED8]">{afterScore.humanProofScore}%</span>
                     </p>
                   </div>
                 </div>
@@ -874,9 +874,9 @@ export default function ResumeStudioPage() {
                   <button
                     type="button"
                     onClick={handleReScoreFixed}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A] cursor-pointer"
                   >
-                    <Award className="w-3.5 h-3.5 text-emerald-400" />
+                    <Award className="w-3.5 h-3.5 text-[#1D4ED8]" />
                     Re-Score Edits
                   </button>
                   <button
@@ -894,7 +894,7 @@ export default function ResumeStudioPage() {
                         targetName: targetTitle.trim() || undefined,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-400 hover:bg-emerald-300 text-zinc-950 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0F172A] hover:bg-[#1D4ED8] text-white cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Download Scorecard PNG
@@ -906,17 +906,17 @@ export default function ResumeStudioPage() {
             {/* Toolbar + Metric Gate + Vault Version Name */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 print:hidden">
               <div>
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                <h2 className="text-xl font-bold text-[#0F172A] flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[#1D4ED8]" />
                   Live ATS Resume Editor
                 </h2>
                 <p className="text-xs mt-1">
                   {pendingMetrics > 0 ? (
-                    <span className="text-amber-300 font-medium">
+                    <span className="text-amber-700 font-medium">
                       ⚠ {pendingMetrics} [ADD METRIC] placeholder(s) remaining — replace with real numbers before exporting PDF.
                     </span>
                   ) : (
-                    <span className="text-emerald-400 font-medium">
+                    <span className="text-[#1D4ED8] font-medium">
                       ✓ Zero unfinished placeholders — clean and ready for ATS PDF export.
                     </span>
                   )}
@@ -928,20 +928,20 @@ export default function ResumeStudioPage() {
                   value={versionLabel}
                   onChange={(e) => setVersionLabel(e.target.value)}
                   placeholder="Version name..."
-                  className="px-3 py-2 rounded-xl text-xs bg-zinc-900 border border-zinc-700 text-zinc-100 focus:outline-none focus:border-emerald-400 w-44"
+                  className="px-3 py-2 rounded-xl text-xs bg-white border border-[#BFDBFE] text-[#0F172A] focus:outline-none focus:border-[#1D4ED8] w-44"
                 />
                 <button
                   type="button"
                   onClick={handleSaveVersion}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A] border border-[#BFDBFE] cursor-pointer"
                 >
-                  <BookmarkCheck className="w-4 h-4 text-emerald-400" />
+                  <BookmarkCheck className="w-4 h-4 text-[#1D4ED8]" />
                   Save Version
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-violet-500 hover:bg-violet-400 text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   Download Clean ATS PDF
@@ -950,7 +950,7 @@ export default function ResumeStudioPage() {
             </div>
 
             {savedBanner && (
-              <div className="mb-4 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium print:hidden">
+              <div className="mb-4 p-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-medium print:hidden">
                 {savedBanner}
               </div>
             )}
@@ -961,17 +961,17 @@ export default function ResumeStudioPage() {
                 <input
                   value={fixedResume.fullName}
                   onChange={(e) => setFixedResume({ ...fixedResume, fullName: e.target.value })}
-                  className="w-full text-2xl font-extrabold tracking-tight text-zinc-900 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                  className="w-full text-2xl font-extrabold tracking-tight text-zinc-900 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                 />
                 <input
                   value={fixedResume.headline}
                   onChange={(e) => setFixedResume({ ...fixedResume, headline: e.target.value })}
-                  className="w-full text-sm font-medium text-zinc-700 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 mt-0.5"
+                  className="w-full text-sm font-medium text-zinc-700 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 mt-0.5"
                 />
                 <input
                   value={fixedResume.contactLine}
                   onChange={(e) => setFixedResume({ ...fixedResume, contactLine: e.target.value })}
-                  className="w-full text-xs text-zinc-600 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 mt-1"
+                  className="w-full text-xs text-zinc-600 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 mt-1"
                 />
               </div>
 
@@ -984,7 +984,7 @@ export default function ResumeStudioPage() {
                   rows={2}
                   value={fixedResume.summary}
                   onChange={(e) => setFixedResume({ ...fixedResume, summary: e.target.value })}
-                  className="w-full text-xs leading-relaxed text-zinc-800 bg-transparent resize-y focus:outline-none focus:bg-violet-50 rounded p-1 print:hidden"
+                  className="w-full text-xs leading-relaxed text-zinc-800 bg-transparent resize-y focus:outline-none focus:bg-[#EFF6FF] rounded p-1 print:hidden"
                 />
                 <p className="hidden print:block text-xs leading-relaxed text-zinc-900">
                   {fixedResume.summary}
@@ -1000,7 +1000,7 @@ export default function ResumeStudioPage() {
                   <button
                     type="button"
                     onClick={addSkillRow}
-                    className="text-[11px] text-violet-700 hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
+                    className="text-[11px] text-[#1D4ED8] hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
                   >
                     <Plus className="w-3 h-3" /> Add Skill Row
                   </button>
@@ -1016,7 +1016,7 @@ export default function ResumeStudioPage() {
                           );
                           setFixedResume({ ...fixedResume, skills });
                         }}
-                        className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 w-32 shrink-0"
+                        className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 w-32 shrink-0"
                       />
                       <input
                         value={skill.items}
@@ -1026,12 +1026,12 @@ export default function ResumeStudioPage() {
                           );
                           setFixedResume({ ...fixedResume, skills });
                         }}
-                        className="w-full text-zinc-800 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                        className="w-full text-zinc-800 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                       />
                       <button
                         type="button"
                         onClick={() => removeSkillRow(idx)}
-                        className="text-zinc-400 hover:text-red-600 cursor-pointer print:hidden"
+                        className="text-slate-600 hover:text-red-600 cursor-pointer print:hidden"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1049,7 +1049,7 @@ export default function ResumeStudioPage() {
                   <button
                     type="button"
                     onClick={addProject}
-                    className="text-[11px] text-violet-700 hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
+                    className="text-[11px] text-[#1D4ED8] hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
                   >
                     <Plus className="w-3 h-3" /> Add Project
                   </button>
@@ -1067,9 +1067,9 @@ export default function ResumeStudioPage() {
                               );
                               setFixedResume({ ...fixedResume, projects });
                             }}
-                            className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                            className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                           />
-                          <span className="text-zinc-400">|</span>
+                          <span className="text-slate-600">|</span>
                           <input
                             value={proj.tech}
                             onChange={(e) => {
@@ -1078,7 +1078,7 @@ export default function ResumeStudioPage() {
                               );
                               setFixedResume({ ...fixedResume, projects });
                             }}
-                            className="text-zinc-600 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 flex-1 min-w-32"
+                            className="text-zinc-600 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 flex-1 min-w-32"
                           />
                         </div>
                         <div className="flex items-center gap-2">
@@ -1090,13 +1090,13 @@ export default function ResumeStudioPage() {
                               );
                               setFixedResume({ ...fixedResume, projects });
                             }}
-                            className="text-zinc-600 text-right bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 w-40"
+                            className="text-zinc-600 text-right bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 w-40"
                           />
                           <button
                             type="button"
                             onClick={() => removeProject(pIdx)}
                             title="Delete project"
-                            className="text-zinc-400 hover:text-red-600 cursor-pointer print:hidden"
+                            className="text-slate-600 hover:text-red-600 cursor-pointer print:hidden"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1111,14 +1111,14 @@ export default function ResumeStudioPage() {
                                 <input
                                   value={bullet}
                                   onChange={(e) => updateProjectBullet(pIdx, bIdx, e.target.value)}
-                                  className={`w-full bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 ${
+                                  className={`w-full bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 ${
                                     needsMetric ? "bg-amber-100 text-amber-950 font-medium" : ""
                                   }`}
                                 />
                                 <button
                                   type="button"
                                   onClick={() => removeProjectBullet(pIdx, bIdx)}
-                                  className="text-zinc-400 hover:text-red-600 cursor-pointer mt-0.5"
+                                  className="text-slate-600 hover:text-red-600 cursor-pointer mt-0.5"
                                 >
                                   <X className="w-3 h-3" />
                                 </button>
@@ -1151,7 +1151,7 @@ export default function ResumeStudioPage() {
                   <button
                     type="button"
                     onClick={addExperience}
-                    className="text-[11px] text-violet-700 hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
+                    className="text-[11px] text-[#1D4ED8] hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
                   >
                     <Plus className="w-3 h-3" /> Add Experience
                   </button>
@@ -1169,7 +1169,7 @@ export default function ResumeStudioPage() {
                               );
                               setFixedResume({ ...fixedResume, experience });
                             }}
-                            className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                            className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                           />
                           <span>—</span>
                           <input
@@ -1180,7 +1180,7 @@ export default function ResumeStudioPage() {
                               );
                               setFixedResume({ ...fixedResume, experience });
                             }}
-                            className="font-medium text-zinc-700 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                            className="font-medium text-zinc-700 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                           />
                         </div>
                         <div className="flex items-center gap-2">
@@ -1192,12 +1192,12 @@ export default function ResumeStudioPage() {
                               );
                               setFixedResume({ ...fixedResume, experience });
                             }}
-                            className="text-zinc-600 text-right bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 w-36"
+                            className="text-zinc-600 text-right bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 w-36"
                           />
                           <button
                             type="button"
                             onClick={() => removeExperience(eIdx)}
-                            className="text-zinc-400 hover:text-red-600 cursor-pointer print:hidden"
+                            className="text-slate-600 hover:text-red-600 cursor-pointer print:hidden"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1212,14 +1212,14 @@ export default function ResumeStudioPage() {
                                 <input
                                   value={bullet}
                                   onChange={(e) => updateExperienceBullet(eIdx, bIdx, e.target.value)}
-                                  className={`w-full bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 ${
+                                  className={`w-full bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 ${
                                     needsMetric ? "bg-amber-100 text-amber-950 font-medium" : ""
                                   }`}
                                 />
                                 <button
                                   type="button"
                                   onClick={() => removeExperienceBullet(eIdx, bIdx)}
-                                  className="text-zinc-400 hover:text-red-600 cursor-pointer mt-0.5"
+                                  className="text-slate-600 hover:text-red-600 cursor-pointer mt-0.5"
                                 >
                                   <X className="w-3 h-3" />
                                 </button>
@@ -1252,7 +1252,7 @@ export default function ResumeStudioPage() {
                   <button
                     type="button"
                     onClick={addEducation}
-                    className="text-[11px] text-violet-700 hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
+                    className="text-[11px] text-[#1D4ED8] hover:underline inline-flex items-center gap-0.5 cursor-pointer print:hidden"
                   >
                     <Plus className="w-3 h-3" /> Add Education
                   </button>
@@ -1269,7 +1269,7 @@ export default function ResumeStudioPage() {
                             );
                             setFixedResume({ ...fixedResume, education });
                           }}
-                          className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                          className="font-bold text-zinc-900 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                         />
                         <input
                           value={edu.school}
@@ -1279,7 +1279,7 @@ export default function ResumeStudioPage() {
                             );
                             setFixedResume({ ...fixedResume, education });
                           }}
-                          className="text-zinc-700 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1"
+                          className="text-zinc-700 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1"
                         />
                         <input
                           value={edu.details}
@@ -1289,7 +1289,7 @@ export default function ResumeStudioPage() {
                             );
                             setFixedResume({ ...fixedResume, education });
                           }}
-                          className="text-zinc-600 bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 flex-1 min-w-28"
+                          className="text-zinc-600 bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 flex-1 min-w-28"
                         />
                       </div>
                       <div className="flex items-center gap-2">
@@ -1301,12 +1301,12 @@ export default function ResumeStudioPage() {
                             );
                             setFixedResume({ ...fixedResume, education });
                           }}
-                          className="text-zinc-600 text-right bg-transparent focus:outline-none focus:bg-violet-50 rounded px-1 w-28"
+                          className="text-zinc-600 text-right bg-transparent focus:outline-none focus:bg-[#EFF6FF] rounded px-1 w-28"
                         />
                         <button
                           type="button"
                           onClick={() => removeEducation(idx)}
-                          className="text-zinc-400 hover:text-red-600 cursor-pointer print:hidden"
+                          className="text-slate-600 hover:text-red-600 cursor-pointer print:hidden"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

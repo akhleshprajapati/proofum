@@ -3,15 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Radar,
-  FileCheck2,
-  Terminal,
-  GraduationCap,
   ArrowRight,
-  ShieldCheck,
-  Clock,
+  ArrowUpRight,
   CheckCircle2,
+  Clock,
   Download,
+  FileCheck2,
+  GraduationCap,
+  Lock,
+  Radar,
+  ShieldCheck,
+  Terminal,
   Upload,
 } from "lucide-react";
 import {
@@ -38,11 +40,11 @@ export default function DashboardHome() {
   const [prepPercent, setPrepPercent] = useState(0);
   const [attendanceAlerts, setAttendanceAlerts] = useState(0);
   const [backupMessage, setBackupMessage] = useState("");
+  const [previewTab, setPreviewTab] = useState<"diff" | "grill">("diff");
   const importRef = useRef<HTMLInputElement>(null);
 
   async function loadDashboard() {
     try {
-      // 1. Resume Vault
       const rawVault = localStorage.getItem("proofos_resume_vault");
       if (rawVault) {
         const parsed = JSON.parse(rawVault);
@@ -53,17 +55,17 @@ export default function DashboardHome() {
         setVaultCount(0);
       }
 
-      // 2. Prep Sheet Progress
       const totalPrep = PREP_TRACKS.reduce((acc, t) => acc + t.items.length, 0);
       const prepRaw = localStorage.getItem("proofos_prep_progress");
       if (prepRaw && totalPrep > 0) {
-        const done = Object.values(JSON.parse(prepRaw) as Record<string, boolean>).filter(Boolean).length;
+        const done = Object.values(
+          JSON.parse(prepRaw) as Record<string, boolean>
+        ).filter(Boolean).length;
         setPrepPercent(Math.round((done / totalPrep) * 100));
       } else {
         setPrepPercent(0);
       }
 
-      // 3. Attendance Risk Count
       const attRaw = localStorage.getItem("proofos_campus_attendance");
       if (attRaw) {
         const subs: AttendanceSubject[] = JSON.parse(attRaw);
@@ -75,7 +77,6 @@ export default function DashboardHome() {
         setAttendanceAlerts(0);
       }
 
-      // 4. Tracked Hackathons
       const stored = localStorage.getItem("proofos_saved_hackathons");
       if (!stored) {
         setTrackedEvents([]);
@@ -112,10 +113,12 @@ export default function DashboardHome() {
     if (!file) return;
     try {
       const count = await importWorkspaceBackup(file);
-      setBackupMessage(`Restored ${count} workspace sections successfully!`);
+      setBackupMessage(`Restored ${count} workspace sections from backup.`);
       await loadDashboard();
     } catch (err) {
-      setBackupMessage(err instanceof Error ? err.message : "Failed to import backup.");
+      setBackupMessage(
+        err instanceof Error ? err.message : "Failed to import backup."
+      );
     } finally {
       if (importRef.current) importRef.current.value = "";
       setTimeout(() => setBackupMessage(""), 4000);
@@ -123,221 +126,503 @@ export default function DashboardHome() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-12">
-      {/* Hero + Backup Toolbar */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-medium mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            Zero Login • Local-First Browser OS • 100% Free
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-6 space-y-16">
+      {/* 1. Focused SaaS Hero + Floating Glass Preview */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="lg:col-span-6 space-y-6 animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold shadow-2xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Zero-Login Student Engineering OS
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            One workspace to find hackathons,{" "}
-            <span className="bg-gradient-to-r from-violet-400 to-emerald-400 bg-clip-text text-transparent">
-              prove your work, and win.
-            </span>
+
+          <h1 className="text-4xl sm:text-[56px] font-extrabold tracking-[-0.035em] text-[#0F172A] leading-[1.04]">
+            Turn real projects into{" "}
+            <span className="text-[#1D4ED8]">verifiable proof.</span>
           </h1>
-          <p className="text-zinc-400 text-base mt-3">
-            Live quality-filtered hackathons, anti-slop ATS resume tailoring, 60-second GitHub repo defense drills, and semester survival calculators.
+
+          <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-lg">
+            Track quality-filtered hackathons, eliminate AI resume fluff,
+            rehearse 60-second GitHub code defenses, and protect your semester
+            attendance—all stored privately in your browser.
           </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/resume"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] text-white shadow-[0_8px_20px_-6px_rgba(29,78,216,0.45)] hover:shadow-[0_10px_24px_-6px_rgba(15,23,42,0.4)] transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Open Resume Studio
+              <ArrowRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href="/radar"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-semibold bg-white/95 hover:bg-white text-[#0F172A] border border-[#DBEAFE] hover:border-[#93C5FD] shadow-2xs transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Explore Radar
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-slate-600">
+            <span className="inline-flex items-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+              No sign-up wall
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#1D4ED8]" aria-hidden="true" />
+              Server-side PII scrubbing
+            </span>
+            <span className="font-mono text-[11px] text-slate-500">
+              100% open source
+            </span>
+          </div>
         </div>
 
-        {/* 1-Click JSON Backup & Restore */}
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            ref={importRef}
-            type="file"
-            accept=".json"
-            onChange={handleImportFile}
-            className="hidden"
-          />
-          <button
-            type="button"
-            onClick={() => {
-              exportWorkspaceBackup();
-              setBackupMessage("Workspace backup downloaded (.json)!");
-              setTimeout(() => setBackupMessage(""), 3500);
-            }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 text-emerald-400" />
-            Export Backup
-          </button>
-          <button
-            type="button"
-            onClick={() => importRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 cursor-pointer"
-          >
-            <Upload className="w-3.5 h-3.5 text-violet-400" />
-            Restore JSON
-          </button>
+        {/* Right: Glassmorphism 2.0 Floating Product Window */}
+        <div className="lg:col-span-6 animate-fade-up-delay-1">
+          <div className="animate-float-slow rounded-3xl glass-panel border border-[#BFDBFE]/80 overflow-hidden">
+            <div className="px-4 py-3 bg-white/80 border-b border-[#DBEAFE] flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-1 p-0.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE]">
+                <button
+                  type="button"
+                  onClick={() => setPreviewTab("diff")}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    previewTab === "diff"
+                      ? "bg-[#1D4ED8] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#0F172A]"
+                  }`}
+                >
+                  Anti-Slop Diff
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewTab("grill")}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    previewTab === "grill"
+                      ? "bg-[#0F172A] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#0F172A]"
+                  }`}
+                >
+                  Repo Griller
+                </button>
+              </div>
+              <span className="font-mono text-[11px] text-slate-500">
+                {previewTab === "diff" ? "ats-audit.json" : "defense-drill.sh"}
+              </span>
+            </div>
+
+            {previewTab === "diff" ? (
+              <div className="p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#0F172A]">
+                    Live Rewrite Preview
+                  </span>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                    <span className="px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
+                      Slop 82%
+                    </span>
+                    <span className="text-slate-400">&rarr;</span>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      Clean 11%
+                    </span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-red-50/75 border border-red-200/70 p-4 space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-red-700">
+                    <span>- FLAGGED BUZZWORDS</span>
+                    <span>0 concrete proof</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-slate-600 line-through decoration-red-400/80 leading-relaxed">
+                    Spearheaded a cutting-edge, synergistic AI platform to
+                    seamlessly revolutionize student productivity workflows.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl bg-[#EFF6FF]/90 border border-[#BFDBFE] p-4 space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#1D4ED8]">
+                    <span>+ VERIFIABLE ENGINEERING</span>
+                    <span>Stack + impact</span>
+                  </div>
+                  <p className="text-xs sm:text-[13px] text-[#0F172A] font-medium leading-relaxed">
+                    Built a browser-first Next.js resume auditor with
+                    pdfjs-dist and PII redaction; reduced parse latency under
+                    2s across [ADD METRIC: e.g., 50+ test PDFs].
+                  </p>
+                </div>
+
+                <div className="pt-1 flex items-center justify-between text-xs text-slate-500">
+                  <span>Never invents fake metrics — inserts honest placeholders.</span>
+                  <Link
+                    href="/resume"
+                    className="font-semibold text-[#1D4ED8] hover:underline shrink-0 ml-2"
+                  >
+                    Audit yours &rarr;
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="bg-[#0F172A] text-slate-200 p-5 sm:p-6 space-y-4">
+                <div className="flex items-center justify-between font-mono text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 text-[#93C5FD]">
+                    <Terminal className="w-3.5 h-3.5" />
+                    Senior Engineer Interviewer
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#1D4ED8]/30 text-[#DBEAFE] border border-[#3B82F6]/40">
+                    00:48 left
+                  </span>
+                </div>
+
+                <div className="rounded-2xl bg-slate-900/90 border border-slate-700/80 p-4 space-y-2">
+                  <p className="font-mono text-[11px] text-[#93C5FD]">
+                    File: app/api/fix-resume/route.ts
+                  </p>
+                  <p className="text-[13px] text-white leading-relaxed">
+                    &ldquo;Your API loops over MODEL_PRIORITY with thinking
+                    disabled. If the primary model stalls at 28s, how do you
+                    guarantee the fallback finishes inside Vercel&apos;s
+                    limit?&rdquo;
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between pt-1 text-xs">
+                  <span className="text-slate-400">
+                    Questions grounded in real files &amp; manifests.
+                  </span>
+                  <Link
+                    href="/prep"
+                    className="font-semibold text-[#93C5FD] hover:underline shrink-0 ml-2"
+                  >
+                    Start drill &rarr;
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {backupMessage && (
-        <div className="mb-6 p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
-          {backupMessage}
-        </div>
-      )}
+      {/* 2. Frosted Local Workspace Telemetry Bar */}
+      <section aria-label="Local workspace status" className="animate-fade-up-delay-2">
+        <div className="rounded-2xl glass-panel border border-[#DBEAFE] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+            <Link
+              href="/radar"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#0F172A] transition-colors"
+            >
+              <span>Tracked hackathons</span>
+              <span className="font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2 py-0.5 rounded-md border border-[#DBEAFE]">
+                {trackedEvents.length}
+              </span>
+            </Link>
 
-      {/* 4 Live Status Cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-400">Tracked Hackathons</p>
-          <p className="text-3xl font-black text-emerald-400 mt-1">{trackedEvents.length}</p>
-          <Link href="/radar" className="text-xs text-violet-300 hover:underline mt-2 inline-block">
-            Open Live Radar →
-          </Link>
-        </div>
+            <Link
+              href="/resume"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#0F172A] transition-colors"
+            >
+              <span>Saved resumes</span>
+              <span className="font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] px-2 py-0.5 rounded-md border border-[#DBEAFE]">
+                {vaultCount}
+              </span>
+            </Link>
 
-        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-400">Resume Vault</p>
-          <p className="text-3xl font-black text-violet-400 mt-1">{vaultCount}</p>
-          <Link href="/resume" className="text-xs text-emerald-300 hover:underline mt-2 inline-block">
-            {vaultCount > 0 ? "Manage ATS Versions →" : "Build First ATS Resume →"}
-          </Link>
-        </div>
+            <Link
+              href="/prep"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#0F172A] transition-colors"
+            >
+              <span>Prep progress</span>
+              <span className="font-mono font-bold text-[#0F172A] bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
+                {prepPercent}%
+              </span>
+            </Link>
 
-        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-400">Prep Sheet Progress</p>
-          <p className="text-3xl font-black text-white mt-1">{prepPercent}%</p>
-          <Link href="/prep" className="text-xs text-violet-300 hover:underline mt-2 inline-block">
-            Launch Repo Griller →
-          </Link>
-        </div>
+            <Link
+              href="/campus"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-[#0F172A] transition-colors"
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  attendanceAlerts === 0 ? "bg-emerald-600" : "bg-red-600"
+                }`}
+              />
+              <span className="font-semibold text-[#0F172A]">
+                {attendanceAlerts === 0
+                  ? "Attendance safe"
+                  : `${attendanceAlerts} subject${attendanceAlerts > 1 ? "s" : ""} below target`}
+              </span>
+            </Link>
+          </div>
 
-        <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-5">
-          <p className="text-xs uppercase tracking-wider text-zinc-400">Attendance Status</p>
-          <p className="text-lg font-bold text-white mt-2 flex items-center gap-2">
-            <CheckCircle2
-              className={`w-5 h-5 ${attendanceAlerts === 0 ? "text-emerald-400" : "text-red-400"}`}
+          <div className="flex items-center gap-2">
+            <input
+              ref={importRef}
+              type="file"
+              accept=".json"
+              onChange={handleImportFile}
+              className="hidden"
             />
-            {attendanceAlerts === 0
-              ? "All Subjects Safe"
-              : `${attendanceAlerts} Subject${attendanceAlerts > 1 ? "s" : ""} At Risk`}
+            <button
+              type="button"
+              onClick={() => {
+                exportWorkspaceBackup();
+                setBackupMessage("Workspace backup downloaded (.json).");
+                setTimeout(() => setBackupMessage(""), 3500);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              Export
+            </button>
+            <button
+              type="button"
+              onClick={() => importRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors cursor-pointer"
+            >
+              <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+              Restore
+            </button>
+          </div>
+        </div>
+
+        {backupMessage && (
+          <div className="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            {backupMessage}
+          </div>
+        )}
+      </section>
+
+      {/* 3. Unified Bento Grid with Scannable Color-Coded Module Identities */}
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">
+              Modular Workspace
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] mt-1">
+              Everything connected in one browser OS
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-600 max-w-sm">
+            Save a hackathon on Radar and tailor your ATS resume for it in a single click.
           </p>
-          <Link href="/campus" className="text-xs text-emerald-300 hover:underline mt-2 inline-block">
-            Open Campus Kit →
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Bento 1 (7 cols): Anti-Slop Resume Studio — Trust Cobalt */}
+          <Link
+            href="/resume"
+            className="group relative overflow-hidden lg:col-span-7 rounded-3xl bg-white border border-slate-200/90 hover:border-[#3B82F6] p-6 sm:p-7 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_36px_-16px_rgba(29,78,216,0.2)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-6"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[#1D4ED8]" />
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-10 w-10 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#1D4ED8] flex items-center justify-center">
+                    <FileCheck2 className="w-5 h-5" />
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EFF6FF] text-[#1D4ED8] border border-[#DBEAFE]">
+                    ATS &amp; OCR
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#1D4ED8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                Anti-Slop Resume Studio
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
+                Browser PDF and photo OCR extraction, AI-slop scoring,
+                hackathon or job-description tailoring, local version vault,
+                and clean single-column ATS PDF export.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE]/90 p-4 grid grid-cols-3 gap-3 text-xs">
+              <div>
+                <p className="text-slate-500">Formats</p>
+                <p className="font-mono font-semibold text-[#0F172A] mt-1">
+                  PDF &bull; PNG &bull; TXT
+                </p>
+              </div>
+              <div>
+                <p className="text-slate-500">Storage</p>
+                <p className="font-mono font-semibold text-[#0F172A] mt-1">
+                  Local Vault
+                </p>
+              </div>
+              <div>
+                <p className="text-slate-500">PII Guard</p>
+                <p className="font-mono font-semibold text-[#1D4ED8] mt-1">
+                  Auto-Scrubbed
+                </p>
+              </div>
+            </div>
+          </Link>
+
+          {/* Bento 2 (5 cols): Smart Hackathon Radar — Signal Sky */}
+          <Link
+            href="/radar"
+            className="group relative overflow-hidden lg:col-span-5 rounded-3xl bg-white border border-slate-200/90 hover:border-sky-400 p-6 sm:p-7 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_36px_-16px_rgba(2,132,199,0.2)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-6"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-sky-500" />
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-10 w-10 rounded-xl bg-sky-50 border border-sky-200/80 text-sky-700 flex items-center justify-center">
+                    <Radar className="w-5 h-5" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200/80">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-500 animate-pulse" />
+                    Live Feed
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                Smart Hackathon Radar
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Filter verified listings by city, degree, study year, and
+                resume screening—with War Room notes and calendar (.ics) export.
+              </p>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-50/55 border border-sky-100">
+                <span className="font-semibold text-[#0F172A]">
+                  Automated Feed Sync
+                </span>
+                <span className="font-mono text-[11px] font-semibold text-sky-700 bg-white px-2 py-0.5 rounded-md border border-sky-200/70">
+                  Every 12h
+                </span>
+              </div>
+              <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sky-50/55 border border-sky-100">
+                <span className="font-semibold text-[#0F172A]">
+                  Skill-Match Scoring
+                </span>
+                <span className="font-mono text-[11px] text-slate-600">
+                  Radar &rarr; Studio
+                </span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Bento 3 (5 cols): Campus Survival Kit — Safe Emerald */}
+          <Link
+            href="/campus"
+            className="group relative overflow-hidden lg:col-span-5 rounded-3xl bg-white border border-slate-200/90 hover:border-emerald-400 p-6 sm:p-7 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_36px_-16px_rgba(5,150,105,0.2)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-6"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-emerald-500" />
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 flex items-center justify-center">
+                    <GraduationCap className="w-5 h-5" />
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                    Semester
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                Campus Survival Kit
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Safe-skip attendance math, SGPA/CGPA planner, exam-vs-hackathon
+                clash alerts, and verified student developer perks.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-emerald-50/45 border border-emerald-100 p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-slate-600">
+                  Attendance Margin
+                </span>
+                <span className="font-mono font-bold text-emerald-700">
+                  75%+ Safe Buffer
+                </span>
+              </div>
+              <div className="h-2 rounded-full bg-emerald-100 overflow-hidden">
+                <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500" />
+              </div>
+            </div>
+          </Link>
+
+          {/* Bento 4 (7 cols): Prep Hub & Repo Griller — Deep Slate + Compact Dark Terminal Inset */}
+          <Link
+            href="/prep"
+            className="group relative overflow-hidden lg:col-span-7 rounded-3xl bg-white border border-slate-200/90 hover:border-slate-500 p-6 sm:p-7 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.07)] hover:shadow-[0_18px_36px_-16px_rgba(15,23,42,0.18)] transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between gap-6"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[#0F172A]" />
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-10 w-10 rounded-xl bg-slate-100 border border-slate-200 text-[#0F172A] flex items-center justify-center">
+                    <Terminal className="w-5 h-5" />
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 border border-slate-200">
+                    Code Defense
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0F172A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                Prep Hub &amp; Repo Griller
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
+                Paste any public GitHub repo. ProofOS inspects your actual
+                files and manifests, fires five 60-second Senior Interviewer
+                or Hackathon Judge questions, and tracks high-ROI DSA sheets.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-[#0F172A] border border-slate-800 px-4 py-3 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+              <span className="text-slate-200">
+                <span className="text-[#93C5FD]">$</span> proofos grill --mode interviewer --timer 60s
+              </span>
+              <span className="text-[#93C5FD] font-semibold group-hover:translate-x-0.5 transition-transform">
+                Launch drill &rarr;
+              </span>
+            </div>
           </Link>
         </div>
       </section>
 
-      {/* 4 Live Core Pillars */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
-        <Link
-          href="/radar"
-          className="group bg-zinc-900/75 border border-zinc-800 hover:border-emerald-400/50 rounded-2xl p-6 transition"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="p-2.5 rounded-xl bg-emerald-400/15 text-emerald-300">
-              <Radar className="w-5 h-5" />
-            </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
-              Live Feed
-            </span>
-          </div>
-          <h2 className="text-xl font-bold text-white group-hover:text-emerald-300 transition">
-            Smart Hackathon Radar
-          </h2>
-          <p className="text-sm text-zinc-400 mt-1.5">
-            Filter live hackathons by city, degree, study year, resume screening, and skill match. Includes War Room notes, `.ics` export, and 1-click resume tailoring.
-          </p>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 mt-4">
-            Open Radar <ArrowRight className="w-3.5 h-3.5" />
-          </span>
-        </Link>
-
-        <Link
-          href="/resume"
-          className="group bg-zinc-900/75 border border-zinc-800 hover:border-violet-400/50 rounded-2xl p-6 transition"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="p-2.5 rounded-xl bg-violet-500/15 text-violet-300">
-              <FileCheck2 className="w-5 h-5" />
-            </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
-              Live
-            </span>
-          </div>
-          <h2 className="text-xl font-bold text-white group-hover:text-violet-300 transition">
-            Anti-Slop Resume Studio
-          </h2>
-          <p className="text-sm text-zinc-400 mt-1.5">
-            PDF &amp; photo OCR extraction, AI-slop roaster, hackathon/JD tailoring, before-vs-after PNG scorecards, multi-version vault, and vector ATS PDF export.
-          </p>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 mt-4">
-            Open Resume Studio <ArrowRight className="w-3.5 h-3.5" />
-          </span>
-        </Link>
-
-        <Link
-          href="/prep"
-          className="group bg-zinc-900/75 border border-zinc-800 hover:border-violet-400/50 rounded-2xl p-6 transition"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="p-2.5 rounded-xl bg-violet-500/15 text-violet-300">
-              <Terminal className="w-5 h-5" />
-            </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
-              Live
-            </span>
-          </div>
-          <h2 className="text-xl font-bold text-white group-hover:text-violet-300 transition">
-            Prep Hub &amp; Repo Griller
-          </h2>
-          <p className="text-sm text-zinc-400 mt-1.5">
-            Live GitHub repo inspection, 60-second Senior Interviewer &amp; Hackathon Judge defense drills with AI grading, plus high-ROI DSA and Core CS checklists.
-          </p>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 mt-4">
-            Open Prep Hub <ArrowRight className="w-3.5 h-3.5" />
-          </span>
-        </Link>
-
-        <Link
-          href="/campus"
-          className="group bg-zinc-900/75 border border-zinc-800 hover:border-emerald-400/50 rounded-2xl p-6 transition"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="p-2.5 rounded-xl bg-emerald-400/15 text-emerald-300">
-              <GraduationCap className="w-5 h-5" />
-            </span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
-              Live
-            </span>
-          </div>
-          <h2 className="text-xl font-bold text-white group-hover:text-emerald-300 transition">
-            Campus Survival Kit
-          </h2>
-          <p className="text-sm text-zinc-400 mt-1.5">
-            Attendance safe-skip calculator, SGPA/CGPA predictor, automatic exam-vs-hackathon collision warnings, and verified Student Freebies Vault.
-          </p>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 mt-4">
-            Open Campus Kit <ArrowRight className="w-3.5 h-3.5" />
-          </span>
-        </Link>
-      </section>
-
-      {/* Tracked Hackathons Quick List */}
+      {/* 4. Tracked Deadlines (Appears When User Saves Events) */}
       {trackedEvents.length > 0 && (
-        <section className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-6">
-          <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-emerald-400" />
-            Your Tracked Deadlines
-          </h2>
-          <div className="space-y-2.5">
+        <section className="rounded-3xl bg-white border border-[#DBEAFE] overflow-hidden shadow-xs">
+          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="text-sm font-bold text-[#0F172A] flex items-center gap-2">
+              <Clock className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+              Your Tracked Deadlines
+            </h2>
+            <Link
+              href="/radar"
+              className="text-xs font-semibold text-[#1D4ED8] hover:underline"
+            >
+              Manage all &rarr;
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
             {trackedEvents.map((ev) => (
               <div
                 key={ev.id}
-                className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm"
+                className="px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm hover:bg-[#F8FAFF] transition-colors"
               >
                 <div>
-                  <p className="font-semibold text-zinc-100">{ev.title}</p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="font-semibold text-[#0F172A]">{ev.title}</p>
+                  <p className="text-xs text-slate-500 mt-0.5">
                     {ev.platform ? `${ev.platform} • ` : ""}
-                    {ev.city} • Deadline: {ev.deadline}
+                    {ev.city} &bull;{" "}
+                    <span className="font-mono text-slate-700">
+                      {ev.deadline}
+                    </span>
                   </p>
                 </div>
-                <span className="px-2.5 py-1 rounded-lg text-xs font-semibold capitalize bg-violet-500/20 text-violet-200 border border-violet-500/30">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold capitalize bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                   {ev.stage}
                 </span>
               </div>
@@ -346,78 +631,90 @@ export default function DashboardHome() {
         </section>
       )}
 
-      {/* Trust, Privacy & Open-Source Architecture */}
-      <section className="rounded-2xl bg-zinc-900/60 border border-zinc-800 p-6 sm:p-7 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
-          <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              Security &amp; Transparency
+      {/* 5. Crisp Light Security & Privacy Ledger (Alternates cleanly above the Deep Navy Footer) */}
+      <section className="rounded-3xl bg-white border border-[#DBEAFE] p-7 sm:p-9 shadow-[0_12px_36px_-18px_rgba(15,23,42,0.12)] space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700">
+              <ShieldCheck className="w-4 h-4" />
+              Security &amp; Data Sovereignty
             </span>
-            <h2 className="text-lg sm:text-xl font-bold text-white">
-              Built for Privacy, Speed, and Real Proof of Work
+            <h2 className="text-2xl font-extrabold tracking-tight text-[#0F172A]">
+              Clear boundaries on what stays on your device
             </h2>
-            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl">
-              No hidden trackers, no mandatory sign-up wall, and clear boundaries between local browser
-              storage and opt-in AI processing.
+            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+              No hidden analytics, no mandatory sign-up wall, and strict server-side redaction
+              whenever you opt in to AI feedback.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="/privacy"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition"
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#1D4ED8] transition-colors"
             >
               Privacy Policy
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
             <Link
               href="/about"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition"
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-[#F8FAFF] hover:bg-[#EFF6FF] text-[#0F172A] border border-[#DBEAFE] transition-colors"
             >
-              About &amp; Disclaimers
+              About
             </Link>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="rounded-xl bg-zinc-950/75 border border-zinc-800/90 p-4 space-y-1.5">
-            <p className="font-bold text-zinc-100 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-              Zero-Login Local Storage
-            </p>
-            <p className="text-zinc-400 leading-relaxed">
-              Campus logs, saved hackathons, and resume drafts stay inside your browser with
-              one-click JSON backup and instant local wipe.
-            </p>
-          </div>
-
-          <div className="rounded-xl bg-zinc-950/75 border border-zinc-800/90 p-4 space-y-1.5">
-            <p className="font-bold text-zinc-100 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-              Server-Side AI Guardrails
-            </p>
-            <p className="text-zinc-400 leading-relaxed">
-              Opt-in AI routes enforce origin checks, 64 KB payload caps, and automated email/phone
-              redaction before calling NVIDIA NIM.
+          <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE]/90 p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="font-bold text-[#0F172A] text-sm">
+                Zero-Login Local Vault
+              </p>
+              <span className="font-mono text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                Browser
+              </span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Resumes, attendance logs, and saved hackathons remain inside your
+              browser with 1-click JSON export and instant wipe.
             </p>
           </div>
 
-          <div className="rounded-xl bg-zinc-950/75 border border-zinc-800/90 p-4 space-y-1.5">
-            <p className="font-bold text-zinc-100 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-              Open-Source &amp; Auditable
+          <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE]/90 p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="font-bold text-[#0F172A] text-sm">
+                Server-Side PII Guardrails
+              </p>
+              <span className="font-mono text-[10px] font-semibold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded-full">
+                /api/*
+              </span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Opt-in AI routes enforce origin checks, 64 KB payload caps, and
+              automated email/phone scrubbing before calling NVIDIA NIM.
             </p>
-            <p className="text-zinc-400 leading-relaxed">
-              Every scraper tag rule, API handler, and PDF/OCR browser worker is public on{" "}
+          </div>
+
+          <div className="rounded-2xl bg-[#F8FAFF] border border-[#DBEAFE]/90 p-5 space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="font-bold text-[#0F172A] text-sm">
+                100% Auditable Source
+              </p>
+              <span className="font-mono text-[10px] font-semibold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
+                OSS
+              </span>
+            </div>
+            <p className="text-slate-600 leading-relaxed">
+              Inspect every scraper rule, API route, and browser OCR worker
+              directly on{" "}
               <a
                 href="https://github.com/akhleshprajapati/proofos"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-400 underline hover:text-emerald-300"
+                className="text-[#1D4ED8] font-semibold underline underline-offset-2 hover:text-[#0F172A]"
               >
                 GitHub
-              </a>{" "}
-              for anyone to verify.
+              </a>
+              .
             </p>
           </div>
         </div>
