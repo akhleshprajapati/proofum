@@ -1,115 +1,5 @@
 [
   {
-    "id": "devpost-31642",
-    "title": "AWS MSP AI Hackathon",
-    "platform": "Devpost",
-    "organizer": "AWS",
-    "url": "https://aws-agentic-msp.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-11",
-    "prize": "$ 64,000",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Web / Full-Stack",
-      "Cloud / DevOps",
-      "Machine Learning/AI",
-      "Productivity",
-      "Web"
-    ],
-    "description": "Hosted by AWS. Themes: Machine Learning/AI, Productivity, Web."
-  },
-  {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-11",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Enterprise",
-      "Fintech",
-      "Productivity"
-    ],
-    "description": "Hosted by Creators AI. Themes: Enterprise, Fintech, Productivity."
-  },
-  {
-    "id": "devpost-32024",
-    "title": "Relate by Neo4j Hackathon",
-    "platform": "Devpost",
-    "organizer": "Neo4j",
-    "url": "https://relate.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-11",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Databases",
-      "Machine Learning/AI",
-      "Productivity"
-    ],
-    "description": "Hosted by Neo4j. Themes: Databases, Machine Learning/AI, Productivity."
-  },
-  {
-    "id": "unstop-1851976",
-    "title": "Hackathon",
-    "platform": "Unstop",
-    "organizer": "Vishnu Institute of Technology (VIT), Kovvada, Andhra Pradesh",
-    "url": "https://unstop.com/hackathons/hackathon-vishnu-institute-of-technology-vit-kovvada-andhra-pradesh-1851976",
-    "mode": "offline",
-    "city": "Bhimavaram",
-    "deadline": "2026-12-12",
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E."
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "3-5 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Undergraduate"
-    ],
-    "description": "Organized by Vishnu Institute of Technology (VIT), Kovvada, Andhra Pradesh. Eligibility & tags: Engineering Students, Undergraduate."
-  },
-  {
     "id": "unstop-1849795",
     "title": "Java training Re-Exam",
     "platform": "Unstop",
@@ -139,35 +29,58 @@
     "description": "Organized by Aditya University. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate."
   },
   {
-    "id": "unstop-1840666",
-    "title": "DCC Hackathon 2026 – CyberStrike | ROOT PROBE",
-    "platform": "Unstop",
-    "organizer": "Jai Hind College, Mumbai, Maharashtra",
-    "url": "https://unstop.com/hackathons/dcc-hackathon-2026-cyberstrike-root-probe-jai-hind-college-mumbai-maharashtra-1840666",
+    "id": "devpost-32239",
+    "title": "SpyHack",
+    "platform": "Devpost",
+    "organizer": "Manchester Intelligence Society",
+    "url": "https://spyhack-mis.devpost.com/",
     "mode": "offline",
-    "city": "Mumbai",
-    "deadline": "2026-12-13",
-    "prize": "Cash / Certificates / Goodies",
+    "city": "Nancy Rothwell Building",
+    "deadline": "2026-12-12",
+    "prize": "£ 900",
     "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
+      "Check Eligibility"
     ],
     "years": [
-      "Final Year"
+      "Check Eligibility"
     ],
-    "teamSize": "2-4 Members",
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Cybersecurity"
+    ],
+    "description": "Hosted by Manchester Intelligence Society. Themes: Beginner Friendly, Cybersecurity."
+  },
+  {
+    "id": "devpost-32133",
+    "title": "Creators AI Winter Challenge",
+    "platform": "Devpost",
+    "organizer": "Creators AI",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2026-12-12",
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [],
     "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical",
-      "Law"
+      "AI / ML",
+      "Enterprise",
+      "Fintech",
+      "Productivity"
     ],
-    "description": "Organized by Jai Hind College, Mumbai, Maharashtra. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+    "description": "Hosted by Creators AI. Themes: Enterprise, Fintech, Productivity."
   },
   {
     "id": "devpost-32072",
@@ -196,61 +109,6 @@
       "Social Good"
     ],
     "description": "Hosted by Girls Who Code. Themes: Beginner Friendly, Open Ended, Social Good."
-  },
-  {
-    "id": "devfolio-hackodisha-6a",
-    "title": "hackodisha-6.0",
-    "platform": "Devfolio",
-    "organizer": "hackodisha-6.0",
-    "url": "https://hackodisha-6a.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-13",
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Eastern India's one of the largest hackathon organized by Webwiz, NIT Rourkela."
-  },
-  {
-    "id": "unstop-1852026",
-    "title": "IDC-THINK-WAVE 2026",
-    "platform": "Unstop",
-    "organizer": "Zeal College of Engineering and Research, Pune.",
-    "url": "https://unstop.com/hackathons/idc-think-wave-2026-zeal-college-of-engineering-and-research-pune-1852026",
-    "mode": "offline",
-    "city": "Pune",
-    "deadline": "2026-12-15",
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management"
-    ],
-    "description": "Organized by Zeal College of Engineering and Research, Pune.. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management."
   },
   {
     "id": "unstop-1823424",
@@ -342,6 +200,33 @@
     "description": "Hosted by Silicon Hacks Team. Themes: Open Ended, Beginner Friendly, Low/No Code."
   },
   {
+    "id": "devpost-31552",
+    "title": "UGREEN Hackathon 2026 on AI NAS",
+    "platform": "Devpost",
+    "organizer": "UGREEN",
+    "url": "https://ugreenhackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2026-12-16",
+    "prize": "$ 46,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "AI / ML",
+      "Lifehacks",
+      "Machine Learning/AI",
+      "Productivity"
+    ],
+    "description": "Hosted by UGREEN. Themes: Lifehacks, Machine Learning/AI, Productivity."
+  },
+  {
     "id": "devpost-31960",
     "title": "ML Empowerment Build Challenge 4.0 (250K IN PRIZES!)",
     "platform": "Devpost",
@@ -371,31 +256,38 @@
     "description": "Hosted by ML Empowerment Foundation. Themes: Beginner Friendly, Machine Learning/AI, Social Good."
   },
   {
-    "id": "devpost-31552",
-    "title": "UGREEN Hackathon 2026 on AI NAS",
-    "platform": "Devpost",
-    "organizer": "UGREEN",
-    "url": "https://ugreenhackathon.devpost.com/",
+    "id": "unstop-1847407",
+    "title": "Sherlock'D : A Detective-Themed CTF Challenge",
+    "platform": "Unstop",
+    "organizer": "R.V. College of Engineering (RVCE), Bangalore",
+    "url": "https://unstop.com/hackathons/sherlockd-a-detective-themed-capture-the-flag-challenge-rv-college-of-engineering-rvce-bangalore-1847407",
     "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-16",
-    "prize": "$ 46,000",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-18",
+    "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "Check Eligibility"
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
     ],
     "years": [
-      "Final Year"
+      "Check Eligibility"
     ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
+    "teamSize": "1-3 Members",
+    "requiresResume": true,
+    "tags": [
+      "free_entry",
+      "resume_required"
+    ],
     "skills": [
-      "AI / ML",
-      "Lifehacks",
-      "Machine Learning/AI",
-      "Productivity"
+      "Cybersecurity",
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical"
     ],
-    "description": "Hosted by UGREEN. Themes: Lifehacks, Machine Learning/AI, Productivity."
+    "description": "Organized by R.V. College of Engineering (RVCE), Bangalore. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
     "id": "unstop-1851398",
@@ -808,39 +700,6 @@
     "description": "Organized by Birla Institute of Technology & Science, Pilani Campus. Eligibility & tags: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
-    "id": "unstop-1848793",
-    "title": "Dev Conquest (Hackathon) Technika'27",
-    "platform": "Unstop",
-    "organizer": "Birla Institute of Technology (BIT), Mesra, Patna Campus",
-    "url": "https://unstop.com/hackathons/technika-27-birla-institute-of-technology-bit-mesra-patna-campus-1848793",
-    "mode": "hybrid",
-    "city": "Patna",
-    "deadline": "2026-12-23",
-    "prize": "₹30,000",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "2-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical",
-      "Law"
-    ],
-    "description": "Organized by Birla Institute of Technology (BIT), Mesra, Patna Campus. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
-  },
-  {
     "id": "unstop-1854634",
     "title": "DevSprint 2027 - National Online Hackathon",
     "platform": "Unstop",
@@ -1006,6 +865,39 @@
     "description": "Organized by Army Institute of Technology (AIT), Pune. Eligibility & tags: All."
   },
   {
+    "id": "unstop-1849632",
+    "title": "We4Tech 6.5",
+    "platform": "Unstop",
+    "organizer": "S.P. Mandali's, Prin. L. N. Welingkar Institute of Management Development & Research, Mumbai (WeSchool)",
+    "url": "https://unstop.com/hackathons/we4tech-65-webiz-2027-sp-mandalis-prin-l-n-welingkar-institute-of-management-development-research-mumbai-wesc-1849632",
+    "mode": "hybrid",
+    "city": "Mumbai",
+    "deadline": "2026-12-26",
+    "prize": "₹100,000 + ₹60,000",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "3-6 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
+    ],
+    "description": "Organized by S.P. Mandali's, Prin. L. N. Welingkar Institute of Management Development & Research, Mumbai (WeSchool). Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+  },
+  {
     "id": "devfolio-chiangmai",
     "title": "ETHChiangmai & Longevity Hackathon 2026",
     "platform": "Devfolio",
@@ -1031,196 +923,37 @@
     "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Ni). Themes: HealthTech."
   },
   {
-    "id": "devpost-31468",
-    "title": "Open Sourcery F26 Showcase",
-    "platform": "Devpost",
-    "organizer": "Open Sourcery",
-    "url": "https://open-sourcery-f26-showcase.devpost.com/",
+    "id": "unstop-1856976",
+    "title": "HackNITR 8.0",
+    "platform": "Unstop",
+    "organizer": "National Institute of Technology (NIT), Rourkela",
+    "url": "https://unstop.com/hackathons/hacknitr-80-nit-rourkela-1856976",
     "mode": "offline",
-    "city": "University of Maryland – Iribe Center",
+    "city": "Rourkela",
     "deadline": "2027-01-01",
-    "prize": "$ 0",
+    "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "Check Eligibility"
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
     ],
     "years": [
       "Check Eligibility"
     ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "Open Ended"
-    ],
-    "description": "Hosted by Open Sourcery. Themes: Open Ended."
-  },
-  {
-    "id": "devpost-31767",
-    "title": "Westlake_Chaparrals_Hack",
-    "platform": "Devpost",
-    "organizer": "Westlake High School",
-    "url": "https://chaparrals.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-01",
-    "prize": "$ 0",
-    "degrees": [
-      "High School"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
+    "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "beginner"
+      "free_entry"
     ],
     "skills": [
-      "Beginner Friendly",
-      "Low/No Code",
-      "Open Ended"
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
     ],
-    "description": "Hosted by Westlake High School. Themes: Beginner Friendly, Low/No Code, Open Ended."
-  },
-  {
-    "id": "devpost-31297",
-    "title": "BUILD 4 ALL",
-    "platform": "Devpost",
-    "organizer": "CS4ALL",
-    "url": "https://build4all.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-01",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "AI / ML",
-      "Beginner Friendly",
-      "Education",
-      "Machine Learning/AI"
-    ],
-    "description": "Hosted by CS4ALL. Themes: Beginner Friendly, Education, Machine Learning/AI."
-  },
-  {
-    "id": "devpost-32339",
-    "title": "Meltdown Hacks",
-    "platform": "Devpost",
-    "organizer": "Markham Hackers",
-    "url": "https://meltdown-hacks.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-01",
-    "prize": "$CAD 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Gaming",
-      "Open Ended"
-    ],
-    "description": "Hosted by Markham Hackers. Themes: Beginner Friendly, Gaming, Open Ended."
-  },
-  {
-    "id": "devpost-32066",
-    "title": "Arioron Think 2026",
-    "platform": "Devpost",
-    "organizer": "Arioron",
-    "url": "https://arioron-think-2026.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-01",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Education",
-      "Social Good"
-    ],
-    "description": "Hosted by Arioron. Themes: Beginner Friendly, Education, Social Good."
-  },
-  {
-    "id": "devpost-32057",
-    "title": "Ryze Hacks 2026",
-    "platform": "Devpost",
-    "organizer": "ryze",
-    "url": "https://ryzehacks.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-01",
-    "prize": "$ 3,260",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Education",
-      "Beginner Friendly",
-      "Productivity"
-    ],
-    "description": "Hosted by ryze. Themes: Education, Beginner Friendly, Productivity."
-  },
-  {
-    "id": "devpost-32318",
-    "title": "Hack4Service: AcessHack",
-    "platform": "Devpost",
-    "organizer": "Hack4Service",
-    "url": "https://hack4service-neurohack.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-01",
-    "prize": "$ 35",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "UI / UX",
-      "Design",
-      "Education",
-      "Health"
-    ],
-    "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
+    "description": "Organized by National Institute of Technology (NIT), Rourkela. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
     "id": "unstop-1854332",
@@ -1278,6 +1011,229 @@
     "description": "Organized by Avantika University. Eligibility & tags: All."
   },
   {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "AI / ML",
+      "Enterprise",
+      "Low/No Code",
+      "Productivity"
+    ],
+    "description": "Hosted by Hackspire AI. Themes: Enterprise, Low/No Code, Productivity."
+  },
+  {
+    "id": "devpost-31767",
+    "title": "Westlake_Chaparrals_Hack",
+    "platform": "Devpost",
+    "organizer": "Westlake High School",
+    "url": "https://chaparrals.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$ 0",
+    "degrees": [
+      "High School"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Low/No Code",
+      "Open Ended"
+    ],
+    "description": "Hosted by Westlake High School. Themes: Beginner Friendly, Low/No Code, Open Ended."
+  },
+  {
+    "id": "devpost-31297",
+    "title": "BUILD 4 ALL",
+    "platform": "Devpost",
+    "organizer": "CS4ALL",
+    "url": "https://build4all.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "AI / ML",
+      "Beginner Friendly",
+      "Education",
+      "Machine Learning/AI"
+    ],
+    "description": "Hosted by CS4ALL. Themes: Beginner Friendly, Education, Machine Learning/AI."
+  },
+  {
+    "id": "devpost-32279",
+    "title": "bitsxlaMarató 2026",
+    "platform": "Devpost",
+    "organizer": "Hackers@UPC",
+    "url": "https://bitsxlamarato-2026.devpost.com/",
+    "mode": "offline",
+    "city": "FIB(Facultat d'Informàtica de Barcelona)",
+    "deadline": "2027-01-02",
+    "prize": "€ 400",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Health",
+      "Social Good"
+    ],
+    "description": "Hosted by Hackers@UPC. Themes: Beginner Friendly, Health, Social Good."
+  },
+  {
+    "id": "devpost-32339",
+    "title": "Meltdown Hacks",
+    "platform": "Devpost",
+    "organizer": "Markham Hackers",
+    "url": "https://meltdown-hacks.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$CAD 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Gaming",
+      "Open Ended"
+    ],
+    "description": "Hosted by Markham Hackers. Themes: Beginner Friendly, Gaming, Open Ended."
+  },
+  {
+    "id": "devpost-32066",
+    "title": "Arioron Think 2026",
+    "platform": "Devpost",
+    "organizer": "Arioron",
+    "url": "https://arioron-think-2026.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Education",
+      "Social Good"
+    ],
+    "description": "Hosted by Arioron. Themes: Beginner Friendly, Education, Social Good."
+  },
+  {
+    "id": "devpost-32057",
+    "title": "Ryze Hacks 2026",
+    "platform": "Devpost",
+    "organizer": "ryze",
+    "url": "https://ryzehacks.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$ 3,260",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Education",
+      "Beginner Friendly",
+      "Productivity"
+    ],
+    "description": "Hosted by ryze. Themes: Education, Beginner Friendly, Productivity."
+  },
+  {
+    "id": "devpost-32318",
+    "title": "Hack4Service: AcessHack",
+    "platform": "Devpost",
+    "organizer": "Hack4Service",
+    "url": "https://hack4service-neurohack.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2027-01-02",
+    "prize": "$ 35",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "UI / UX",
+      "Design",
+      "Education",
+      "Health"
+    ],
+    "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
+  },
+  {
     "id": "unstop-1852523",
     "title": "CODEATHON '27 – Innovate. Build. Transform.",
     "platform": "Unstop",
@@ -1327,33 +1283,6 @@
       "All"
     ],
     "description": "Organized by Manipal University (MU), Jaipur. Eligibility & tags: All."
-  },
-  {
-    "id": "unstop-1848744",
-    "title": "Code Kombat",
-    "platform": "Unstop",
-    "organizer": "International Institute of Information Technology (IIIT), Bhubaneswar",
-    "url": "https://unstop.com/hackathons/code-kombat-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iiit-bhubane-1848744",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2027-01-05",
-    "prize": "₹30,000",
-    "degrees": [
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "3-3 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "Postgraduate",
-      "Undergraduate",
-      "Management"
-    ],
-    "description": "Organized by International Institute of Information Technology (IIIT), Bhubaneswar. Eligibility & tags: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
     "id": "unstop-1850452",
@@ -1411,6 +1340,35 @@
       "Undergraduate"
     ],
     "description": "Organized by HackWithPune. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others."
+  },
+  {
+    "id": "unstop-1856934",
+    "title": "SPICE 01",
+    "platform": "Unstop",
+    "organizer": "Pepper Build",
+    "url": "https://unstop.com/hackathons/spice-01-spice-01-pepper-build-1856934",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2027-01-10",
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-3 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Postgraduate",
+      "Undergraduate",
+      "Management"
+    ],
+    "description": "Organized by Pepper Build. Eligibility & tags: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
     "id": "unstop-1852167",
