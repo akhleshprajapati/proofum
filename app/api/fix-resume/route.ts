@@ -231,7 +231,6 @@ TAILORING RULES:
             break;
           }
         }
-      }
       } catch (err) {
         console.error(`Fix-resume request failed (${model}):`, err instanceof Error ? err.message : err);
         continue;
