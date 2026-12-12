@@ -593,8 +593,11 @@ export default function CampusSurvivalPage() {
             <div className="bg-amber-50 border border-amber-300 rounded-2xl p-5 space-y-2.5">
               <h2 className="text-sm font-bold text-amber-700 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
-                {collisions.length} Exam–Hackathon Collision Warning{collisions.length > 1 ? "s" : ""} Detected!
+                {collisions.length} Deadline Collision Alert{collisions.length > 1 ? "s" : ""} Detected!
               </h2>
+              <p className="text-[11px] text-amber-800/80">
+                Compares logged exam dates against tracked hackathon submission deadlines (within &plusmn;3 days). Verify actual event dates on the official page.
+              </p>
               {collisions.map((c, idx) => (
                 <div
                   key={idx}
@@ -614,7 +617,7 @@ export default function CampusSurvivalPage() {
             <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs text-emerald-700 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>
-                No collisions detected between your {exams.length} logged exam(s) and {trackedHacks.length} tracked hackathon(s).
+                No deadline collisions detected between your {exams.length} logged exam(s) and {trackedHacks.length} tracked hackathon deadline(s).
               </span>
             </div>
           )}
@@ -748,19 +751,35 @@ export default function CampusSurvivalPage() {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
-                          {perk.category}
-                        </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
+                            {perk.category}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 border border-slate-200 text-slate-600">
+                            {perk.costModel}
+                          </span>
+                        </div>
                         <span className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700">
                           {perk.value}
                         </span>
                       </div>
                       <h2 className="text-base font-bold text-[#0F172A]">{perk.name}</h2>
                       <p className="text-xs text-slate-700 mt-1.5 leading-relaxed">{perk.summary}</p>
-                      <p className="text-[11px] text-slate-500 mt-2">
-                        <strong>How to verify:</strong> {perk.eligibility}
-                      </p>
+                      <div className="mt-2.5 space-y-1 text-[11px] text-slate-500">
+                        <p>
+                          <strong>Verification:</strong> {perk.eligibility}
+                        </p>
+                        <p>
+                          <strong>Eligibility:</strong> {perk.regionAge}
+                        </p>
+                        <p>
+                          <strong>Renewal / limits:</strong> {perk.renewal}
+                        </p>
+                        <p className="font-mono text-[10px] text-slate-400">
+                          Last verified: {perk.lastVerified}
+                        </p>
+                      </div>
                     </div>
 
                     <div className="flex items-center justify-between pt-3 border-t border-[#DBEAFE]">

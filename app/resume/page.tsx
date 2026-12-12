@@ -703,7 +703,7 @@ export default function ResumeStudioPage() {
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs text-slate-500">
-                {resumeText.length} characters • Emails &amp; phone numbers stay local on your device
+                {resumeText.length} characters • Opt-in AI sends text to NVIDIA NIM after email/phone scrubbing (remove other sensitive details first)
               </span>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -757,12 +757,15 @@ export default function ResumeStudioPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-5">
-                  <p className="text-xs uppercase tracking-wider text-slate-600">AI-Slop Risk</p>
+                  <p className="text-xs uppercase tracking-wider text-slate-600">Resume Fluff Indicator</p>
                   <p className="text-4xl font-black text-[#1D4ED8] mt-1">
                     {result.localAnalysis.slopScore}%
                   </p>
                   <p className="text-sm font-medium text-slate-700 mt-2">
                     {result.localAnalysis.verdict}
+                  </p>
+                  <p className="text-[11px] text-slate-500 mt-1">
+                    Writing-quality heuristic (buzzwords &amp; metrics), not an employer ATS score.
                   </p>
                 </div>
 
@@ -850,7 +853,7 @@ export default function ResumeStudioPage() {
                 <div className="flex flex-wrap items-center gap-6">
                   <div>
                     <p className="text-[11px] uppercase tracking-wider text-slate-600">
-                      AI-Slop Risk Drop
+                      Fluff Indicator Drop
                     </p>
                     <p className="text-xl font-black mt-0.5">
                       <span className="text-red-700">{beforeScore.slopScore}%</span>
@@ -903,6 +906,37 @@ export default function ResumeStudioPage() {
               </div>
             )}
 
+            {/* Before vs. After Comparison + Honesty Check */}
+            <details className="mb-5 rounded-2xl bg-white border border-[#DBEAFE] p-4 print:hidden">
+              <summary className="text-xs font-bold text-[#0F172A] cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span>Compare Before vs. After Rewrite (Verify Every Claim)</span>
+                <span className="font-mono text-[11px] text-[#1D4ED8]">
+                  Click to expand diff
+                </span>
+              </summary>
+              <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div className="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+                  <p className="font-mono text-[11px] font-bold text-slate-600">
+                    BEFORE (Original Input)
+                  </p>
+                  <pre className="whitespace-pre-wrap font-sans text-slate-600 max-h-60 overflow-y-auto leading-relaxed">
+                    {resumeText.trim() || "No original text available."}
+                  </pre>
+                </div>
+                <div className="rounded-xl bg-[#F8FAFF] border border-[#BFDBFE] p-3 space-y-1.5">
+                  <p className="font-mono text-[11px] font-bold text-[#1D4ED8]">
+                    AFTER (Current Rewritten Draft)
+                  </p>
+                  <pre className="whitespace-pre-wrap font-sans text-[#0F172A] max-h-60 overflow-y-auto leading-relaxed">
+                    {resumeToPlainText(fixedResume)}
+                  </pre>
+                </div>
+              </div>
+              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-3">
+                Honesty check: review every rewritten bullet and make sure it reflects real work and verified numbers you can defend in an interview.
+              </p>
+            </details>
+
             {/* Toolbar + Metric Gate + Vault Version Name */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 print:hidden">
               <div>
@@ -940,7 +974,17 @@ export default function ResumeStudioPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    if (
+                      pendingMetrics > 0 &&
+                      !window.confirm(
+                        `You still have ${pendingMetrics} [ADD METRIC] placeholder(s). Replace them with real numbers before sending to recruiters. Export anyway?`
+                      )
+                    ) {
+                      return;
+                    }
+                    window.print();
+                  }}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />

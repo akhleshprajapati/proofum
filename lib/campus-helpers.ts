@@ -25,8 +25,12 @@ export interface StudentPerk {
   name: string;
   category: "Code & AI" | "Cloud" | "Design" | "Productivity";
   value: string;
+  costModel: "Free (Student Plan)" | "Free Tier / Limits" | "Credit Grant";
   summary: string;
   eligibility: string;
+  regionAge: string;
+  renewal: string;
+  lastVerified: string;
   url: string;
 }
 
@@ -46,8 +50,12 @@ export const STUDENT_PERKS: StudentPerk[] = [
     name: "GitHub Student Developer Pack",
     category: "Code & AI",
     value: "80+ Tools Free",
-    summary: "Includes GitHub Pro, Copilot Student (unlimited completions + AI credits), Codespaces (180 core hrs/mo), and partner offers.",
-    eligibility: "College email or dated student ID / enrollment letter (age 13+).",
+    costModel: "Free (Student Plan)",
+    summary: "Includes GitHub Pro, Copilot Student, Codespaces monthly quota, and partner cloud/domain credits.",
+    eligibility: "School email or dated student ID / enrollment letter.",
+    regionAge: "Global (including India) • Age 13+",
+    renewal: "Re-verify student status every 2 years; partner offers vary.",
+    lastVerified: "2026-12-12",
     url: "https://education.github.com/pack",
   },
   {
@@ -55,8 +63,12 @@ export const STUDENT_PERKS: StudentPerk[] = [
     name: "JetBrains Student Pack",
     category: "Code & AI",
     value: "$199/yr Free",
-    summary: "Full non-commercial access to 10 pro IDEs including PyCharm, IntelliJ IDEA, WebStorm, CLion, and DataGrip.",
-    eligibility: "Verified student email or GitHub Education account; renewed annually.",
+    costModel: "Free (Student Plan)",
+    summary: "Full non-commercial access to pro IDEs including PyCharm, IntelliJ IDEA, WebStorm, CLion, and DataGrip.",
+    eligibility: "Accredited university email, ISIC card, or GitHub Education verification.",
+    regionAge: "Global (including India) • Enrolled students",
+    renewal: "Free while enrolled; renew annually.",
+    lastVerified: "2026-12-12",
     url: "https://www.jetbrains.com/academy/student-pack/",
   },
   {
@@ -64,17 +76,25 @@ export const STUDENT_PERKS: StudentPerk[] = [
     name: "Microsoft Azure for Students",
     category: "Cloud",
     value: "$100 Credit",
-    summary: "25+ free cloud services and $100 annual credit to deploy APIs, VMs, and databases with no credit card required.",
-    eligibility: "Accredited university student aged 18+ with institutional email.",
+    costModel: "Credit Grant",
+    summary: "25+ always-free cloud services plus $100 credit to deploy APIs, VMs, and databases without a credit card.",
+    eligibility: "Institutional university email verification required.",
+    regionAge: "Supported countries (including India) • Age 18+",
+    renewal: "Credit valid 12 months; renewable while eligible.",
+    lastVerified: "2026-12-12",
     url: "https://azure.microsoft.com/en-us/free/students/",
   },
   {
     id: "nvidia-nim",
-    name: "NVIDIA NIM Developer Free API",
+    name: "NVIDIA NIM Developer API",
     category: "Code & AI",
     value: "Free Prototyping",
-    summary: "Free OpenAI-compatible API access to Nemotron 3 Ultra, Qwen, and DeepSeek models for student hackathons.",
-    eligibility: "Free NVIDIA Developer account; no credit card required.",
+    costModel: "Free Tier / Limits",
+    summary: "OpenAI-compatible API access to Nemotron, Qwen, and DeepSeek models for student hackathons.",
+    eligibility: "Free NVIDIA Developer account; no student ID required.",
+    regionAge: "Global (check regional availability) • Age 18+",
+    renewal: "Rate-limited / credit-capped free prototyping tier.",
+    lastVerified: "2026-12-12",
     url: "https://build.nvidia.com",
   },
   {
@@ -82,8 +102,12 @@ export const STUDENT_PERKS: StudentPerk[] = [
     name: "Figma Education Plan",
     category: "Design",
     value: "Pro Plan Free",
+    costModel: "Free (Student Plan)",
     summary: "Unlimited Figma design files, FigJam boards, and Dev Mode for hackathon UI prototypes and wireframes.",
-    eligibility: "Verified college student status (valid 2 years, renewable).",
+    eligibility: "School email or enrollment document verification.",
+    regionAge: "Global (including India) • Enrolled students",
+    renewal: "Valid for 2 years; re-verify to renew.",
+    lastVerified: "2026-12-12",
     url: "https://www.figma.com/education/",
   },
   {
@@ -91,8 +115,12 @@ export const STUDENT_PERKS: StudentPerk[] = [
     name: "Notion Education Plus",
     category: "Productivity",
     value: "Plus Plan Free",
+    costModel: "Free (Student Plan)",
     summary: "Unlimited blocks, file uploads, and 30-day page history for semester notes, lab logs, and hackathon wikis.",
-    eligibility: "Sign up with an institutional school email address.",
+    eligibility: "Sign up with an accredited institutional school email.",
+    regionAge: "Global (including India) • Accredited institutions",
+    renewal: "Active while school email remains valid.",
+    lastVerified: "2026-12-12",
     url: "https://www.notion.com/product/notion-for-education",
   },
   {
@@ -100,8 +128,12 @@ export const STUDENT_PERKS: StudentPerk[] = [
     name: "Vercel Hobby Hosting",
     category: "Cloud",
     value: "Free HTTPS Deploy",
-    summary: "Zero-config Next.js hosting with automatic GitHub preview links, custom domains, and serverless API routes.",
-    eligibility: "Free for personal and student non-commercial projects.",
+    costModel: "Free Tier / Limits",
+    summary: "Zero-config Next.js hosting with automatic GitHub previews, custom domains, and serverless functions.",
+    eligibility: "GitHub/GitLab/Bitbucket account; non-commercial use only.",
+    regionAge: "Global (including India) • Personal & student use",
+    renewal: "Free indefinitely within Hobby bandwidth & compute quotas.",
+    lastVerified: "2026-12-12",
     url: "https://vercel.com",
   },
 ];
