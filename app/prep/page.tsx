@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -21,9 +21,13 @@ import {
   Sparkles,
   Terminal,
   Timer,
+  Download,
+  Mic,
+  MicOff,
   Trash2,
 } from "lucide-react";
 import { PREP_TRACKS, type PrepTrack } from "@/lib/prep-sheets";
+import { downloadProofCardPng } from "@/lib/proof-card";
 
 type MainTab = "repo" | "sheets";
 type RepoMode = "explore" | "grill";
@@ -125,6 +129,10 @@ export default function PrepHubPage() {
   const [grading, setGrading] = useState(false);
   const [gradesByIdx, setGradesByIdx] = useState<Record<number, GrillGrade>>({});
   const [history, setHistory] = useState<GrillAttempt[]>([]);
+  const [speechSupported, setSpeechSupported] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recognitionRef = useRef<any>(null);
 
   // Prep Sheets State
   const [progress, setProgress] = useState<Record<string, boolean>>({});
@@ -154,6 +162,18 @@ export default function PrepHubPage() {
     } catch {
       // Ignore malformed local storage
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any;
+    if (typeof window !== "undefined" && (w.SpeechRecognition || w.webkitSpeechRecognition)) {
+      setSpeechSupported(true);
+    }
+    return () => {
+      try {
+        recognitionRef.current?.stop();
+      } catch {
+        // Ignore cleanup errors
+      }
+    };
   }, []);
 
   // 60-second countdown timer
@@ -289,7 +309,66 @@ export default function PrepHubPage() {
     }
   }
 
+  function stopVoiceDefense() {
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // Ignore stop errors
+    }
+    recognitionRef.current = null;
+    setIsListening(false);
+  }
+
+  function toggleVoiceDefense() {
+    if (isListening) {
+      stopVoiceDefense();
+      return;
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const w = window as any;
+    const SpeechRec = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setRepoError("Voice Defense needs Chrome, Edge, or Brave (Web Speech API).");
+      return;
+    }
+
+    setRepoError("");
+    const recognition = new SpeechRec();
+    recognition.lang = "en-US";
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    recognition.onresult = (event: any) => {
+      let spoken = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          spoken += event.results[i][0].transcript + " ";
+        }
+      }
+      if (spoken.trim()) {
+        setAnswerText((prev) => (prev ? `${prev.trim()} ${spoken.trim()}` : spoken.trim()));
+      }
+    };
+
+    recognition.onerror = () => {
+      setIsListening(false);
+    };
+
+    recognition.onend = () => {
+      setIsListening(false);
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+    setIsListening(true);
+    if (!timerRunning && secondsLeft > 0) {
+      setTimerRunning(true);
+    }
+  }
+
   async function handleGradeAnswer() {
+    stopVoiceDefense();
     const currentQ = questions[activeQIndex];
     if (!currentQ || answerText.trim().length < 15) {
       setRepoError("Write at least a short technical answer (15+ characters) before grading.");
@@ -839,6 +918,7 @@ export default function PrepHubPage() {
                           key={q.id}
                           type="button"
                           onClick={() => {
+                            stopVoiceDefense();
                             setActiveQIndex(idx);
                             setAnswerText("");
                             setSecondsLeft(60);
@@ -880,19 +960,39 @@ export default function PrepHubPage() {
                     <p className="text-xs text-slate-500">
                       Hint: {activeQuestion.whatGoodLooksLike}
                     </p>
-                    <button
-                      type="button"
-                      disabled={grading}
-                      onClick={handleGradeAnswer}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] disabled:opacity-60 text-white transition cursor-pointer"
-                    >
-                      {grading ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                      ) : (
-                        <Award className="w-4 h-4" />
+                    <div className="flex flex-wrap items-center gap-2">
+                      {speechSupported && (
+                        <button
+                          type="button"
+                          onClick={toggleVoiceDefense}
+                          className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                            isListening
+                              ? "bg-red-50 text-red-700 border-red-200 animate-pulse"
+                              : "bg-white text-[#0F172A] border-[#DBEAFE] hover:border-[#3B82F6]"
+                          }`}
+                        >
+                          {isListening ? (
+                            <MicOff className="w-4 h-4" />
+                          ) : (
+                            <Mic className="w-4 h-4 text-[#1D4ED8]" />
+                          )}
+                          {isListening ? "Stop Mic" : "Speak Answer"}
+                        </button>
                       )}
-                      {grading ? "Grading..." : "Grade My Defense"}
-                    </button>
+                      <button
+                        type="button"
+                        disabled={grading}
+                        onClick={handleGradeAnswer}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] disabled:opacity-60 text-white transition cursor-pointer"
+                      >
+                        {grading ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Award className="w-4 h-4" />
+                        )}
+                        {grading ? "Grading..." : "Grade My Defense"}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Graded 4-Axis Rubric Result */}
@@ -951,6 +1051,26 @@ export default function PrepHubPage() {
                         <p className="font-bold text-[#0F172A]">Model Senior Defense</p>
                         <p className="text-slate-600 leading-relaxed">{activeGrade.modelAnswer}</p>
                       </div>
+
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            downloadProofCardPng({
+                              repoLabel: grillRepoName || "Custom Project",
+                              persona,
+                              difficulty,
+                              score: activeGrade.score,
+                              verdict: activeGrade.verdict,
+                              rubric: activeGrade.rubric,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#0F172A] hover:bg-[#1D4ED8] text-white transition cursor-pointer"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          Download Proof Card (PNG)
+                        </button>
+                      </div>
                     </div>
                   )}
                 </section>
@@ -980,6 +1100,24 @@ export default function PrepHubPage() {
                         <p className="text-[11px] text-slate-500 capitalize">
                           {item.persona} &bull; {item.difficulty} &bull; {item.date}
                         </p>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            downloadProofCardPng({
+                              repoLabel: item.repoLabel,
+                              persona: item.persona,
+                              difficulty: item.difficulty,
+                              score: item.avgScore,
+                              verdict: item.avgScore >= 75 ? "Strong Builder Proof" : "Needs Sharper Depth",
+                              rubric: item.rubric,
+                              date: item.date,
+                            })
+                          }
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D4ED8] hover:text-[#0F172A] cursor-pointer pt-1"
+                        >
+                          <Download className="w-3 h-3" />
+                          Download PNG
+                        </button>
                       </div>
                     ))}
                   </div>
