@@ -484,6 +484,25 @@ export default function ResumeStudioPage() {
             </p>
           </div>
 
+          {/* Compact 3-Step Guide */}
+          <div className="mb-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            {[
+              { step: "1", text: "Upload a PDF/photo or paste your resume text—parsed locally in your browser." },
+              { step: "2", text: "Click Roast & Fix to strip vague fluff and tailor bullets to a hackathon or JD." },
+              { step: "3", text: "Save versions in your local vault and export an ATS-clean vector PDF." },
+            ].map((g) => (
+              <div
+                key={g.step}
+                className="flex items-start gap-2.5 rounded-xl bg-white/90 dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 px-3.5 py-2.5"
+              >
+                <span className="h-5 w-5 rounded-full bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  {g.step}
+                </span>
+                <p className="text-slate-600 dark:text-slate-300 leading-snug">{g.text}</p>
+              </div>
+            ))}
+          </div>
+
           {/* Upgrade #1: Multi-Version Browser Vault Bar */}
           {vault.length > 0 && (
             <section className="mb-6 bg-white border border-[#DBEAFE] rounded-2xl p-4">

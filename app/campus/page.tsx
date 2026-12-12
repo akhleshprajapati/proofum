@@ -246,6 +246,23 @@ export default function CampusSurvivalPage() {
           <p className="text-slate-600 text-sm mt-1">
             Protect your attendance margin, forecast SGPA/CGPA, catch exam vs. deadline clashes, and claim free student dev tools.
           </p>
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs max-w-3xl">
+            {[
+              { step: "1", text: "Add your subjects in Attendance to see how many classes you can safely miss." },
+              { step: "2", text: "Enter credits and expected grades in SGPA/CGPA to forecast your semester score." },
+              { step: "3", text: "Log exam dates to flag hackathon clashes, then browse free student dev perks." },
+            ].map((g) => (
+              <div
+                key={g.step}
+                className="flex items-start gap-2.5 rounded-xl bg-white/90 dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 px-3.5 py-2.5"
+              >
+                <span className="h-5 w-5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  {g.step}
+                </span>
+                <p className="text-slate-600 dark:text-slate-300 leading-snug">{g.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Navigation Tabs */}

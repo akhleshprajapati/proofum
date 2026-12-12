@@ -610,19 +610,38 @@ export default function PrepHubPage() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold shadow-2xs">
             <Terminal className="w-3.5 h-3.5" />
-            Repo Explorer, Defense Griller &amp; Custom Prep
+            Repo Explorer &amp; Defense Griller
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-            Prep Hub &amp; <span className="text-[#1D4ED8]">Repo Studio</span>
+            GitHub <span className="text-[#1D4ED8]">Repo Studio</span>
           </h1>
           <p className="text-sm text-slate-600 max-w-2xl">
             Understand any public GitHub repo in seconds, drill into individual files, rehearse
-            60-second code defenses, and build your own study sheets.
+            60-second code defenses, and export verifiable Proof Cards.
           </p>
         </div>
 
         
       </section>
+
+      {/* Compact 3-Step Guide */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        {[
+          { step: "1", text: "Paste any public GitHub repo URL (or click a sample) to map its architecture." },
+          { step: "2", text: "Click any file in the code tree for a plain-English walkthrough and interview angles." },
+          { step: "3", text: "Switch to Defense Griller to rehearse judge/interviewer Q&A with rubric grading." },
+        ].map((g) => (
+          <div
+            key={g.step}
+            className="flex items-start gap-2.5 rounded-xl bg-white/90 dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 px-3.5 py-2.5"
+          >
+            <span className="h-5 w-5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+              {g.step}
+            </span>
+            <p className="text-slate-600 dark:text-slate-300 leading-snug">{g.text}</p>
+          </div>
+        ))}
+      </div>
 
       {/* ==================== TAB 1: REPO EXPLORER & GRILLER ==================== */}
       {true && (
