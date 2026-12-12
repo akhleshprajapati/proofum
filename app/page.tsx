@@ -311,14 +311,7 @@ export default function DashboardHome() {
               <ShieldCheck className="w-3.5 h-3.5 text-[#1D4ED8]" aria-hidden="true" />
               Email/phone scrubbed before AI calls
             </span>
-            <a
-              href="https://github.com/akhleshprajapati/proofos/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[11px] text-slate-500 hover:text-[#1D4ED8] underline underline-offset-2"
-            >
-              All Rights Reserved
-            </a>
+            <span className="font-mono text-[11px] text-slate-500">All Rights Reserved</span>
           </div>
         </div>
 
@@ -937,17 +930,8 @@ export default function DashboardHome() {
               </span>
             </div>
             <p className="text-slate-600 leading-relaxed">
-              Inspect every scraper rule, API route, and browser OCR worker
-              directly on{" "}
-              <a
-                href="https://github.com/akhleshprajapati/proofos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1D4ED8] font-semibold underline underline-offset-2 hover:text-[#0F172A]"
-              >
-                GitHub
-              </a>
-              .
+              Independent student-built workspace with proprietary source code.
+              Your resumes, bookmarks, and semester logs stay local to your browser.
             </p>
           </div>
         </div>

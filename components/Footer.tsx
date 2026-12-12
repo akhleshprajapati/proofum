@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldCheck, Trash2, Download, ExternalLink, Lock } from "lucide-react";
+import { ShieldCheck, Trash2, Download, Lock } from "lucide-react";
 import { exportWorkspaceBackup } from "@/lib/campus-helpers";
 
 export default function Footer() {
@@ -100,34 +100,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://github.com/akhleshprajapati/proofos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#93C5FD] transition-colors"
-                >
-                  Project Repository (GitHub)
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </a>
-              </li>
-              <li>
                 <Link
                   href="/changelog"
                   className="text-slate-300 hover:text-white transition-colors"
                 >
                   Changelog
                 </Link>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/akhleshprajapati/proofos/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#93C5FD] transition-colors"
-                >
-                  Report a Security Issue
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </a>
               </li>
             </ul>
           </div>

@@ -197,19 +197,9 @@ export default function PrivacyPolicyPage() {
         <section className="rounded-2xl bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] p-6 space-y-3">
           <h2 className="text-lg font-bold text-[#0F172A]">5. Transparency &amp; Contact</h2>
           <p className="text-sm text-slate-700 leading-relaxed">
-            ProofOS is an independent student project (All Rights Reserved). You can inspect every API route, guardrail, and scraper script
-            directly in the repository, or open an issue for privacy questions and security
-            reports:
+            ProofOS is an independent student project (All Rights Reserved). All local storage keys, browser-side file extraction, and opt-in AI routes are documented above and updated whenever changes ship.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <a
-              href="https://github.com/akhleshprajapati/proofos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A] border border-[#BFDBFE] transition-colors"
-            >
-              Inspect Source on GitHub
-            </a>
             <Link
               href="/about"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition-colors"

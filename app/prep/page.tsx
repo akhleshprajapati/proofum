@@ -779,7 +779,7 @@ export default function PrepHubPage() {
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="text-slate-500 font-medium">Try a sample repo:</span>
               {[
-                { label: "akhleshprajapati/proofos", url: "https://github.com/akhleshprajapati/proofos" },
+                { label: "vercel/swr", url: "https://github.com/vercel/swr" },
                 { label: "shadcn-ui/ui", url: "https://github.com/shadcn-ui/ui" },
               ].map((sample) => (
                 <button

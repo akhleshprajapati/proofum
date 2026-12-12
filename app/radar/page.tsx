@@ -1140,10 +1140,6 @@ export default function RadarPage() {
         </>
       ) : (() => {
         const info = COMING_SOON_INFO[activeRadarTab];
-        const suggestUrl = `https://github.com/akhleshprajapati/proofos/issues/new?${new URLSearchParams({
-          title: `[Radar Source] Suggest verified source for ${info.title}`,
-          body: `Category: ${info.title}\nOfficial URL / Feed:\nWhy it is useful for students:\n`,
-        }).toString()}`;
 
         return (
           <section className="rounded-3xl bg-white border border-[#DBEAFE] p-7 sm:p-10 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.1)] max-w-3xl mx-auto space-y-6">
@@ -1186,15 +1182,6 @@ export default function RadarPage() {
                 <Radar className="w-3.5 h-3.5" />
                 Back to Live Hackathons
               </button>
-              <a
-                href={suggestUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#EFF6FF] text-[#0F172A] border border-[#DBEAFE] transition"
-              >
-                <ExternalLink className="w-3.5 h-3.5 text-[#1D4ED8]" />
-                Suggest a Verified Source
-              </a>
             </div>
           </section>
         );

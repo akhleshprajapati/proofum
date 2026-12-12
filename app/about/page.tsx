@@ -155,14 +155,6 @@ export default function AboutPage() {
           >
             View Changelog
           </Link>
-          <a
-            href="https://github.com/akhleshprajapati/proofos"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A] border border-[#BFDBFE] transition-colors"
-          >
-            View Source on GitHub
-          </a>
         </div>
       </div>
     </main>
