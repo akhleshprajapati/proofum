@@ -347,7 +347,7 @@ export default function RadarPage() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10 animate-fade-up">
+    <main className="max-w-6xl mx-auto px-4 py-10">
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
@@ -770,7 +770,7 @@ export default function RadarPage() {
 
       {/* Upgrade #7: Slide-Over Hackathon War Room Drawer */}
       {activeWarEvent && (
-        <div className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs backdrop-blur-sm flex justify-end">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex justify-end">
           <div className="w-full max-w-md bg-[#F8FAFF] border-l border-[#DBEAFE] h-full overflow-y-auto p-6 space-y-5">
             <div className="flex items-start justify-between gap-3 border-b border-[#DBEAFE] pb-4">
               <div>
@@ -884,7 +884,7 @@ export default function RadarPage() {
 
       {/* Upgrade #6: Add Custom Local / College Hackathon Modal */}
       {showCustomModal && (
-        <div className="fixed inset-0 z-40 bg-slate-900/55 backdrop-blur-xs backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleAddCustom}
             className="w-full max-w-md bg-[#F8FAFF] border border-[#DBEAFE] rounded-2xl p-6 space-y-4"
