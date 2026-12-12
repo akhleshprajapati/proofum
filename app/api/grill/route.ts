@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkOrigin, checkRateLimit, fetchWithTimeout, readJsonBody, scrubPii } from "@/lib/api-guard";
+import { fetchPublicRepoContext, type RepoContext } from "@/lib/github-repo";
 
 export const maxDuration = 60;
 
@@ -8,16 +9,7 @@ const MODEL_PRIORITY = [
   "nvidia/nemotron-3.5-bolt-e4b",
 ];
 
-interface RepoContext {
-  repoName: string;
-  description: string;
-  language: string;
-  topics: string[];
-  files: string[];
-  codePaths: string[];
-  manifestSnippet: string;
-  readmeSnippet: string;
-}
+type Difficulty = "fresher" | "sde1" | "senior";
 
 function extractJson(rawText: string): unknown | null {
   const cleaned = rawText.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
@@ -30,137 +22,9 @@ function extractJson(rawText: string): unknown | null {
   }
 }
 
-function parseGitHubUrl(url: string): { owner: string; repo: string } | null {
-  const match = url.trim().match(/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/i);
-  if (!match) return null;
-  const owner = match[1];
-  const repo = match[2].replace(/\.git$/i, "");
-  if (!repo || owner === "." || owner === ".." || repo === "." || repo === "..") {
-    return null;
-  }
-  return { owner, repo };
-}
-
-async function fetchPublicRepoContext(repoUrl: string): Promise<RepoContext> {
-  const parsed = parseGitHubUrl(repoUrl);
-  if (!parsed) {
-    throw new Error("Invalid GitHub URL. Use format: https://github.com/username/repo");
-  }
-
-  const headers = {
-    "User-Agent": "ProofOS-Repo-Griller",
-    Accept: "application/vnd.github+json",
-    ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
-  };
-
-  const base = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}`;
-  const repoRes = await fetchWithTimeout(base, { headers }, 10000);
-
-  if (repoRes.status === 404) {
-    throw new Error("Repository not found or private. Paste your project notes below instead.");
-  }
-  if (!repoRes.ok) {
-    console.error(`GitHub repo fetch failed (${repoRes.status}) for ${parsed.owner}/${parsed.repo}`);
-    throw new Error("GitHub API rate limit or network error. Paste project notes manually.");
-  }
-
-  const repoData = await repoRes.json();
-  const defaultBranch = typeof repoData.default_branch === "string" ? repoData.default_branch : "main";
-
-  // Fetch root contents, README, and recursive source tree in parallel
-  const [contentsRes, readmeRes, treeRes] = await Promise.all([
-    fetchWithTimeout(`${base}/contents`, { headers }, 10000).catch(() => null),
-    fetchWithTimeout(`${base}/readme`, { headers }, 10000).catch(() => null),
-    fetchWithTimeout(
-      `${base}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`,
-      { headers },
-      10000
-    ).catch(() => null),
-  ]);
-
-  let files: string[] = [];
-  if (contentsRes && contentsRes.ok) {
-    const list = await contentsRes.json();
-    if (Array.isArray(list)) {
-      files = list
-        .slice(0, 30)
-        .map((item: { name?: string; type?: string }) =>
-          item.type === "dir" ? `${item.name}/` : String(item.name || "")
-        )
-        .filter(Boolean);
-    }
-  }
-
-  let codePaths: string[] = [];
-  if (treeRes && treeRes.ok) {
-    const treeJson = await treeRes.json();
-    if (Array.isArray(treeJson?.tree)) {
-      const ignored = /^(node_modules|\.git|\.next|dist|build|coverage|__pycache__|\.venv|vendor)\//i;
-      codePaths = treeJson.tree
-        .filter(
-          (item: { path?: unknown; type?: unknown }) =>
-            item?.type === "blob" &&
-            typeof item?.path === "string" &&
-            !ignored.test(item.path)
-        )
-        .map((item: { path: string }) => item.path)
-        .slice(0, 25);
-    }
-  }
-
-  const manifestCandidates = [
-    "package.json",
-    "requirements.txt",
-    "pyproject.toml",
-    "Cargo.toml",
-    "go.mod",
-    "pom.xml",
-    "build.gradle",
-    "Dockerfile",
-  ];
-  const rootFileSet = new Set(files);
-  const foundManifests = manifestCandidates.filter((name) => rootFileSet.has(name)).slice(0, 2);
-
-  const manifestChunks: string[] = [];
-  if (foundManifests.length > 0) {
-    const manifestResponses = await Promise.all(
-      foundManifests.map((fileName) =>
-        fetchWithTimeout(`${base}/contents/${encodeURIComponent(fileName)}`, { headers }, 8000)
-          .then(async (res) => (res.ok ? { fileName, json: await res.json() } : null))
-          .catch(() => null)
-      )
-    );
-
-    for (const entry of manifestResponses) {
-      if (entry && typeof entry.json?.content === "string") {
-        const decoded = Buffer.from(entry.json.content, "base64")
-          .toString("utf-8")
-          .slice(0, 1500);
-        manifestChunks.push(`--- ${entry.fileName} ---\n${scrubPii(decoded)}`);
-      }
-    }
-  }
-
-  let readmeSnippet = "";
-  if (readmeRes && readmeRes.ok) {
-    const readmeJson = await readmeRes.json();
-    if (typeof readmeJson?.content === "string") {
-      readmeSnippet = scrubPii(
-        Buffer.from(readmeJson.content, "base64").toString("utf-8").slice(0, 2200)
-      );
-    }
-  }
-
-  return {
-    repoName: repoData.full_name || `${parsed.owner}/${parsed.repo}`,
-    description: repoData.description || "No description provided",
-    language: repoData.language || "Mixed",
-    topics: Array.isArray(repoData.topics) ? repoData.topics : [],
-    files,
-    codePaths,
-    manifestSnippet: manifestChunks.join("\n\n"),
-    readmeSnippet: readmeSnippet || "No README found.",
-  };
+function clampScore(val: unknown, fallback: number): number {
+  const n = Number(val);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : fallback;
 }
 
 async function callNvidiaJson(systemPrompt: string, userPrompt: string) {
@@ -181,7 +45,7 @@ async function callNvidiaJson(systemPrompt: string, userPrompt: string) {
           },
           body: JSON.stringify({
             model,
-              chat_template_kwargs: { enable_thinking: false },
+            chat_template_kwargs: { enable_thinking: false },
             temperature: 0.3,
             max_tokens: 1800,
             messages: [
@@ -224,6 +88,7 @@ export async function POST(request: Request) {
       { status: 429 }
     );
   }
+
   try {
     const parsedBody = await readJsonBody<Record<string, unknown>>(request);
     if (!parsedBody.ok) {
@@ -233,6 +98,10 @@ export async function POST(request: Request) {
     const body = parsedBody.data as any;
     const action = body?.action === "grade" ? "grade" : "generate";
     const persona = body?.persona === "judge" ? "judge" : "interviewer";
+    const difficulty: Difficulty =
+      body?.difficulty === "fresher" || body?.difficulty === "senior"
+        ? body.difficulty
+        : "sde1";
 
     if (action === "generate") {
       const repoUrl = typeof body?.repoUrl === "string" ? body.repoUrl.trim() : "";
@@ -259,6 +128,8 @@ Root Files & Folders: ${repoContext.files.join(", ") || "Unavailable"}
 Nested Source Paths: ${repoContext.codePaths.join(", ") || "Unavailable"}
 Dependency / Config Manifests:
 ${repoContext.manifestSnippet || "None detected"}
+Core Source File Excerpts:
+${repoContext.sourceSnippets || "None detected"}
 README Excerpt:
 ${repoContext.readmeSnippet}
 Extra Student Notes:
@@ -270,8 +141,15 @@ ${manualNotes.slice(0, 1000)}`
           ? "a sharp, skeptical hackathon judge testing whether this team actually built a real working product vs. a fragile slide-ware demo or generic API wrapper"
           : "a senior staff software engineer grilling a student candidate to verify they truly wrote and understand their own GitHub project";
 
+      const difficultyGuide: Record<Difficulty, string> = {
+        fresher: "Difficulty: Intern / Fresher — focus on core logic, data flow, and why specific libraries or functions were chosen.",
+        sde1: "Difficulty: SDE-1 — probe architecture choices, error handling, edge cases, and practical trade-offs in the actual files.",
+        senior: "Difficulty: Brutal Senior — aggressively challenge bottlenecks, failure modes, security boundaries, and scaling limits referencing exact file paths.",
+      };
+
       const systemPrompt = `You are ${roleDescription}.
-Generate exactly 5 tough, specific, high-signal questions referencing the actual stack, files, architecture, or claims in the project.
+${difficultyGuide[difficulty]}
+Generate exactly 5 tough, specific, high-signal questions referencing the actual stack, files, source code excerpts, or claims in the project.
 Respond with ONLY a valid JSON object matching this exact schema:
 {
   "projectSummary": "1 concise sentence summarizing what this project appears to do.",
@@ -295,7 +173,7 @@ Respond with ONLY a valid JSON object matching this exact schema:
           ? {
               repoName: repoContext.repoName,
               language: repoContext.language,
-              fileCount: repoContext.files.length,
+              fileCount: repoContext.codePaths.length || repoContext.files.length,
               files: repoContext.files.slice(0, 12),
             }
           : null,
@@ -333,12 +211,18 @@ Respond with ONLY a valid JSON object matching this exact schema:
 
     const gradeSystem = `You are a blunt, fair ${
       persona === "judge" ? "hackathon judge" : "senior engineering interviewer"
-    } grading a student's 60-second project defense answer.
+    } grading a student's 60-second project defense answer at ${difficulty.toUpperCase()} level.
 Call out vague hand-waving or buzzwords immediately, and reward specific technical reasoning.
 Respond with ONLY a valid JSON object:
 {
   "score": 78,
   "verdict": "Strong Builder Proof | Needs Sharper Depth | Hand-Wavy / Bluff Risk",
+  "rubric": {
+    "architecture": 80,
+    "edgeCases": 70,
+    "tradeoffs": 75,
+    "clarity": 85
+  },
   "strengths": ["1-2 concrete things they got right"],
   "gaps": ["1-2 specific technical details or trade-offs they missed"],
   "modelAnswer": "A crisp 3-4 sentence senior-level defense answer they can practice."
@@ -349,13 +233,23 @@ Respond with ONLY a valid JSON object:
       `Project Context: ${projectSummary}\nQuestion Asked: ${question}\nStudent's Timed Defense Answer: ${answer}`
     )) as Record<string, unknown>;
 
-    const numScore = Number(rawGrade?.score);
+    const overall = clampScore(rawGrade?.score, 0);
+    const rawRubric = (rawGrade?.rubric && typeof rawGrade.rubric === "object"
+      ? rawGrade.rubric
+      : {}) as Record<string, unknown>;
+
     const grade = {
-      score: Number.isFinite(numScore) ? Math.max(0, Math.min(100, Math.round(numScore))) : 0,
+      score: overall,
       verdict:
         typeof rawGrade?.verdict === "string" && rawGrade.verdict.trim()
           ? rawGrade.verdict.trim()
           : "Needs Sharper Depth",
+      rubric: {
+        architecture: clampScore(rawRubric.architecture, overall),
+        edgeCases: clampScore(rawRubric.edgeCases, overall),
+        tradeoffs: clampScore(rawRubric.tradeoffs, overall),
+        clarity: clampScore(rawRubric.clarity, overall),
+      },
       strengths: Array.isArray(rawGrade?.strengths)
         ? rawGrade.strengths.filter((s): s is string => typeof s === "string" && s.trim().length > 0).slice(0, 5)
         : [],
