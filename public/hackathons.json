@@ -1,42 +1,14 @@
 [
   {
-    "id": "unstop-1849795",
-    "title": "Java training Re-Exam",
-    "platform": "Unstop",
-    "organizer": "Aditya University",
-    "url": "https://unstop.com/hackathons/java-training-re-exam-aditya-university-1849795",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-12",
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate"
-    ],
-    "description": "Organized by Aditya University. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate."
-  },
-  {
     "id": "devpost-32239",
     "title": "SpyHack",
     "platform": "Devpost",
     "organizer": "Manchester Intelligence Society",
     "url": "https://spyhack-mis.devpost.com/",
     "mode": "offline",
-    "city": "Nancy Rothwell Building",
+    "city": "India / TBA",
     "deadline": "2026-12-12",
+    "deadlineConfirmed": true,
     "prize": "£ 900",
     "degrees": [
       "Check Eligibility"
@@ -64,6 +36,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-12",
+    "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
       "Check Eligibility"
@@ -91,6 +64,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-13",
+    "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
       "Check Eligibility"
@@ -119,6 +93,7 @@
     "mode": "offline",
     "city": "Kolkata",
     "deadline": "2026-12-15",
+    "deadlineConfirmed": true,
     "prize": "₹5,000 + ₹3,000",
     "degrees": [
       "B.Tech / B.E.",
@@ -152,6 +127,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-15",
+    "deadlineConfirmed": true,
     "prize": "$ 50,000",
     "degrees": [
       "Check Eligibility"
@@ -180,6 +156,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-15",
+    "deadlineConfirmed": true,
     "prize": "$ 500",
     "degrees": [
       "Check Eligibility"
@@ -200,33 +177,6 @@
     "description": "Hosted by Silicon Hacks Team. Themes: Open Ended, Beginner Friendly, Low/No Code."
   },
   {
-    "id": "devpost-31552",
-    "title": "UGREEN Hackathon 2026 on AI NAS",
-    "platform": "Devpost",
-    "organizer": "UGREEN",
-    "url": "https://ugreenhackathon.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-16",
-    "prize": "$ 46,000",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Lifehacks",
-      "Machine Learning/AI",
-      "Productivity"
-    ],
-    "description": "Hosted by UGREEN. Themes: Lifehacks, Machine Learning/AI, Productivity."
-  },
-  {
     "id": "devpost-31960",
     "title": "ML Empowerment Build Challenge 4.0 (250K IN PRIZES!)",
     "platform": "Devpost",
@@ -235,6 +185,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-16",
+    "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
       "Check Eligibility"
@@ -256,6 +207,59 @@
     "description": "Hosted by ML Empowerment Foundation. Themes: Beginner Friendly, Machine Learning/AI, Social Good."
   },
   {
+    "id": "devpost-31552",
+    "title": "UGREEN Hackathon 2026 on AI NAS",
+    "platform": "Devpost",
+    "organizer": "UGREEN",
+    "url": "https://ugreenhackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2026-12-16",
+    "deadlineConfirmed": true,
+    "prize": "$ 46,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "AI / ML",
+      "Lifehacks",
+      "Machine Learning/AI",
+      "Productivity"
+    ],
+    "description": "Hosted by UGREEN. Themes: Lifehacks, Machine Learning/AI, Productivity."
+  },
+  {
+    "id": "devfolio-hackerzember",
+    "title": "Hackerz-Ember",
+    "platform": "Devfolio",
+    "organizer": "Hackerz-Ember",
+    "url": "https://hackerzember.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-16",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
+  },
+  {
     "id": "unstop-1847407",
     "title": "Sherlock'D : A Detective-Themed CTF Challenge",
     "platform": "Unstop",
@@ -264,11 +268,10 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
+      "B.Tech / B.E."
     ],
     "years": [
       "Check Eligibility"
@@ -281,13 +284,9 @@
     ],
     "skills": [
       "Cybersecurity",
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical"
+      "All"
     ],
-    "description": "Organized by R.V. College of Engineering (RVCE), Bangalore. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+    "description": "Organized by R.V. College of Engineering (RVCE), Bangalore. Eligibility & tags: All."
   },
   {
     "id": "unstop-1851398",
@@ -298,6 +297,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -331,6 +331,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
       "Check Eligibility"
@@ -359,6 +360,7 @@
     "mode": "online",
     "city": "Online / Global",
     "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
     "prize": "€ 1,000",
     "degrees": [
       "Check Eligibility"
@@ -386,12 +388,13 @@
     "mode": "offline",
     "city": "Chennai",
     "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -410,12 +413,13 @@
     "mode": "online",
     "city": "Online / Remote",
     "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -434,6 +438,7 @@
     "mode": "hybrid",
     "city": "Indore",
     "deadline": "2026-12-19",
+    "deadlineConfirmed": true,
     "prize": "₹60,000",
     "degrees": [
       "B.Tech / B.E.",
@@ -457,34 +462,6 @@
     "description": "Organized by Indian Institute of Management (IIM), Indore. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
-    "id": "devpost-32261",
-    "title": "STEM For Tomorrow",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://stem-for-tomorrow.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-19",
-    "prize": "$ 100",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "AR/VR",
-      "Beginner Friendly",
-      "Social Good"
-    ],
-    "description": "Hosted by GlobalInnovationLeague. Themes: AR/VR, Beginner Friendly, Social Good."
-  },
-  {
     "id": "unstop-1849206",
     "title": "Road Safety Hackathon 2027",
     "platform": "Unstop",
@@ -493,6 +470,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "Check Eligibility"
@@ -519,6 +497,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
     "prize": "₹10,000 + ₹5,000",
     "degrees": [
       "B.Tech / B.E.",
@@ -553,6 +532,7 @@
     "mode": "offline",
     "city": "Karjat",
     "deadline": "2026-12-22",
+    "deadlineConfirmed": true,
     "prize": "₹40,000 + ₹25,000",
     "degrees": [
       "Check Eligibility"
@@ -580,6 +560,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-22",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -613,6 +594,7 @@
     "mode": "offline",
     "city": "Mumbai",
     "deadline": "2026-12-22",
+    "deadlineConfirmed": true,
     "prize": "₹40,000 + ₹25,000",
     "degrees": [
       "B.Tech / B.E.",
@@ -646,6 +628,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-22",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -679,6 +662,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-23",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "M.Tech / MCA",
@@ -708,10 +692,10 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-24",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "M.Tech / MCA",
-      "MBA / Management"
+      "Check Eligibility"
     ],
     "years": [
       "3rd Year"
@@ -722,11 +706,9 @@
       "free_entry"
     ],
     "skills": [
-      "Postgraduate",
-      "Undergraduate",
-      "Management"
+      "All"
     ],
-    "description": "Organized by IBM User Group Jalandhar. Eligibility & tags: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
+    "description": "Organized by IBM User Group Jalandhar. Eligibility & tags: All."
   },
   {
     "id": "unstop-1854919",
@@ -737,6 +719,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-24",
+    "deadlineConfirmed": true,
     "prize": "₹5,000",
     "degrees": [
       "Check Eligibility"
@@ -763,6 +746,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E."
@@ -790,6 +774,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
     "prize": "₹25,000 + ₹15,000",
     "degrees": [
       "Check Eligibility"
@@ -817,6 +802,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -846,6 +832,7 @@
     "mode": "hybrid",
     "city": "Pune",
     "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
     "prize": "₹40,000 + ₹30,000",
     "degrees": [
       "Check Eligibility"
@@ -873,6 +860,7 @@
     "mode": "hybrid",
     "city": "Mumbai",
     "deadline": "2026-12-26",
+    "deadlineConfirmed": true,
     "prize": "₹100,000 + ₹60,000",
     "degrees": [
       "B.Tech / B.E.",
@@ -904,14 +892,14 @@
     "organizer": "ETHChiangmai & Longevity Hackathon 2026",
     "url": "https://chiangmai.devfolio.co",
     "mode": "offline",
-    "city": "4Seas Nimman Coliving Coworking Space Ni",
+    "city": "Mueang Chiang Mai District",
     "deadline": "2026-12-27",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "Final Year"
     ],
     "teamSize": "1-4 Members",
@@ -920,7 +908,35 @@
     "skills": [
       "HealthTech"
     ],
-    "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Ni). Themes: HealthTech."
+    "description": "Devfolio builder hackathon (Mueang Chiang Mai District). Themes: HealthTech."
+  },
+  {
+    "id": "unstop-1856637",
+    "title": "First Orbit — Build using Kepler",
+    "platform": "Unstop",
+    "organizer": "AI Charge labs",
+    "url": "https://unstop.com/hackathons/first-orbit-build-using-kepler-ai-charge-labs-1856637",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-29",
+    "deadlineConfirmed": true,
+    "prize": "₹20,000 + ₹10,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML",
+      "All"
+    ],
+    "description": "Organized by AI Charge labs. Eligibility & tags: All."
   },
   {
     "id": "unstop-1856976",
@@ -931,6 +947,7 @@
     "mode": "offline",
     "city": "Rourkela",
     "deadline": "2027-01-01",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -964,6 +981,7 @@
     "mode": "offline",
     "city": "Vijayawada",
     "deadline": "2027-01-02",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -995,6 +1013,7 @@
     "mode": "hybrid",
     "city": "Ujjain",
     "deadline": "2027-01-02",
+    "deadlineConfirmed": true,
     "prize": "₹50,000 + ₹25,000",
     "degrees": [
       "Check Eligibility"
@@ -1011,229 +1030,6 @@
     "description": "Organized by Avantika University. Eligibility & tags: All."
   },
   {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Enterprise",
-      "Low/No Code",
-      "Productivity"
-    ],
-    "description": "Hosted by Hackspire AI. Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
-    "id": "devpost-31767",
-    "title": "Westlake_Chaparrals_Hack",
-    "platform": "Devpost",
-    "organizer": "Westlake High School",
-    "url": "https://chaparrals.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$ 0",
-    "degrees": [
-      "High School"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Low/No Code",
-      "Open Ended"
-    ],
-    "description": "Hosted by Westlake High School. Themes: Beginner Friendly, Low/No Code, Open Ended."
-  },
-  {
-    "id": "devpost-31297",
-    "title": "BUILD 4 ALL",
-    "platform": "Devpost",
-    "organizer": "CS4ALL",
-    "url": "https://build4all.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "AI / ML",
-      "Beginner Friendly",
-      "Education",
-      "Machine Learning/AI"
-    ],
-    "description": "Hosted by CS4ALL. Themes: Beginner Friendly, Education, Machine Learning/AI."
-  },
-  {
-    "id": "devpost-32279",
-    "title": "bitsxlaMarató 2026",
-    "platform": "Devpost",
-    "organizer": "Hackers@UPC",
-    "url": "https://bitsxlamarato-2026.devpost.com/",
-    "mode": "offline",
-    "city": "FIB(Facultat d'Informàtica de Barcelona)",
-    "deadline": "2027-01-02",
-    "prize": "€ 400",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Health",
-      "Social Good"
-    ],
-    "description": "Hosted by Hackers@UPC. Themes: Beginner Friendly, Health, Social Good."
-  },
-  {
-    "id": "devpost-32339",
-    "title": "Meltdown Hacks",
-    "platform": "Devpost",
-    "organizer": "Markham Hackers",
-    "url": "https://meltdown-hacks.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$CAD 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Gaming",
-      "Open Ended"
-    ],
-    "description": "Hosted by Markham Hackers. Themes: Beginner Friendly, Gaming, Open Ended."
-  },
-  {
-    "id": "devpost-32066",
-    "title": "Arioron Think 2026",
-    "platform": "Devpost",
-    "organizer": "Arioron",
-    "url": "https://arioron-think-2026.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Education",
-      "Social Good"
-    ],
-    "description": "Hosted by Arioron. Themes: Beginner Friendly, Education, Social Good."
-  },
-  {
-    "id": "devpost-32057",
-    "title": "Ryze Hacks 2026",
-    "platform": "Devpost",
-    "organizer": "ryze",
-    "url": "https://ryzehacks.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$ 3,260",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Education",
-      "Beginner Friendly",
-      "Productivity"
-    ],
-    "description": "Hosted by ryze. Themes: Education, Beginner Friendly, Productivity."
-  },
-  {
-    "id": "devpost-32318",
-    "title": "Hack4Service: AcessHack",
-    "platform": "Devpost",
-    "organizer": "Hack4Service",
-    "url": "https://hack4service-neurohack.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2027-01-02",
-    "prize": "$ 35",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "UI / UX",
-      "Design",
-      "Education",
-      "Health"
-    ],
-    "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
-  },
-  {
     "id": "unstop-1852523",
     "title": "CODEATHON '27 – Innovate. Build. Transform.",
     "platform": "Unstop",
@@ -1242,6 +1038,7 @@
     "mode": "hybrid",
     "city": "Coimbatore",
     "deadline": "2027-01-03",
+    "deadlineConfirmed": true,
     "prize": "₹20,000 + ₹10,000",
     "degrees": [
       "B.Tech / B.E."
@@ -1261,30 +1058,6 @@
     "description": "Organized by Sri Eshwar College of Engineering (SECE). Eligibility & tags: Engineering Students, Undergraduate."
   },
   {
-    "id": "unstop-1801235",
-    "title": "OrbitX - Premier Hackathon by Cosmos: The Science Club",
-    "platform": "Unstop",
-    "organizer": "Manipal University (MU), Jaipur",
-    "url": "https://unstop.com/hackathons/orbitx-premier-hackathon-by-cosmos-the-science-club-manipal-university-mu-jaipur-1801235",
-    "mode": "hybrid",
-    "city": "Jaipur",
-    "deadline": "2027-01-05",
-    "prize": "₹10,000 + ₹7,000",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "All"
-    ],
-    "description": "Organized by Manipal University (MU), Jaipur. Eligibility & tags: All."
-  },
-  {
     "id": "unstop-1850452",
     "title": "30-Day AI Agent Challenge – Build a Working AI Agent, Get It Verified | OfEd Professionals",
     "platform": "Unstop",
@@ -1293,6 +1066,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2027-01-07",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "Check Eligibility"
@@ -1321,6 +1095,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2027-01-08",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -1342,6 +1117,40 @@
     "description": "Organized by HackWithPune. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others."
   },
   {
+    "id": "unstop-1786997",
+    "title": "Singularity",
+    "platform": "Unstop",
+    "organizer": "Keshav Mahavidyalaya (KMV), University of Delhi (DU), Delhi",
+    "url": "https://unstop.com/hackathons/singularity-keshav-mahavidyalaya-kmv-university-of-delhi-du-delhi-1786997",
+    "mode": "hybrid",
+    "city": "Delhi",
+    "deadline": "2027-01-09",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "3-5 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
+    ],
+    "description": "Organized by Keshav Mahavidyalaya (KMV), University of Delhi (DU), Delhi. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+  },
+  {
     "id": "unstop-1856934",
     "title": "SPICE 01",
     "platform": "Unstop",
@@ -1350,6 +1159,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2027-01-10",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "M.Tech / MCA",
@@ -1379,6 +1189,7 @@
     "mode": "offline",
     "city": "Jodhpur",
     "deadline": "2027-01-16",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -1412,12 +1223,13 @@
     "mode": "offline",
     "city": "Rajpura",
     "deadline": "2027-01-16",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1434,14 +1246,15 @@
     "organizer": "GOA BUILDATHON 27",
     "url": "https://goa-buildathon.devfolio.co",
     "mode": "offline",
-    "city": "Goa, India",
+    "city": "Goa",
     "deadline": "2027-01-17",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1460,12 +1273,12 @@
     "mode": "offline",
     "city": "Hamirpur",
     "deadline": "2027-01-17",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "3rd Year"
     ],
     "teamSize": "1-4 Members",
@@ -1485,12 +1298,13 @@
     "mode": "offline",
     "city": "India / TBA",
     "deadline": "2027-01-19",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1509,12 +1323,12 @@
     "mode": "offline",
     "city": "Nagpur",
     "deadline": "2027-01-24",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "3rd Year"
     ],
     "teamSize": "1-4 Members",
@@ -1534,12 +1348,13 @@
     "mode": "offline",
     "city": "KSR Kalvi Nagar",
     "deadline": "2027-01-24",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1558,12 +1373,13 @@
     "mode": "offline",
     "city": "Hamirpur",
     "deadline": "2027-01-24",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1582,12 +1398,13 @@
     "mode": "offline",
     "city": "Pune",
     "deadline": "2027-01-30",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1606,6 +1423,7 @@
     "mode": "offline",
     "city": "Jodhpur",
     "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -1635,6 +1453,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "Check Eligibility"
@@ -1661,12 +1480,13 @@
     "mode": "offline",
     "city": "Patiala",
     "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1685,12 +1505,12 @@
     "mode": "offline",
     "city": "Chennai",
     "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years",
       "3rd Year"
     ],
     "teamSize": "1-4 Members",
@@ -1710,12 +1530,13 @@
     "mode": "offline",
     "city": "Myladi",
     "deadline": "2027-02-05",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1734,12 +1555,13 @@
     "mode": "offline",
     "city": "India / TBA",
     "deadline": "2027-02-06",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1758,12 +1580,13 @@
     "mode": "offline",
     "city": "Patiala",
     "deadline": "2027-02-07",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1782,12 +1605,13 @@
     "mode": "offline",
     "city": "Kolkata",
     "deadline": "2027-02-14",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1806,12 +1630,13 @@
     "mode": "offline",
     "city": "Chennai",
     "deadline": "2027-02-19",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1830,6 +1655,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2027-02-20",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "Check Eligibility"
@@ -1856,6 +1682,7 @@
     "mode": "offline",
     "city": "Jodhpur",
     "deadline": "2027-02-20",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -1889,6 +1716,7 @@
     "mode": "offline",
     "city": "Jodhpur",
     "deadline": "2027-02-25",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -1918,6 +1746,7 @@
     "mode": "online",
     "city": "Online / Remote (India)",
     "deadline": "2027-02-25",
+    "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
       "B.Tech / B.E.",
@@ -1950,12 +1779,13 @@
     "mode": "offline",
     "city": "Bidhannagar",
     "deadline": "2027-02-28",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1974,12 +1804,13 @@
     "mode": "offline",
     "city": "Bidhannagar",
     "deadline": "2027-03-07",
+    "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -1998,12 +1829,13 @@
     "mode": "offline",
     "city": "Chennai",
     "deadline": "2027-03-30",
+    "deadlineConfirmed": true,
     "prize": "Prizes & Bounties",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "All Years"
+      "Check Eligibility"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -2012,5 +1844,266 @@
       "IoT / Hardware"
     ],
     "description": "Touch grass. Touch hardware. Ship it."
+  },
+  {
+    "id": "devpost-32066",
+    "title": "Arioron Think 2026",
+    "platform": "Devpost",
+    "organizer": "Arioron",
+    "url": "https://arioron-think-2026.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Education",
+      "Social Good"
+    ],
+    "description": "Hosted by Arioron. Themes: Beginner Friendly, Education, Social Good."
+  },
+  {
+    "id": "devpost-32279",
+    "title": "bitsxlaMarató 2026",
+    "platform": "Devpost",
+    "organizer": "Hackers@UPC",
+    "url": "https://bitsxlamarato-2026.devpost.com/",
+    "mode": "offline",
+    "city": "India / TBA",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "€ 400",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Health",
+      "Social Good"
+    ],
+    "description": "Hosted by Hackers@UPC. Themes: Beginner Friendly, Health, Social Good."
+  },
+  {
+    "id": "devpost-31297",
+    "title": "BUILD 4 ALL",
+    "platform": "Devpost",
+    "organizer": "CS4ALL",
+    "url": "https://build4all.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "AI / ML",
+      "Beginner Friendly",
+      "Education",
+      "Machine Learning/AI"
+    ],
+    "description": "Hosted by CS4ALL. Themes: Beginner Friendly, Education, Machine Learning/AI."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "AI / ML",
+      "Enterprise",
+      "Low/No Code",
+      "Productivity"
+    ],
+    "description": "Hosted by Hackspire AI. Themes: Enterprise, Low/No Code, Productivity."
+  },
+  {
+    "id": "devpost-32378",
+    "title": "Global AI and Robotics Hackathon 2026",
+    "platform": "Devpost",
+    "organizer": "IEEE RAS Studendent Branch at COMSAT ATD",
+    "url": "https://aimlhacktathon2026.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "AI / ML",
+      "IoT / Hardware",
+      "Machine Learning/AI",
+      "Beginner Friendly"
+    ],
+    "description": "Hosted by IEEE RAS Studendent Branch at COMSAT ATD. Themes: Machine Learning/AI, Robotic Process Automation, Beginner Friendly."
+  },
+  {
+    "id": "devpost-32318",
+    "title": "Hack4Service: AcessHack",
+    "platform": "Devpost",
+    "organizer": "Hack4Service",
+    "url": "https://hack4service-neurohack.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 35",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "UI / UX",
+      "Design",
+      "Education",
+      "Health"
+    ],
+    "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
+  },
+  {
+    "id": "devpost-32339",
+    "title": "Meltdown Hacks",
+    "platform": "Devpost",
+    "organizer": "Markham Hackers",
+    "url": "https://meltdown-hacks.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$CAD 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Gaming",
+      "Open Ended"
+    ],
+    "description": "Hosted by Markham Hackers. Themes: Beginner Friendly, Gaming, Open Ended."
+  },
+  {
+    "id": "devpost-32057",
+    "title": "Ryze Hacks 2026",
+    "platform": "Devpost",
+    "organizer": "ryze",
+    "url": "https://ryzehacks.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 3,260",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Education",
+      "Beginner Friendly",
+      "Productivity"
+    ],
+    "description": "Hosted by ryze. Themes: Education, Beginner Friendly, Productivity."
+  },
+  {
+    "id": "devpost-31767",
+    "title": "Westlake_Chaparrals_Hack",
+    "platform": "Devpost",
+    "organizer": "Westlake High School",
+    "url": "https://chaparrals.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 0",
+    "degrees": [
+      "High School"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Beginner Friendly",
+      "Low/No Code",
+      "Open Ended"
+    ],
+    "description": "Hosted by Westlake High School. Themes: Beginner Friendly, Low/No Code, Open Ended."
   }
 ]

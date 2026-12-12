@@ -7,6 +7,7 @@ export interface HackathonEvent {
   mode: "online" | "offline" | "hybrid";
   city: string;
   deadline: string;
+  deadlineConfirmed?: boolean;
   prize: string;
   degrees?: string[];
   years?: string[];
@@ -48,6 +49,32 @@ export const DEFAULT_WAR_ROOM: WarRoomNote = {
   },
 };
 
+export type EligibilityState = "eligible" | "unclear" | "ineligible";
+
+export interface StudentFitProfile {
+  degree: string;
+  year: string;
+  city: string;
+  preferredMode: "any" | "online" | "offline" | "hybrid";
+  skills: string;
+}
+
+export const DEFAULT_FIT_PROFILE: StudentFitProfile = {
+  degree: "All",
+  year: "All",
+  city: "",
+  preferredMode: "any",
+  skills: "",
+};
+
+export interface FitEvaluation {
+  status: "strong" | "verify" | "mismatch";
+  label: string;
+  degreeState: EligibilityState;
+  yearState: EligibilityState;
+  reasons: string[];
+}
+
 const SKILL_SYNONYMS: Record<string, string[]> = {
   "ai / ml": ["ai", "ml", "pytorch", "tensorflow", "llm", "rag", "nlp", "machine learning", "python"],
   "web / full-stack": ["react", "next.js", "nextjs", "node.js", "nodejs", "typescript", "javascript", "tailwind", "html", "css", "web"],
@@ -59,6 +86,123 @@ const SKILL_SYNONYMS: Record<string, string[]> = {
   "cybersecurity": ["security", "kali", "cyber", "ctf", "linux", "network"],
   "ui / ux": ["figma", "ui", "ux", "design", "css", "tailwind"],
 };
+
+export function isConfirmedDeadline(deadline: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(deadline || "").trim());
+}
+
+export function evaluateEligibility(
+  values: string[] | undefined,
+  selected: string,
+  allLabel: string
+): EligibilityState {
+  if (!selected || selected === "All") return "eligible";
+  const list = Array.isArray(values) ? values.map((v) => v.trim()).filter(Boolean) : [];
+  if (
+    list.length === 0 ||
+    list.some((v) => v.toLowerCase().includes("check eligibility"))
+  ) {
+    return "unclear";
+  }
+  if (list.includes(allLabel) || list.includes(selected)) {
+    return "eligible";
+  }
+  return "ineligible";
+}
+
+export function evaluateStudentFit(
+  ev: HackathonEvent,
+  profile: StudentFitProfile
+): FitEvaluation {
+  const degreeState = evaluateEligibility(ev.degrees, profile.degree, "All Degrees");
+  const yearState = evaluateEligibility(ev.years, profile.year, "All Years");
+  const reasons: string[] = [];
+
+  if (degreeState === "ineligible") {
+    reasons.push(`Degree mismatch (${(ev.degrees || []).join(", ")})`);
+  } else if (degreeState === "unclear" && profile.degree !== "All") {
+    reasons.push("Degree eligibility needs manual check");
+  }
+
+  if (yearState === "ineligible") {
+    reasons.push(`Year mismatch (${(ev.years || []).join(", ")})`);
+  } else if (yearState === "unclear" && profile.year !== "All") {
+    reasons.push("Study year needs manual check");
+  }
+
+  if (profile.preferredMode !== "any" && ev.mode !== profile.preferredMode) {
+    reasons.push(`Mode is ${ev.mode} (prefer ${profile.preferredMode})`);
+  } else if (profile.preferredMode !== "any") {
+    reasons.push(`Matches ${ev.mode} format`);
+  }
+
+  const cityQuery = profile.city.trim().toLowerCase();
+  if (cityQuery && ev.mode !== "online") {
+    if (ev.city.toLowerCase().includes(cityQuery)) {
+      reasons.push(`In ${ev.city}`);
+    } else {
+      reasons.push(`Location: ${ev.city}`);
+    }
+  }
+
+  const profileTokens = profile.skills
+    .split(/[,/|\s]+/)
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => s.length >= 2);
+  if (profileTokens.length > 0) {
+    const match = computeSkillMatch(ev.skills || [], profileTokens);
+    if (match.matched.length > 0) {
+      reasons.push(`Matches skills: ${match.matched.slice(0, 3).join(", ")}`);
+    }
+  }
+
+  if (degreeState === "ineligible" || yearState === "ineligible") {
+    return {
+      status: "mismatch",
+      label: "Not Eligible",
+      degreeState,
+      yearState,
+      reasons,
+    };
+  }
+
+  if (degreeState === "unclear" || yearState === "unclear") {
+    return {
+      status: "verify",
+      label: "Verify Eligibility",
+      degreeState,
+      yearState,
+      reasons: reasons.length ? reasons : ["Check organizer page for exact eligibility"],
+    };
+  }
+
+  return {
+    status: "strong",
+    label: "Confirmed Fit",
+    degreeState,
+    yearState,
+    reasons: reasons.length ? reasons : ["Matches your selected filters"],
+  };
+}
+
+export function buildReportListingUrl(ev: HackathonEvent): string {
+  const title = `[Radar Listing] Incorrect details: ${ev.title}`;
+  const body = [
+    "Please review this Hackathon Radar listing:",
+    "",
+    `- **Title:** ${ev.title}`,
+    `- **Platform:** ${ev.platform}`,
+    `- **URL:** ${ev.url}`,
+    `- **City / Mode:** ${ev.city} (${ev.mode})`,
+    `- **Deadline shown:** ${ev.deadline}`,
+    "",
+    "**What is wrong?** (e.g., expired, wrong city, wrong deadline, not a hackathon)",
+    "- ",
+  ].join("\n");
+
+  const params = new URLSearchParams({ title, body });
+  return `https://github.com/akhleshprajapati/proofos/issues/new?${params.toString()}`;
+}
 
 export function computeSkillMatch(
   eventSkills: string[],
@@ -94,8 +238,9 @@ export function computeSkillMatch(
 }
 
 export function getDaysLeft(deadline: string): number {
+  if (!isConfirmedDeadline(deadline)) return Number.POSITIVE_INFINITY;
   const target = new Date(`${deadline}T23:59:59`);
-  if (Number.isNaN(target.getTime())) return 0;
+  if (Number.isNaN(target.getTime())) return Number.POSITIVE_INFINITY;
   return Math.ceil((target.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
 }
 
@@ -104,7 +249,9 @@ function escapeIcsText(text: string): string {
 }
 
 export function downloadHackathonIcs(ev: HackathonEvent) {
-  const parsedStart = new Date(`${ev.deadline}T00:00:00Z`);
+  const parsedStart = isConfirmedDeadline(ev.deadline)
+    ? new Date(`${ev.deadline}T00:00:00Z`)
+    : new Date(NaN);
   const baseDate = Number.isNaN(parsedStart.getTime()) ? new Date() : parsedStart;
   const startDate = baseDate.toISOString().slice(0, 10).replace(/-/g, "");
   const endObj = new Date(baseDate.getTime());

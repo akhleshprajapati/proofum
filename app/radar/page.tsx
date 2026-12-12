@@ -25,6 +25,10 @@ import {
   CheckSquare,
   Square,
   SlidersHorizontal,
+  AlertTriangle,
+  Flag,
+  RefreshCw,
+  UserCheck,
 } from "lucide-react";
 import {
   type HackathonEvent,
@@ -32,6 +36,12 @@ import {
   type WarRoomNote,
   DEFAULT_WAR_ROOM,
   computeSkillMatch,
+  type StudentFitProfile,
+  DEFAULT_FIT_PROFILE,
+  isConfirmedDeadline,
+  evaluateEligibility,
+  evaluateStudentFit,
+  buildReportListingUrl,
   getDaysLeft,
   downloadHackathonIcs,
 } from "@/lib/radar-helpers";
@@ -77,6 +87,25 @@ const NEXT_STATUS: Record<TrackStatus, TrackStatus> = {
 };
 
 export default function RadarPage() {
+  const [fetchError, setFetchError] = useState("");
+  const [reloadTick, setReloadTick] = useState(0);
+  const [includeUnclear, setIncludeUnclear] = useState(true);
+  const [showFitPanel, setShowFitPanel] = useState(false);
+  const [fitProfile, setFitProfile] = useState<StudentFitProfile>(DEFAULT_FIT_PROFILE);
+
+  function updateFitProfile(patch: Partial<StudentFitProfile>) {
+    setFitProfile((prev) => {
+      const next = { ...prev, ...patch };
+      localStorage.setItem("proofos_student_fit_profile", JSON.stringify(next));
+      return next;
+    });
+  }
+
+  function clearFitProfile() {
+    setFitProfile(DEFAULT_FIT_PROFILE);
+    localStorage.removeItem("proofos_student_fit_profile");
+  }
+
   const router = useRouter();
   const [events, setEvents] = useState<HackathonEvent[]>([]);
   const [customEvents, setCustomEvents] = useState<HackathonEvent[]>([]);
@@ -112,7 +141,14 @@ export default function RadarPage() {
 
   useEffect(() => {
     async function loadAll() {
+      setLoading(true);
+      setFetchError("");
       try {
+        const storedProfile = localStorage.getItem("proofos_student_fit_profile");
+        if (storedProfile) {
+          setFitProfile({ ...DEFAULT_FIT_PROFILE, ...JSON.parse(storedProfile) });
+        }
+
         const storedTracked = localStorage.getItem("proofos_saved_hackathons");
         if (storedTracked) setTracked(JSON.parse(storedTracked));
 
@@ -133,21 +169,31 @@ export default function RadarPage() {
           fetch("/radar-meta.json").catch(() => null),
         ]);
 
-        if (evRes.ok) {
-          const data: HackathonEvent[] = await evRes.json();
-          setEvents(data);
+        if (!evRes.ok) {
+          throw new Error(`Hackathon feed returned HTTP ${evRes.status}.`);
         }
+        const data: HackathonEvent[] = await evRes.json();
+        if (!Array.isArray(data)) {
+          throw new Error("Hackathon feed format was invalid.");
+        }
+        setEvents(data);
+
         if (metaRes && metaRes.ok) {
           setMeta(await metaRes.json());
         }
       } catch (err) {
         console.error("Failed to load radar data:", err);
+        setFetchError(
+          err instanceof Error
+            ? err.message
+            : "Could not load the hackathon feed. Check your connection and retry."
+        );
       } finally {
         setLoading(false);
       }
     }
     loadAll();
-  }, []);
+  }, [reloadTick]);
 
   const allEvents = useMemo(
     () => [...customEvents, ...events],
@@ -285,15 +331,16 @@ export default function RadarPage() {
         if (cityFilter !== "All Cities" && ev.city !== cityFilter) return false;
         if (platformFilter !== "All Platforms" && ev.platform !== platformFilter) return false;
 
-        if (degreeFilter !== "All Degrees") {
-          const degs = ev.degrees && ev.degrees.length ? ev.degrees : ["Check Eligibility"];
-          if (!degs.includes("All Degrees") && !degs.includes(degreeFilter)) return false;
-        }
+        const activeDeg = degreeFilter !== "All Degrees" ? degreeFilter : "All";
+        const activeYr = yearFilter !== "All Years" ? yearFilter : "All";
 
-        if (yearFilter !== "All Years") {
-          const yrs = ev.years && ev.years.length ? ev.years : ["Check Eligibility"];
-          if (!yrs.includes("All Years") && !yrs.includes(yearFilter)) return false;
-        }
+        const degState = evaluateEligibility(ev.degrees, activeDeg, "All Degrees");
+        if (degState === "ineligible") return false;
+        if (degState === "unclear" && !includeUnclear) return false;
+
+        const yrState = evaluateEligibility(ev.years, activeYr, "All Years");
+        if (yrState === "ineligible") return false;
+        if (yrState === "unclear" && !includeUnclear) return false;
 
         if (activeTags.length > 0 && !activeTags.every((t) => ev.tags.includes(t))) {
           return false;
@@ -307,15 +354,29 @@ export default function RadarPage() {
 
         return true;
       })
-      .map((ev) => ({
-        ev,
-        match: computeSkillMatch(ev.skills, resumeTokens),
-      }));
+      .map((ev) => {
+        const effectiveProfile: StudentFitProfile = {
+          degree: degreeFilter !== "All Degrees" ? degreeFilter : fitProfile.degree,
+          year: yearFilter !== "All Years" ? yearFilter : fitProfile.year,
+          city: fitProfile.city,
+          preferredMode: fitProfile.preferredMode,
+          skills: fitProfile.skills,
+        };
+        return {
+          ev,
+          match: computeSkillMatch(ev.skills, resumeTokens),
+          fit: evaluateStudentFit(ev, effectiveProfile),
+        };
+      });
 
     list.sort((a, b) => {
       if (sortBy === "match") {
         if (b.match.percent !== a.match.percent) return b.match.percent - a.match.percent;
       }
+      const aConf = isConfirmedDeadline(a.ev.deadline);
+      const bConf = isConfirmedDeadline(b.ev.deadline);
+      if (aConf && !bConf) return -1;
+      if (!aConf && bConf) return 1;
       return a.ev.deadline.localeCompare(b.ev.deadline);
     });
 
@@ -327,6 +388,8 @@ export default function RadarPage() {
     platformFilter,
     degreeFilter,
     yearFilter,
+    includeUnclear,
+    fitProfile,
     activeTags,
     search,
     tracked,
@@ -397,6 +460,98 @@ export default function RadarPage() {
           </Link>
         </div>
       )}
+
+      {/* Local Student Fit Profile */}
+      <section className="mb-6 rounded-2xl bg-white border border-[#DBEAFE] p-4 shadow-2xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs">
+            <UserCheck className="w-4 h-4 text-[#1D4ED8]" />
+            <span className="font-bold text-[#0F172A]">Student Fit Profile</span>
+            <span className="text-slate-500 hidden sm:inline">
+              Saved locally to highlight Confirmed Fit vs. Verify Eligibility on every card.
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            {(fitProfile.degree !== "All" ||
+              fitProfile.year !== "All" ||
+              fitProfile.city.trim() ||
+              fitProfile.skills.trim() ||
+              fitProfile.preferredMode !== "any") && (
+              <button
+                type="button"
+                onClick={clearFitProfile}
+                className="text-xs text-slate-500 hover:text-red-600 cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowFitPanel((v) => !v)}
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE]/70 transition cursor-pointer"
+            >
+              {showFitPanel ? "Hide Profile" : "Customize Fit"}
+            </button>
+          </div>
+        </div>
+
+        {showFitPanel && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100 text-xs">
+            <select
+              value={fitProfile.degree}
+              onChange={(e) => updateFitProfile({ degree: e.target.value })}
+              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
+            >
+              <option value="All">Degree: Any</option>
+              <option value="B.Tech / B.E.">B.Tech / B.E.</option>
+              <option value="B.Sc / BCA">B.Sc / BCA</option>
+              <option value="M.Tech / MCA">M.Tech / MCA</option>
+              <option value="MBA / Management">MBA / Management</option>
+              <option value="High School">High School</option>
+            </select>
+            <select
+              value={fitProfile.year}
+              onChange={(e) => updateFitProfile({ year: e.target.value })}
+              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
+            >
+              <option value="All">Year: Any</option>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="Final Year">Final Year</option>
+              <option value="Graduates / Pros">Graduates / Pros</option>
+            </select>
+            <select
+              value={fitProfile.preferredMode}
+              onChange={(e) =>
+                updateFitProfile({
+                  preferredMode: e.target.value as StudentFitProfile["preferredMode"],
+                })
+              }
+              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
+            >
+              <option value="any">Mode: Any</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="hybrid">Hybrid</option>
+            </select>
+            <input
+              type="text"
+              value={fitProfile.city}
+              onChange={(e) => updateFitProfile({ city: e.target.value })}
+              placeholder="Home city (e.g., Bengaluru)"
+              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
+            />
+            <input
+              type="text"
+              value={fitProfile.skills}
+              onChange={(e) => updateFitProfile({ skills: e.target.value })}
+              placeholder="Skills (Python, AI, IoT)"
+              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
+            />
+          </div>
+        )}
+      </section>
 
       {/* Search + Mode + Eligibility Dropdowns + Quality Chips */}
       <section className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
@@ -546,12 +701,54 @@ export default function RadarPage() {
           >
             Reset Filters
           </button>
+          <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer ml-auto">
+            <input
+              type="checkbox"
+              checked={includeUnclear}
+              onChange={(e) => setIncludeUnclear(e.target.checked)}
+              className="rounded border-slate-300 accent-[#1D4ED8] cursor-pointer"
+            />
+            Include &ldquo;Verify Eligibility&rdquo; events
+          </label>
         </div>
       </section>
 
       {/* Hackathon Cards */}
+      {fetchError && allEvents.length > 0 && (
+        <div className="mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-2 font-medium">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            Live feed failed to load ({fetchError}). Showing your local custom hackathons only.
+          </span>
+          <button
+            type="button"
+            onClick={() => setReloadTick((t) => t + 1)}
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-amber-300 font-semibold hover:bg-amber-100 cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            Retry
+          </button>
+        </div>
+      )}
+
       {loading ? (
         <p className="text-slate-600 text-sm">Loading live hackathons...</p>
+      ) : fetchError && allEvents.length === 0 ? (
+        <div className="text-center py-14 bg-red-50/60 border border-red-200 rounded-2xl space-y-3">
+          <AlertTriangle className="w-6 h-6 text-red-600 mx-auto" />
+          <p className="text-red-800 font-semibold text-sm">
+            Could not load the live hackathon feed.
+          </p>
+          <p className="text-red-700/80 text-xs">{fetchError}</p>
+          <button
+            type="button"
+            onClick={() => setReloadTick((t) => t + 1)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            Retry Feed
+          </button>
+        </div>
       ) : filteredWithMatch.length === 0 ? (
         <div className="text-center py-14 bg-[#F8FAFF] border border-[#DBEAFE] rounded-2xl">
           <p className="text-slate-700 font-medium">No hackathons match those filters.</p>
@@ -565,8 +762,17 @@ export default function RadarPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {filteredWithMatch.map(({ ev, match }) => {
+          {filteredWithMatch.map(({ ev, match, fit }) => {
+            const deadlineOk = isConfirmedDeadline(ev.deadline);
             const daysLeft = getDaysLeft(ev.deadline);
+            const hasFitCriteria =
+              degreeFilter !== "All Degrees" ||
+              yearFilter !== "All Years" ||
+              fitProfile.degree !== "All" ||
+              fitProfile.year !== "All" ||
+              fitProfile.preferredMode !== "any" ||
+              Boolean(fitProfile.city.trim()) ||
+              Boolean(fitProfile.skills.trim());
             const status = tracked[ev.id];
             const needsResume = Boolean(ev.requiresResume || ev.tags.includes("resume_required"));
             const hasWarNotes = Boolean(warRooms[ev.id]?.pitchIdea || warRooms[ev.id]?.repoUrl);
@@ -588,6 +794,19 @@ export default function RadarPage() {
                           {match.percent}% Skill Match
                         </span>
                       )}
+                      {hasFitCriteria && (
+                        <span
+                          className={`px-2 py-0.5 text-[11px] font-semibold rounded-md border ${
+                            fit.status === "strong"
+                              ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                              : fit.status === "verify"
+                              ? "bg-amber-50 border-amber-200 text-amber-700"
+                              : "bg-red-50 border-red-200 text-red-700"
+                          }`}
+                        >
+                          {fit.label}
+                        </span>
+                      )}
                       {needsResume && (
                         <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 border border-amber-200 text-amber-700">
                           Resume Screening
@@ -597,13 +816,19 @@ export default function RadarPage() {
 
                     <span
                       className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-md ${
-                        daysLeft <= 10
+                        !deadlineOk
+                          ? "bg-slate-100 text-slate-600 border border-slate-200"
+                          : daysLeft <= 10
                           ? "bg-amber-50 text-amber-700 border border-amber-200"
                           : "bg-[#EFF6FF] text-slate-700"
                       }`}
                     >
                       <Clock className="w-3 h-3" />
-                      {daysLeft > 0 ? `${daysLeft}d left` : "Closing Soon"}
+                      {!deadlineOk
+                        ? "Deadline not confirmed"
+                        : daysLeft > 0
+                        ? `${daysLeft}d left`
+                        : "Closing Soon"}
                     </span>
                   </div>
 
@@ -634,6 +859,11 @@ export default function RadarPage() {
                     Degrees: {(ev.degrees || ["Check Eligibility"]).join(", ")} • Years:{" "}
                     {(ev.years || ["Check Eligibility"]).join(", ")}
                   </p>
+                  {hasFitCriteria && fit.reasons.length > 0 && (
+                    <p className="text-[11px] text-[#1D4ED8] font-medium mt-1">
+                      Fit check: {fit.reasons.join(" • ")}
+                    </p>
+                  )}
 
                   {/* Quality Tags */}
                   <div className="flex flex-wrap gap-1.5 mt-3">
@@ -717,13 +947,31 @@ export default function RadarPage() {
 
                     <button
                       type="button"
+                      disabled={!deadlineOk}
                       onClick={() => downloadHackathonIcs(ev)}
-                      title="Download .ics calendar reminder"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F8FAFF] border border-[#DBEAFE] text-slate-700 hover:border-[#3B82F6] hover:text-[#1D4ED8] transition cursor-pointer"
+                      title={
+                        deadlineOk
+                          ? "Download .ics calendar reminder"
+                          : "Official deadline not confirmed yet"
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F8FAFF] border border-[#DBEAFE] text-slate-700 hover:border-[#3B82F6] hover:text-[#1D4ED8] disabled:opacity-45 disabled:cursor-not-allowed transition cursor-pointer"
                     >
                       <CalendarPlus className="w-3.5 h-3.5" />
                       .ics
                     </button>
+
+                    {!ev.isCustom && (
+                      <a
+                        href={buildReportListingUrl(ev)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Report incorrect deadline, city, or eligibility"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F8FAFF] border border-slate-200 text-slate-500 hover:text-red-700 hover:border-red-200 transition"
+                      >
+                        <Flag className="w-3 h-3" />
+                        Report
+                      </a>
+                    )}
 
                     {ev.isCustom && (
                       <button

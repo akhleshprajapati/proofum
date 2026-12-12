@@ -3,7 +3,7 @@
 ProofOS Live Hackathon Scraper (Zero external dependencies)
 Fetches real open/upcoming hackathons from Unstop, Devpost, and Devfolio,
 normalizes eligibility (city, degree, year, resume screening, skills),
-and writes public/hackathons.json + public/radar-meta.json.
+never invents deadlines or eligibility, and writes public/hackathons.json + public/radar-meta.json.
 """
 
 import json
@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DATA = ROOT / "public" / "hackathons.json"
 OUT_META = ROOT / "public" / "radar-meta.json"
+UNCONFIRMED_DEADLINE = "Deadline not confirmed"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -35,17 +36,53 @@ SKILL_PATTERNS = {
     "UI / UX": r"\b(design|ui/ux|figma|product|prototype)\b",
 }
 
+CITY_ALIASES = {
+    "bangalore": "Bengaluru",
+    "gurgaon": "Gurugram",
+    "trivandrum": "Thiruvananthapuram",
+    "mangalore": "Mangaluru",
+    "trichy": "Tiruchirappalli",
+    "new delhi": "New Delhi",
+}
+
 INDIAN_CITIES = [
-    "Bengaluru", "Bangalore", "Mumbai", "Delhi", "New Delhi", "Noida", "Gurugram",
-    "Gurgaon", "Hyderabad", "Pune", "Chennai", "Kolkata", "Ahmedabad", "Jaipur",
-    "Indore", "Bhopal", "Jabalpur", "Chandigarh", "Kochi", "Coimbatore", "Lucknow",
-    "Vellore", "Pilani", "Roorkee", "Kanpur", "Guwahati", "Mysuru", "Surat",
+    "Bengaluru", "Bangalore", "Mumbai", "Navi Mumbai", "Thane", "New Delhi", "Delhi",
+    "Greater Noida", "Noida", "Gurugram", "Gurgaon", "Faridabad", "Ghaziabad",
+    "Hyderabad", "Pune", "Chennai", "Kolkata", "Ahmedabad", "Vadodara", "Surat",
+    "Jaipur", "Indore", "Bhopal", "Jabalpur", "Chandigarh", "Kochi", "Coimbatore",
+    "Lucknow", "Kanpur", "Vellore", "Pilani", "Roorkee", "Guwahati", "Mysuru",
+    "Nagpur", "Visakhapatnam", "Bhubaneswar", "Patna", "Dehradun", "Thiruvananthapuram",
+    "Trivandrum", "Mangaluru", "Mangalore", "Kharagpur", "Warangal", "Manipal",
+    "Surathkal", "Tiruchirappalli", "Trichy", "Ranchi", "Raipur",
 ]
+
+VENUE_NOISE = re.compile(
+    r"\b(campus|college|university|institute|auditorium|hall|block|room|school|academy|center|centre|hotel|resort|park|road|street|sector|phase|floor|building|tower|iit|nit|iiit|bits|vit|srm|premises|complex)\b",
+    re.IGNORECASE,
+)
+
+HACKATHON_KEEP = re.compile(
+    r"\b(hack|hackathon|ideathon|datathon|makeathon|buildathon|codeathon|designathon|appathon)\b",
+    re.IGNORECASE,
+)
+
+NON_HACKATHON_EXCLUDE = re.compile(
+    r"\b(re-?exam|training\s+exam|mock\s+test|entrance\s+exam|semester\s+exam|certification\s+exam|re-?test|assessment\s+test|course\s+enrollment|bootcamp\s+enrollment|webinar\s+only|training\s+program)\b",
+    re.IGNORECASE,
+)
 
 
 def strip_html(text: str) -> str:
     clean = re.sub(r"<[^>]+>", " ", str(text or ""))
     return re.sub(r"\s+", " ", clean).strip()
+
+
+def is_iso_date(val: str) -> bool:
+    return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(val or "").strip()))
+
+
+def is_non_hackathon(title: str) -> bool:
+    return bool(NON_HACKATHON_EXCLUDE.search(title) and not HACKATHON_KEEP.search(title))
 
 
 def fetch_json(url: str, method: str = "GET", payload: dict | None = None, extra_headers: dict | None = None):
@@ -112,17 +149,44 @@ def infer_years(text: str) -> list[str]:
     return years or ["Check Eligibility"]
 
 
+def match_known_city(text: str) -> str | None:
+    if not text:
+        return None
+    for known in INDIAN_CITIES:
+        if re.search(rf"\b{re.escape(known)}\b", text, re.IGNORECASE):
+            return CITY_ALIASES.get(known.lower(), known)
+    return None
+
+
 def infer_city(raw_city: str, mode: str, fallback_text: str = "") -> str:
     city = strip_html(raw_city)
-    if city.lower() == "bangalore":
-        return "Bengaluru"
-    if city and city.lower() not in ("online", "remote", "global", "india", "n/a", "none"):
-        return city[:40]
-    for known in INDIAN_CITIES:
-        if re.search(rf"\b{re.escape(known)}\b", fallback_text, re.IGNORECASE):
-            return "Bengaluru" if known.lower() == "bangalore" else known
+
+    # 1. Prefer a verified city match inside raw_city (prevents venue names leaking in)
+    known_in_raw = match_known_city(city)
+    if known_in_raw:
+        return known_in_raw
+
+    # 2. Check fallback text for a verified Indian city
+    known_in_fallback = match_known_city(fallback_text)
+    if known_in_fallback:
+        return known_in_fallback
+
     if mode == "online":
         return "Online / Remote"
+
+    # 3. For non-Indian or unlisted cities, only accept clean non-venue city tokens
+    generic = {"online", "remote", "global", "india", "n/a", "none", "tba", "tbd", "virtual"}
+    if city and city.lower() not in generic:
+        for part in [p.strip() for p in city.split(",")]:
+            low = part.lower()
+            if (
+                2 <= len(part) <= 32
+                and low not in generic
+                and not VENUE_NOISE.search(part)
+                and not re.search(r"\d", part)
+            ):
+                return part
+
     return "India / TBA"
 
 
@@ -144,9 +208,11 @@ def infer_tags(text: str, prize: str, requires_resume: bool, is_free: bool | Non
     return list(dict.fromkeys(tags))
 
 
-def parse_deadline_text(date_str: str, fallback_days: int = 21) -> str:
+def parse_deadline_text(date_str: str) -> str:
     today = datetime.now(timezone.utc).date()
     s = strip_html(date_str)
+    if not s:
+        return UNCONFIRMED_DEADLINE
 
     # ISO format check: YYYY-MM-DD
     iso = re.search(r"(\d{4}-\d{2}-\d{2})", s)
@@ -170,7 +236,8 @@ def parse_deadline_text(date_str: str, fallback_days: int = 21) -> str:
         except ValueError:
             pass
 
-    return (today + timedelta(days=fallback_days)).isoformat()
+    # Never invent a deadline
+    return UNCONFIRMED_DEADLINE
 
 
 def fetch_devpost() -> list[dict]:
@@ -186,7 +253,7 @@ def fetch_devpost() -> list[dict]:
         for h in data.get("hackathons", []):
             title = strip_html(h.get("title", ""))
             link = h.get("url", "")
-            if not title or not link:
+            if not title or not link or is_non_hackathon(title):
                 continue
 
             loc_obj = h.get("displayed_location") or {}
@@ -212,6 +279,7 @@ def fetch_devpost() -> list[dict]:
                 "mode": mode,
                 "city": city,
                 "deadline": deadline,
+                "deadlineConfirmed": is_iso_date(deadline),
                 "prize": prize,
                 "degrees": infer_degrees(blob),
                 "years": infer_years(blob),
@@ -238,7 +306,7 @@ def fetch_unstop() -> list[dict]:
     for h in rows:
         title = strip_html(h.get("title", ""))
         raw_url = h.get("public_url") or h.get("seo_url") or ""
-        if not title or not raw_url:
+        if not title or not raw_url or is_non_hackathon(title):
             continue
         link = raw_url if raw_url.startswith("http") else f"https://unstop.com/{raw_url.lstrip('/')}"
 
@@ -263,7 +331,6 @@ def fetch_unstop() -> list[dict]:
                     prize_parts.append(f"₹{cash:,}" if isinstance(cash, (int, float)) else str(cash))
         prize = " + ".join(prize_parts) if prize_parts else "Cash / Certificates / Goodies"
 
-        # Fee check (only mark free when Unstop explicitly reports isPaid=False)
         raw_paid = h.get("isPaid")
         is_free_flag = True if raw_paid is False else (False if raw_paid is True else None)
         min_team = reg_req.get("min_team_size")
@@ -289,6 +356,7 @@ def fetch_unstop() -> list[dict]:
             "mode": mode,
             "city": city,
             "deadline": deadline,
+            "deadlineConfirmed": is_iso_date(deadline),
             "prize": prize,
             "degrees": infer_degrees(blob),
             "years": infer_years(blob),
@@ -296,7 +364,7 @@ def fetch_unstop() -> list[dict]:
             "requiresResume": requires_resume,
             "tags": infer_tags(blob, prize, requires_resume, is_free=is_free_flag),
             "skills": infer_skills(blob, filters),
-            "description": f"Organized by {org}. Eligibility & tags: {', '.join(filters[:6]) or 'Open to students'}.",
+            "description": f"Organized by {org}. Eligibility & tags: {', '.join(filters[:6]) or 'Check official page'}.",
         })
 
     print(f"[Unstop] fetched {len(items)} hackathons")
@@ -323,7 +391,7 @@ def fetch_devfolio() -> list[dict]:
         src = row.get("_source") or {}
         title = strip_html(src.get("name", ""))
         slug = src.get("slug", "")
-        if not title or not slug:
+        if not title or not slug or is_non_hackathon(title):
             continue
 
         link = f"https://{slug}.devfolio.co"
@@ -333,7 +401,16 @@ def fetch_devfolio() -> list[dict]:
         tagline = strip_html(src.get("tagline", ""))
         themes = [strip_html(t.get("name", "")) if isinstance(t, dict) else strip_html(t) for t in (src.get("themes") or [])]
 
-        deadline = parse_deadline_text(src.get("ends_at") or src.get("starts_at") or "")
+        # Never treat starts_at as an application deadline
+        settings = src.get("settings") if isinstance(src.get("settings"), dict) else {}
+        raw_deadline = (
+            settings.get("reg_ends_at")
+            or settings.get("application_ends_at")
+            or src.get("ends_at")
+            or ""
+        )
+        deadline = parse_deadline_text(raw_deadline)
+
         prize = "Prizes & Bounties"
         if src.get("prizes"):
             prize = "Cash Prizes & Bounties"
@@ -351,9 +428,10 @@ def fetch_devfolio() -> list[dict]:
             "mode": mode,
             "city": city,
             "deadline": deadline,
+            "deadlineConfirmed": is_iso_date(deadline),
             "prize": prize,
-            "degrees": infer_degrees(blob + " college students"),
-            "years": infer_years(blob + " all years"),
+            "degrees": infer_degrees(blob),
+            "years": infer_years(blob),
             "teamSize": "1-4 Members",
             "requiresResume": requires_resume,
             "tags": infer_tags(blob, prize, requires_resume, is_free=None),
@@ -377,7 +455,7 @@ def main():
         norm_url = ev["url"].rstrip("/").lower()
         if norm_url in seen_urls:
             continue
-        if ev["deadline"] < today_iso:
+        if is_iso_date(ev["deadline"]) and ev["deadline"] < today_iso:
             continue
         seen_urls.add(norm_url)
         cleaned.append(ev)
@@ -387,7 +465,9 @@ def main():
         print("WARNING: 0 live hackathons fetched (check internet). Keeping existing hackathons.json untouched.")
         return
 
-    cleaned.sort(key=lambda x: x["deadline"])
+    cleaned.sort(
+        key=lambda x: (0, x["deadline"]) if is_iso_date(x["deadline"]) else (1, x["title"].lower())
+    )
     OUT_DATA.parent.mkdir(parents=True, exist_ok=True)
     OUT_DATA.write_text(json.dumps(cleaned, indent=2, ensure_ascii=False), encoding="utf-8")
 
