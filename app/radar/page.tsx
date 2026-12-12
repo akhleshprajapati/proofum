@@ -31,7 +31,6 @@ import {
   UserCheck,
   Landmark,
   Presentation,
-  Wallet,
 } from "lucide-react";
 import {
   type HackathonEvent,
@@ -59,8 +58,7 @@ type RadarTab =
   | "hackathons"
   | "scholarships"
   | "funding"
-  | "conferences"
-  | "fees_stipends";
+  | "conferences";
 
 const RADAR_TABS: {
   id: RadarTab;
@@ -71,7 +69,6 @@ const RADAR_TABS: {
   { id: "scholarships", label: "Scholarships", live: false },
   { id: "funding", label: "Funding & Grants", live: false },
   { id: "conferences", label: "Conferences", live: false },
-  { id: "fees_stipends", label: "Fees & Stipends", live: false },
 ];
 
 const COMING_SOON_INFO: Record<
@@ -110,16 +107,6 @@ const COMING_SOON_INFO: Record<
       "City & online filters with student ticket pricing",
       "CFP deadlines and travel-scholarship indicators",
       "Calendar (.ics) reminders synced with your Campus Kit",
-    ],
-  },
-  fees_stipends: {
-    title: "Fees, Stipends & Travel Coverage",
-    summary:
-      "Dedicated transparency tracker for registration fees, travel reimbursements, accommodation grants, and event stipends.",
-    planned: [
-      "Verified free-entry vs. paid-ticket breakdown",
-      "Travel reimbursement and hostel/stay coverage tags",
-      "Community-verified updates via 1-click issue reports",
     ],
   },
 };
@@ -531,9 +518,7 @@ export default function RadarPage() {
               ? GraduationCap
               : tab.id === "funding"
               ? Landmark
-              : tab.id === "conferences"
-              ? Presentation
-              : Wallet;
+              : Presentation;
 
           return (
             <button
