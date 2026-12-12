@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy &amp; Data Handling
               </h1>
               <p className="text-xs text-slate-600 mt-1">
-                Last updated: December 11, 2026 &bull; Zero-login student workspace
+                Last updated: December 12, 2026 &bull; Zero-login student workspace
               </p>
             </div>
           </div>
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
             </div>
             <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-1">
               <h3 className="font-semibold text-[#0F172A]">
-                Repo Griller (<code className="text-xs text-[#1D4ED8]">/api/grill</code>)
+                Repo Studio &amp; Griller (<code className="text-[#1D4ED8]">/api/repo-explain</code>, <code className="text-xs text-[#1D4ED8]">/api/grill</code>)
               </h3>
               <p className="text-slate-600">
                 Receives the public GitHub repository URL you provide along with any optional
@@ -123,6 +123,17 @@ export default function PrivacyPolicyPage() {
                 files from the <strong>GitHub API</strong> and sends the context to{" "}
                 <strong>NVIDIA NIM</strong> to generate interview questions and grading. Do not
                 submit private repositories or secret credentials.
+              </p>
+            </div>
+
+            <div className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] p-4 space-y-1.5">
+              <p className="text-sm font-bold text-[#0F172A]">
+                Custom Prep Sheet Generator (<code className="text-[#1D4ED8]">/api/prep-sheet</code>)
+              </p>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Receives only the topic and difficulty level you enter to generate a structured checklist via{" "}
+                <strong>NVIDIA NIM</strong>. The resulting sheet is stored exclusively in your browser&apos;s{" "}
+                <code className="text-[#1D4ED8]">localStorage</code>.
               </p>
             </div>
             <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-1">

@@ -553,22 +553,6 @@ export default function RadarPage() {
 
       {activeRadarTab === "hackathons" ? (
         <>
-      {/* Skill-Match Connection Banner (#8) */}
-      {resumeTokens.length === 0 && (
-        <div className="mb-6 p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex flex-wrap items-center justify-between gap-3 text-xs">
-          <span className="text-[#1D4ED8] flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#1D4ED8] shrink-0" />
-            Save a resume in Resume Studio to unlock automatic Skill-Match % scores on every hackathon card.
-          </span>
-          <Link
-            href="/resume"
-            className="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white font-semibold hover:bg-[#0F172A]"
-          >
-            Open Resume Studio
-          </Link>
-        </div>
-      )}
-
       {/* Local Student Fit Profile */}
       <section className="mb-6 rounded-2xl bg-white border border-[#DBEAFE] p-4 shadow-2xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -579,7 +563,16 @@ export default function RadarPage() {
               Saved locally to highlight Confirmed Fit vs. Verify Eligibility on every card.
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {resumeTokens.length === 0 && (
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold hover:bg-[#DBEAFE] transition"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Add Resume for Skill Match
+              </Link>
+            )}
             {(fitProfile.degree !== "All" ||
               fitProfile.year !== "All" ||
               fitProfile.city.trim() ||
@@ -840,7 +833,26 @@ export default function RadarPage() {
       )}
 
       {loading ? (
-        <p className="text-slate-600 text-sm">Loading live hackathons...</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Loading hackathons">
+          {[0, 1, 2].map((n) => (
+            <div
+              key={n}
+              className="rounded-2xl bg-white border border-[#DBEAFE] p-5 space-y-3 animate-pulse"
+            >
+              <div className="flex justify-between">
+                <div className="h-5 w-20 rounded-md bg-slate-200" />
+                <div className="h-5 w-24 rounded-md bg-slate-200" />
+              </div>
+              <div className="h-5 w-3/4 rounded bg-slate-200" />
+              <div className="h-3.5 w-1/2 rounded bg-slate-100" />
+              <div className="h-12 w-full rounded-xl bg-slate-100" />
+              <div className="flex gap-2 pt-2">
+                <div className="h-8 flex-1 rounded-xl bg-slate-200" />
+                <div className="h-8 w-24 rounded-xl bg-slate-100" />
+              </div>
+            </div>
+          ))}
+        </div>
       ) : fetchError && allEvents.length === 0 ? (
         <div className="text-center py-14 bg-red-50/60 border border-red-200 rounded-2xl space-y-3">
           <AlertTriangle className="w-6 h-6 text-red-600 mx-auto" />

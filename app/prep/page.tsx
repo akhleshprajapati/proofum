@@ -776,6 +776,23 @@ export default function PrepHubPage() {
               />
             )}
 
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-slate-500 font-medium">Try a sample repo:</span>
+              {[
+                { label: "akhleshprajapati/proofos", url: "https://github.com/akhleshprajapati/proofos" },
+                { label: "shadcn-ui/ui", url: "https://github.com/shadcn-ui/ui" },
+              ].map((sample) => (
+                <button
+                  key={sample.label}
+                  type="button"
+                  onClick={() => setRepoUrl(sample.url)}
+                  className="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition cursor-pointer"
+                >
+                  {sample.label}
+                </button>
+              ))}
+            </div>
+
             <p className="text-[11px] text-slate-500">
               Opt-in AI notice: public repo files are fetched from GitHub and submitted text is scrubbed for email/phone before calling NVIDIA NIM.
             </p>

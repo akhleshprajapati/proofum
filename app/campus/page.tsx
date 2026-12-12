@@ -244,7 +244,7 @@ export default function CampusSurvivalPage() {
             Campus <span className="text-emerald-700">Survival Kit</span>
           </h1>
           <p className="text-slate-600 text-sm mt-1">
-            Protect your attendance margin, forecast SGPA/CGPA, catch exam-hackathon clashes, and claim free student dev tools.
+            Protect your attendance margin, forecast SGPA/CGPA, catch exam vs. deadline clashes, and claim free student dev tools.
           </p>
         </div>
 
@@ -493,7 +493,7 @@ export default function CampusSurvivalPage() {
               <p className="text-xs text-slate-600 mt-1">
                 {gpaSummary.projectedCgpa
                   ? "Combined with previous semesters"
-                  : "Enter previous CGPA & credits below"}
+                  : "Enter previous CGPA & credits to project CGPA"}
               </p>
             </div>
 
@@ -677,7 +677,7 @@ export default function CampusSurvivalPage() {
             </div>
             {exams.length === 0 ? (
               <p className="text-xs text-slate-500 py-4 text-center">
-                No exams added yet. Log your midterm or quiz dates above to automatically check for hackathon schedule clashes.
+                No exams added yet. Log your midterm or quiz dates above to automatically check for exam vs. deadline clashes.
               </p>
             ) : (
               exams.map((ex) => (

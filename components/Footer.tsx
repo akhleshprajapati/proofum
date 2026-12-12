@@ -72,7 +72,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/prep" className="hover:text-[#93C5FD] transition-colors">
-                  Prep Hub &amp; Repo Griller
+                  Repo Studio &amp; Prep
                 </Link>
               </li>
               <li>
@@ -109,6 +109,14 @@ export default function Footer() {
                   Open-Source Code (GitHub)
                   <ExternalLink className="w-3 h-3 text-slate-500" />
                 </a>
+              </li>
+              <li>
+                <Link
+                  href="/changelog"
+                  className="text-slate-300 hover:text-white transition-colors"
+                >
+                  Changelog
+                </Link>
               </li>
               <li>
                 <a

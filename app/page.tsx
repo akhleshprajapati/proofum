@@ -254,6 +254,26 @@ export default function DashboardHome() {
           </p>
 
           {/* 4 Goal Entry Tiles so first-time visitors pick their starting point */}
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              href="/radar"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] text-white shadow-[0_8px_20px_-6px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-0.5"
+            >
+              Explore Opportunities
+              <ArrowRight
+                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href="/prep"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-semibold bg-white/95 hover:bg-white text-[#0F172A] border border-[#DBEAFE] hover:border-[#93C5FD] shadow-2xs transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <Compass className="w-4 h-4 text-[#1D4ED8]" />
+              Inspect a GitHub Repo
+            </Link>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {GOAL_TILES.map((tile) => {
               const Icon = tile.icon;
@@ -280,26 +300,6 @@ export default function DashboardHome() {
                 </Link>
               );
             })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
-              href="/radar"
-              className="group inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] text-white shadow-[0_8px_20px_-6px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-0.5"
-            >
-              Explore Opportunities
-              <ArrowRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-            <Link
-              href="/prep"
-              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full text-sm font-semibold bg-white/95 hover:bg-white text-[#0F172A] border border-[#DBEAFE] hover:border-[#93C5FD] shadow-2xs transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <Compass className="w-4 h-4 text-[#1D4ED8]" />
-              Inspect a GitHub Repo
-            </Link>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-slate-600">

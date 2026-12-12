@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Overview", shortLabel: "Home", icon: LayoutDashboard },
   { href: "/radar", label: "Radar", shortLabel: "Radar", icon: Radar },
   { href: "/resume", label: "Resume Studio", shortLabel: "Resume", icon: FileCheck2 },
-  { href: "/prep", label: "Repo Griller", shortLabel: "Griller", icon: Terminal },
+  { href: "/prep", label: "Repo Studio", shortLabel: "Repo", icon: Terminal },
   { href: "/campus", label: "Campus Kit", shortLabel: "Campus", icon: GraduationCap },
 ];
 
