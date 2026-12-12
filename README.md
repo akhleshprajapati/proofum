@@ -1,68 +1,33 @@
-# ProofOS — Student Builder OS
+# ProofOS
 
-> **One zero-login, local-first workspace to find live hackathons, eliminate AI resume slop, defend your GitHub projects, and survive the semester.**
+**Stop collecting certificates. Start building proof.**
 
-![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-000000?style=flat-square&logo=nextdotjs)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4_Turbopack-38BDF8?style=flat-square&logo=tailwindcss)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)
-![NVIDIA NIM](https://img.shields.io/badge/AI-NVIDIA_NIM-76B900?style=flat-square&logo=nvidia)
-![Privacy](https://img.shields.io/badge/Storage-Local--First-10B981?style=flat-square)
+ProofOS is a free, zero-login, local-first student builder workspace built with Next.js (App Router), TypeScript, Tailwind CSS, and NVIDIA NIM. Every workspace record stays in your browser (`localStorage`) with 1-click JSON export and instant wipe.
 
-**Live Demo:** _Coming soon (deploying on Vercel)_
-
----
-
-## Why ProofOS?
-
-Students juggle six different tabs to track hackathons, rewrite generic resumes, prep for technical cross-examinations, and calculate attendance or SGPA—usually behind paywalls or mandatory sign-ups. **ProofOS** bundles all four workflows into a fast, installable PWA with **zero accounts, zero database lock-in, and full browser-side ownership**.
+- **Live App:** https://proofos-xi.vercel.app/
+- **License:** [MIT](./LICENSE)
 
 ---
 
 ## Core Modules
 
-### 1. Smart Hackathon Radar (`/radar`)
-* **Automated Live Feed:** Pulls active hackathons from Unstop, Devpost, and Devfolio via a Python scraper (`scripts/fetch_hackathons.py`) refreshed every 12 hours through GitHub Actions.
-* **Requirement Filtering:** Filter by city, mode (`online` / `offline` / `hybrid`), eligible degree, study year, platform, and quality tags (`Free Entry`, `Resume Screening`, `No PPT Round`, `Hiring / PPI`).
-* **Auto Skill-Match %:** Compares hackathon tracks against the tech stack in your saved resume.
-* **Hackathon War Room & `.ics` Export:** Per-event scratchpad for team roles, pitch notes, repo links, submission checklists, custom campus event creation, and one-click `.ics` calendar reminders.
-* **1-Click Resume Bridge:** Send any hackathon's requirements directly into Resume Studio to tailor your resume for that exact event.
-
-### 2. Anti-Slop Resume Studio (`/resume`)
-* **PDF & Photo OCR Input:** Upload existing resumes or paste raw text directly.
-* **AI-Slop Scorer & Recruiter Roast:** Flags generic buzzwords locally, then runs an NVIDIA NIM critique and structured ATS rewrite.
-* **Hackathon & JD Tailoring:** Re-ranks projects and keywords against a target job description or selected hackathon.
-* **Multi-Version Browser Vault:** Save, switch, and compare tailored resume versions locally with a `[ADD METRIC]` quality gate, Before/After PNG scorecard export, and clean vector ATS PDF printing.
-
-### 3. Prep Hub & GitHub-to-Griller (`/prep`)
-* **Live Repo Inspection:** Paste any public GitHub repository URL to inspect its real root files, languages, and `README.md`.
-* **60-Second Defense Drills:** Practice under a countdown timer in either **Senior Engineer Interviewer** or **Hackathon Judge Simulator** mode with brutally honest AI grading and model answers.
-* **Anti-Bloat Prep Checklists:** High-ROI trackers for 12 core DSA patterns, Core CS/Linux fundamentals, and a 24-hour hackathon execution playbook.
-
-### 4. Campus Survival Kit (`/campus`)
-* **Attendance Safe-Skip Calculator:** Calculates exact consecutive classes you can safely skip—or must attend to recover—for any custom target percentage.
-* **SGPA & CGPA Predictor:** Instant 10-point semester SGPA and cumulative CGPA forecasting.
-* **Exam–Hackathon Collision Detector:** Cross-checks logged exam/quiz dates against tracked `/radar` hackathons and flags clashes within ±3 days.
-* **Student Freebies Vault:** Curated student developer perks (GitHub Student Pack, JetBrains, Azure, NVIDIA NIM, Figma, Notion, Vercel) with a local claimed tracker.
+1. **Smart Hackathon Radar (`/radar`)**
+   Filter student hackathons by city, degree, study year, and format, track applications in a local War Room, and export `.ics` calendar reminders.
+2. **Anti-Slop Resume Studio (`/resume`)**
+   In-browser PDF & image OCR extraction, Resume Fluff Indicator, role/hackathon tailoring with honest metric placeholders, local version vault, and ATS-clean single-column PDF export.
+3. **Prep Hub & Repo Studio (`/prep`)**
+   - **Repo Explorer & Deep Dive:** Paste any public GitHub URL for a plain-English overview, stack breakdown, data flow, and on-demand file explanations.
+   - **60s Project Defense Griller:** Practices Senior Interviewer or Hackathon Judge Q&A across 3 difficulty levels (`Fresher`, `SDE-1`, `Brutal Senior`), 4-axis rubric scoring, browser Voice-Defense mode (Chrome/Edge/Brave), and downloadable PNG Proof Cards.
+   - **Customizable Prep Sheets:** Toggle built-in tracks (`24-Hr Hackathon`, `DSA Patterns`, `Core CS & Linux`) or generate custom study checklists for any topic.
+4. **Campus Survival Kit (`/campus`)**
+   Safe-skip attendance calculator, credit-weighted SGPA/CGPA planner, exam/deadline clash alerts, and student developer perks.
 
 ---
 
-## Privacy & Security Architecture
+## Privacy & Data Boundaries
 
-* **Local-First & Portable:** All resumes, war-room notes, checklists, and academic logs live in `localStorage`. Export or restore your entire workspace as a single `.json` file (capped at 1 MB) from the Home Dashboard, or erase everything in one click using **Wipe Local Data** in the footer on shared lab computers.
-* **PII Scrubbing:** Email addresses and phone numbers are stripped before sending resume text to AI endpoints.
-* **Server-Side Secrets & Guardrails:** `NVIDIA_API_KEY` stays strictly on server routes protected by IP rate limiting (`lib/api-guard.ts`), `AbortController` 20-second timeouts, `maxDuration = 60`, URL scheme sanitization (`http/https` only), and HTTP security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`).
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Framework** | Next.js 16 (App Router, Turbopack), React, TypeScript |
-| **Styling & UI** | Tailwind CSS 4 (`@tailwindcss/turbopack`), Lucide Icons |
-| **AI Inference** | NVIDIA NIM (`nemotron-3-ultra-550b-a55b` with `qwen3-next-80b-a3b-instruct` fallback) |
-| **Data & Automation** | Python 3 scraper (`scripts/fetch_hackathons.py`) + GitHub Actions (12h cron) |
-| **Storage & PWA** | Browser `localStorage` JSON Vault + Web App Manifest (`app/manifest.ts`) |
+- **Local-First Storage:** Saved hackathons, resume drafts, prep checklists, rubrics, and attendance logs stay in your browser (`proofos_*` keys in `localStorage`).
+- **Opt-In AI Actions:** Only explicit AI actions send submitted text to NVIDIA NIM (with server-side email/phone scrubbing, origin checks, and payload limits) and public repo URLs to the GitHub REST API.
 
 ---
 
@@ -70,13 +35,13 @@ Students juggle six different tabs to track hackathons, rewrite generic resumes,
 
 ### 1. Clone and install dependencies
 ```bash
-git clone [https://github.com/akhleshprajapati/proofos.git](https://github.com/akhleshprajapati/proofos.git)
+git clone https://github.com/akhleshprajapati/proofos.git
 cd proofos
 npm install
 ```
 
 ### 2. Configure environment variables
-Create a `.env.local` file in the project root with your free API key from [build.nvidia.com](https://build.nvidia.com):
+Create a `.env.local` file in the project root with your API key from [build.nvidia.com](https://build.nvidia.com):
 ```env
 NVIDIA_API_KEY=nvapi-your-key-here
 # Optional: raises GitHub API rate limit in /prep from 60/hr to 5,000/hr
@@ -102,19 +67,22 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 proofos/
 ├── app/
 │   ├── api/
-│   │   ├── roast/route.ts        # AI resume roast endpoint
-│   │   ├── fix-resume/route.ts   # Structured ATS rewrite & tailoring
-│   │   └── grill/route.ts        # GitHub repo fetcher & 60s defense grader
-│   ├── radar/page.tsx            # Smart Hackathon Radar + War Room
-│   ├── resume/page.tsx           # Anti-Slop Resume Studio + Vault
-│   ├── prep/page.tsx             # GitHub-to-Griller + Prep Sheets
-│   ├── campus/page.tsx           # Attendance, SGPA, Collisions & Perks
-│   ├── manifest.ts               # PWA manifest
-│   └── page.tsx                  # Dashboard + JSON Backup/Restore
-├── components/                   # Navbar & Privacy Footer
-├── lib/                          # Guardrails, resume, radar, prep & campus helpers
-├── scripts/fetch_hackathons.py   # Live hackathon aggregator
-└── public/hackathons.json        # Auto-synced hackathon feed
+│   │   ├── roast/route.ts          # AI resume critique endpoint
+│   │   ├── fix-resume/route.ts     # Structured rewrite & role tailoring
+│   │   ├── grill/route.ts          # 60s project defense & 4-axis rubric grader
+│   │   ├── repo-explain/route.ts   # GitHub repo overview & file deep-dive
+│   │   └── prep-sheet/route.ts     # Custom topic checklist generator
+│   ├── radar/page.tsx              # Smart Hackathon Radar + War Room
+│   ├── resume/page.tsx             # Anti-Slop Resume Studio + Vault
+│   ├── prep/page.tsx               # Repo Explorer, Defense Griller & Prep Sheets
+│   ├── campus/page.tsx             # Attendance, SGPA, Alerts & Perks
+│   ├── manifest.ts                 # PWA manifest
+│   └── page.tsx                    # Goal-first Dashboard + JSON Backup/Restore
+├── components/                     # Navbar & Privacy Footer
+├── lib/                            # Guardrails, GitHub reader, Proof Card, helpers
+├── scripts/fetch_hackathons.py     # Automated hackathon aggregator
+├── public/hackathons.json          # Auto-synced hackathon feed
+└── LICENSE                         # MIT License
 ```
 
 ---
