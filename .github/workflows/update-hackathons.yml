@@ -2,7 +2,7 @@ name: Update Live Hackathons Feed
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,8 @@ jobs:
 
       - name: Commit updated feed if changed
         run: |
-          git config user.name "proofos-bot"
-          git config user.email "bot@proofos.local"
+          git config user.name "Akhlesh Prajapati"
+          git config user.email "akhleshprajapati050@gmail.com"
           git add public/hackathons.json public/radar-meta.json
           if git diff --staged --quiet; then
             echo "No new hackathon changes to commit."

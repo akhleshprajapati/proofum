@@ -147,6 +147,7 @@ export default function RadarPage() {
   const [reloadTick, setReloadTick] = useState(0);
   const [includeUnclear, setIncludeUnclear] = useState(true);
   const [showFitPanel, setShowFitPanel] = useState(false);
+  const [showFilterDrawer, setShowFilterDrawer] = useState(false);
   const [fitProfile, setFitProfile] = useState<StudentFitProfile>(DEFAULT_FIT_PROFILE);
   const [activeRadarTab, setActiveRadarTab] = useState<RadarTab>("hackathons");
 
@@ -218,12 +219,17 @@ export default function RadarPage() {
         const storedResume = localStorage.getItem("proofos_latest_resume");
         if (storedResume) {
           const parsedResume: FixedResume = JSON.parse(storedResume);
-          setResumeTokens(extractSkillTokens(parsedResume));
+          const tokens = extractSkillTokens(parsedResume);
+          setResumeTokens(tokens);
+          if (reloadTick === 0 && tokens.length > 0) {
+            setSortBy("match");
+          }
         }
 
+        const cacheBust = reloadTick > 0 ? `?t=${Date.now()}` : "";
         const [evRes, metaRes] = await Promise.all([
-          fetch("/hackathons.json"),
-          fetch("/radar-meta.json").catch(() => null),
+          fetch(`/hackathons.json${cacheBust}`, { cache: "no-store" }),
+          fetch(`/radar-meta.json${cacheBust}`, { cache: "no-store" }).catch(() => null),
         ]);
 
         if (!evRes.ok) {
@@ -466,6 +472,15 @@ export default function RadarPage() {
     setActiveTags([]);
   }
 
+  const activeFilterCount =
+    (modeFilter !== "all" ? 1 : 0) +
+    (cityFilter !== "All Cities" ? 1 : 0) +
+    (degreeFilter !== "All Degrees" ? 1 : 0) +
+    (yearFilter !== "All Years" ? 1 : 0) +
+    (platformFilter !== "All Platforms" ? 1 : 0) +
+    activeTags.length +
+    (!includeUnclear ? 1 : 0);
+
   return (
     <main className="max-w-6xl mx-auto px-4 py-10">
       {/* Header */}
@@ -473,7 +488,7 @@ export default function RadarPage() {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-medium mb-3">
             <Radar className="w-3.5 h-3.5 text-[#1D4ED8]" />
-            Live Multi-Platform Feed {meta ? `• Synced ${meta.lastSynced}` : ""}
+            Auto-Syncs Every 6h {meta ? `• Synced ${meta.lastSynced}` : ""}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
             Smart Hackathon <span className="text-[#1D4ED8]">Radar</span>
@@ -484,6 +499,16 @@ export default function RadarPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => setReloadTick((t) => t + 1)}
+            title="Reload the latest synced hackathon feed"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-100 border border-[#BFDBFE] dark:border-slate-700 disabled:opacity-60 transition cursor-pointer"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA] ${loading ? "animate-spin" : ""}`} />
+            {loading ? "Refreshing..." : "Refresh"}
+          </button>
           <button
             type="button"
             onClick={() => setShowCustomModal(true)}
@@ -551,25 +576,44 @@ export default function RadarPage() {
 
       {activeRadarTab === "hackathons" ? (
         <>
-      {/* Local Student Fit Profile */}
-      <section className="mb-6 rounded-2xl bg-white border border-[#DBEAFE] p-4 shadow-2xs space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs">
-            <UserCheck className="w-4 h-4 text-[#1D4ED8]" />
-            <span className="font-bold text-[#0F172A]">Student Fit Profile</span>
-            <span className="text-slate-500 hidden sm:inline">
-              Saved locally to highlight Confirmed Fit vs. Verify Eligibility on every card.
-            </span>
+      {/* Eligibility Checker (Your Profile) */}
+      <section className="mb-5 rounded-2xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-4 shadow-2xs space-y-3">
+        <div className="flex flex-wrap items-start sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <UserCheck className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0" />
+              <span className="font-bold text-[#0F172A] dark:text-white">
+                Eligibility Checker (Your Profile)
+              </span>
+              {(fitProfile.degree !== "All" ||
+                fitProfile.year !== "All" ||
+                fitProfile.city.trim() ||
+                fitProfile.skills.trim() ||
+                fitProfile.preferredMode !== "any") && (
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/60">
+                  Active
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Set your degree, year, city, and skills once—every hackathon card will automatically show if you are eligible or should double-check rules.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {resumeTokens.length === 0 && (
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {resumeTokens.length === 0 ? (
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold hover:bg-[#DBEAFE] transition"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 border border-[#BFDBFE] dark:border-slate-700 text-[#1D4ED8] dark:text-[#93C5FD] text-xs font-semibold hover:bg-[#DBEAFE] transition"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 Add Resume for Skill Match
               </Link>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                <Sparkles className="w-3.5 h-3.5" />
+                Resume Linked ({resumeTokens.length} skills)
+              </span>
             )}
             {(fitProfile.degree !== "All" ||
               fitProfile.year !== "All" ||
@@ -579,7 +623,7 @@ export default function RadarPage() {
               <button
                 type="button"
                 onClick={clearFitProfile}
-                className="text-xs text-slate-500 hover:text-red-600 cursor-pointer"
+                className="text-xs text-slate-500 hover:text-red-600 cursor-pointer px-1.5"
               >
                 Clear
               </button>
@@ -587,230 +631,404 @@ export default function RadarPage() {
             <button
               type="button"
               onClick={() => setShowFitPanel((v) => !v)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] hover:bg-[#DBEAFE]/70 transition cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-slate-700 hover:bg-[#DBEAFE]/70 transition cursor-pointer"
             >
-              {showFitPanel ? "Hide Profile" : "Customize Fit"}
+              {showFitPanel ? "Done" : "Set My Eligibility"}
             </button>
           </div>
         </div>
 
         {showFitPanel && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100 text-xs">
-            <select
-              value={fitProfile.degree}
-              onChange={(e) => updateFitProfile({ degree: e.target.value })}
-              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
-            >
-              <option value="All">Degree: Any</option>
-              <option value="B.Tech / B.E.">B.Tech / B.E.</option>
-              <option value="B.Sc / BCA">B.Sc / BCA</option>
-              <option value="M.Tech / MCA">M.Tech / MCA</option>
-              <option value="MBA / Management">MBA / Management</option>
-              <option value="High School">High School</option>
-            </select>
-            <select
-              value={fitProfile.year}
-              onChange={(e) => updateFitProfile({ year: e.target.value })}
-              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
-            >
-              <option value="All">Year: Any</option>
-              <option value="1st Year">1st Year</option>
-              <option value="2nd Year">2nd Year</option>
-              <option value="3rd Year">3rd Year</option>
-              <option value="Final Year">Final Year</option>
-              <option value="Graduates / Pros">Graduates / Pros</option>
-            </select>
-            <select
-              value={fitProfile.preferredMode}
-              onChange={(e) =>
-                updateFitProfile({
-                  preferredMode: e.target.value as StudentFitProfile["preferredMode"],
-                })
-              }
-              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
-            >
-              <option value="any">Mode: Any</option>
-              <option value="online">Online</option>
-              <option value="offline">Offline</option>
-              <option value="hybrid">Hybrid</option>
-            </select>
-            <input
-              type="text"
-              value={fitProfile.city}
-              onChange={(e) => updateFitProfile({ city: e.target.value })}
-              placeholder="Home city (e.g., Bengaluru)"
-              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
-            />
-            <input
-              type="text"
-              value={fitProfile.skills}
-              onChange={(e) => updateFitProfile({ skills: e.target.value })}
-              placeholder="Skills (Python, AI, IoT)"
-              className="px-3 py-2 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-[#0F172A]"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Your Degree</span>
+              <select
+                value={fitProfile.degree}
+                onChange={(e) => updateFitProfile({ degree: e.target.value })}
+                className="px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#0F172A] dark:text-white"
+              >
+                <option value="All">Any Degree</option>
+                <option value="B.Tech / B.E.">B.Tech / B.E.</option>
+                <option value="B.Sc / BCA">B.Sc / BCA</option>
+                <option value="M.Tech / MCA">M.Tech / MCA</option>
+                <option value="MBA / Management">MBA / Management</option>
+                <option value="High School">High School</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Current Year</span>
+              <select
+                value={fitProfile.year}
+                onChange={(e) => updateFitProfile({ year: e.target.value })}
+                className="px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#0F172A] dark:text-white"
+              >
+                <option value="All">Any Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="Final Year">Final Year</option>
+                <option value="Graduates / Pros">Graduates / Pros</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Preferred Format</span>
+              <select
+                value={fitProfile.preferredMode}
+                onChange={(e) =>
+                  updateFitProfile({
+                    preferredMode: e.target.value as StudentFitProfile["preferredMode"],
+                  })
+                }
+                className="px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#0F172A] dark:text-white"
+              >
+                <option value="any">Any Mode</option>
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Home City</span>
+              <input
+                type="text"
+                value={fitProfile.city}
+                onChange={(e) => updateFitProfile({ city: e.target.value })}
+                placeholder="e.g., Bengaluru"
+                className="px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#0F172A] dark:text-white"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Extra Skills</span>
+              <input
+                type="text"
+                value={fitProfile.skills}
+                onChange={(e) => updateFitProfile({ skills: e.target.value })}
+                placeholder="Python, AI, IoT"
+                className="px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#0F172A] dark:text-white"
+              />
+            </label>
           </div>
         )}
       </section>
 
-      {/* Search + Mode + Eligibility Dropdowns + Quality Chips */}
-      <section className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
-        <div className="flex flex-col md:flex-row gap-3">
+      {/* Compact Search + Sort + Filter Drawer Bar */}
+      <section className="bg-white dark:bg-[#111A2E] shadow-2xs border border-[#DBEAFE] dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 mb-6 space-y-3">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search title, organizer, city, skill (AI, Python, IoT, Web3)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
+              placeholder="Search hackathon, organizer, city, or skill (AI, Python, Web3)..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {["all", "online", "offline", "hybrid", "tracked"].map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => setModeFilter(mode)}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold capitalize transition cursor-pointer ${
-                  modeFilter === mode
-                    ? "bg-[#1D4ED8] text-white"
-                    : "bg-[#F8FAFF] text-slate-600 border border-[#DBEAFE] hover:text-[#0F172A]"
-                }`}
-              >
-                {mode === "tracked" ? `Tracked (${trackedCount})` : mode}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Requirement Dropdowns: City, Degree, Study Year, Platform, Sort */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-[#DBEAFE]">
-          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-[#1D4ED8]" /> City / Location
-            </span>
+          <div className="flex flex-wrap items-center gap-2">
             <select
-              value={cityFilter}
-              onChange={(e) => setCityFilter(e.target.value)}
-              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-            >
-              {cityOptions.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
-            <span className="flex items-center gap-1">
-              <GraduationCap className="w-3 h-3 text-[#1D4ED8]" /> Eligible Degree
-            </span>
-            <select
-              value={degreeFilter}
-              onChange={(e) => setDegreeFilter(e.target.value)}
-              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-            >
-              {DEGREE_OPTIONS.map((d) => (
-                <option key={d} value={d}>
-                  {d}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
-            <span className="flex items-center gap-1">
-              <Users className="w-3 h-3 text-[#1D4ED8]" /> Study Year
-            </span>
-            <select
-              value={yearFilter}
-              onChange={(e) => setYearFilter(e.target.value)}
-              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-            >
-              {YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
-            <span className="flex items-center gap-1">
-              <SlidersHorizontal className="w-3 h-3 text-[#1D4ED8]" /> Platform
-            </span>
-            <select
-              value={platformFilter}
-              onChange={(e) => setPlatformFilter(e.target.value)}
-              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
-            >
-              {platformOptions.map((p) => (
-                <option key={p} value={p}>
-                  {p}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex flex-col gap-1 text-[11px] text-slate-600">
-            <span>Sort Order</span>
-            <select
+              aria-label="Sort hackathons"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "deadline" | "match")}
-              className="rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
+              className="px-3 py-2.5 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-xs font-semibold text-[#0F172A] dark:text-white focus:outline-none focus:border-[#1D4ED8]"
             >
-              <option value="deadline">Soonest Deadline</option>
-              <option value="match">Best Resume Skill Match</option>
+              <option value="match">Sort: Highest Skill Match</option>
+              <option value="deadline">Sort: Soonest Deadline</option>
             </select>
-          </label>
-        </div>
 
-        {/* Quality & Requirement Chips */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DBEAFE]">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-500 flex items-center gap-1 mr-1">
-              <Filter className="w-3.5 h-3.5" />
-              Requirements:
-            </span>
-            {Object.entries(TAG_LABELS).map(([key, label]) => {
-              const active = activeTags.includes(key);
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => toggleTag(key)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
-                    active
-                      ? "bg-[#DBEAFE] border-[#3B82F6] text-[#1D4ED8]"
-                      : "bg-[#F8FAFF] border-[#DBEAFE] text-slate-600 hover:border-[#93C5FD]"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              onClick={() => setModeFilter(modeFilter === "tracked" ? "all" : "tracked")}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                modeFilter === "tracked"
+                  ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                  : "bg-[#F8FAFF] dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-[#DBEAFE] dark:border-slate-700 hover:border-[#3B82F6]"
+              }`}
+            >
+              <Bookmark className="w-3.5 h-3.5" />
+              Tracked ({trackedCount})
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowFilterDrawer(true)}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                activeFilterCount > 0
+                  ? "bg-[#0F172A] dark:bg-[#2563EB] text-white border-[#0F172A] dark:border-[#2563EB]"
+                  : "bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] border-[#BFDBFE] dark:border-slate-700 hover:bg-[#DBEAFE]"
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 text-white">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
           </div>
-
-          <button
-            type="button"
-            onClick={resetAllFilters}
-            className="text-xs text-slate-600 hover:text-[#1D4ED8] underline cursor-pointer"
-          >
-            Reset Filters
-          </button>
-          <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer ml-auto">
-            <input
-              type="checkbox"
-              checked={includeUnclear}
-              onChange={(e) => setIncludeUnclear(e.target.checked)}
-              className="rounded border-slate-300 accent-[#1D4ED8] cursor-pointer"
-            />
-            Include &ldquo;Verify Eligibility&rdquo; events
-          </label>
         </div>
+
+        {/* Active Filter Pills Summary */}
+        {activeFilterCount > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#DBEAFE]/70 dark:border-slate-800 text-xs">
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">
+              Active:
+            </span>
+            {modeFilter !== "all" && (
+              <button
+                type="button"
+                onClick={() => setModeFilter("all")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium capitalize cursor-pointer"
+              >
+                {modeFilter} <X className="w-3 h-3" />
+              </button>
+            )}
+            {cityFilter !== "All Cities" && (
+              <button
+                type="button"
+                onClick={() => setCityFilter("All Cities")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium cursor-pointer"
+              >
+                {cityFilter} <X className="w-3 h-3" />
+              </button>
+            )}
+            {degreeFilter !== "All Degrees" && (
+              <button
+                type="button"
+                onClick={() => setDegreeFilter("All Degrees")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium cursor-pointer"
+              >
+                {degreeFilter} <X className="w-3 h-3" />
+              </button>
+            )}
+            {yearFilter !== "All Years" && (
+              <button
+                type="button"
+                onClick={() => setYearFilter("All Years")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium cursor-pointer"
+              >
+                {yearFilter} <X className="w-3 h-3" />
+              </button>
+            )}
+            {platformFilter !== "All Platforms" && (
+              <button
+                type="button"
+                onClick={() => setPlatformFilter("All Platforms")}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium cursor-pointer"
+              >
+                {platformFilter} <X className="w-3 h-3" />
+              </button>
+            )}
+            {activeTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => toggleTag(tag)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium cursor-pointer"
+              >
+                {TAG_LABELS[tag] || tag} <X className="w-3 h-3" />
+              </button>
+            ))}
+            {!includeUnclear && (
+              <button
+                type="button"
+                onClick={() => setIncludeUnclear(true)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] font-medium cursor-pointer"
+              >
+                Confirmed eligibility only <X className="w-3 h-3" />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                resetAllFilters();
+                setIncludeUnclear(true);
+              }}
+              className="ml-auto text-xs font-semibold text-slate-500 hover:text-red-600 underline cursor-pointer"
+            >
+              Reset All
+            </button>
+          </div>
+        )}
       </section>
+
+      {/* Slide-Over Filter Drawer */}
+      {showFilterDrawer && (
+        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Filter hackathons">
+          <div
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            onClick={() => setShowFilterDrawer(false)}
+          />
+          <aside className="relative z-10 w-96 max-w-[92vw] h-full bg-white dark:bg-[#0F172A] border-l border-[#DBEAFE] dark:border-slate-800 shadow-2xl flex flex-col">
+            <div className="px-5 h-16 flex items-center justify-between border-b border-[#DBEAFE] dark:border-slate-800 shrink-0">
+              <div className="flex items-center gap-2">
+                <Filter className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
+                  Filter Hackathons
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowFilterDrawer(false)}
+                aria-label="Close filters"
+                className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+              {/* Event Mode */}
+              <div className="space-y-2">
+                <p className="font-bold uppercase tracking-wider text-[11px] text-slate-500 dark:text-slate-400">
+                  Event Format
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {["all", "online", "offline", "hybrid", "tracked"].map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setModeFilter(mode)}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold capitalize transition cursor-pointer ${
+                        modeFilter === mode
+                          ? "bg-[#1D4ED8] text-white"
+                          : "bg-[#F8FAFF] dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-[#DBEAFE] dark:border-slate-700 hover:border-[#3B82F6]"
+                      }`}
+                    >
+                      {mode === "tracked" ? `Tracked (${trackedCount})` : mode}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Dropdown Filters */}
+              <div className="space-y-3 pt-2 border-t border-[#DBEAFE] dark:border-slate-800">
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" /> City / Location
+                  </span>
+                  <select
+                    value={cityFilter}
+                    onChange={(e) => setCityFilter(e.target.value)}
+                    className="rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2.5 text-xs text-[#0F172A] dark:text-white"
+                  >
+                    {cityOptions.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <GraduationCap className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" /> Eligible Degree
+                  </span>
+                  <select
+                    value={degreeFilter}
+                    onChange={(e) => setDegreeFilter(e.target.value)}
+                    className="rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2.5 text-xs text-[#0F172A] dark:text-white"
+                  >
+                    {DEGREE_OPTIONS.map((d) => (
+                      <option key={d} value={d}>{d}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" /> Study Year
+                  </span>
+                  <select
+                    value={yearFilter}
+                    onChange={(e) => setYearFilter(e.target.value)}
+                    className="rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2.5 text-xs text-[#0F172A] dark:text-white"
+                  >
+                    {YEAR_OPTIONS.map((y) => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" /> Platform
+                  </span>
+                  <select
+                    value={platformFilter}
+                    onChange={(e) => setPlatformFilter(e.target.value)}
+                    className="rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2.5 text-xs text-[#0F172A] dark:text-white"
+                  >
+                    {platformOptions.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {/* Requirements & Perks */}
+              <div className="space-y-2 pt-2 border-t border-[#DBEAFE] dark:border-slate-800">
+                <p className="font-bold uppercase tracking-wider text-[11px] text-slate-500 dark:text-slate-400">
+                  Requirements &amp; Perks
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {Object.entries(TAG_LABELS).map(([key, label]) => {
+                    const active = activeTags.includes(key);
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => toggleTag(key)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                          active
+                            ? "bg-[#DBEAFE] dark:bg-[#1D4ED8]/30 border-[#3B82F6] text-[#1D4ED8] dark:text-[#93C5FD]"
+                            : "bg-[#F8FAFF] dark:bg-slate-900 border-[#DBEAFE] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#93C5FD]"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Unclear Eligibility Toggle */}
+              <div className="pt-2 border-t border-[#DBEAFE] dark:border-slate-800">
+                <label className="flex items-start gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={includeUnclear}
+                    onChange={(e) => setIncludeUnclear(e.target.checked)}
+                    className="mt-0.5 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]"
+                  />
+                  <span className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Include events with unverified or unclear eligibility rules
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-[#DBEAFE] dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  resetAllFilters();
+                  setIncludeUnclear(true);
+                }}
+                className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#DBEAFE] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowFilterDrawer(false)}
+                className="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer"
+              >
+                Show {filteredWithMatch.length} Hackathons
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* Hackathon Cards */}
       {fetchError && allEvents.length > 0 && (
