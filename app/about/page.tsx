@@ -1,162 +1,162 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, CheckCircle2, BookOpen, Clock } from "lucide-react";
+import {
+  Radar,
+  FileCheck2,
+  Terminal,
+  GraduationCap,
+  BookOpen,
+  Users,
+  Mail,
+  ShieldCheck,
+  History,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About & Disclaimers — ProofOS",
+  title: "About — ProofOS",
   description:
-    "Learn how ProofOS works: local-first student workspace, 12-hour hackathon aggregation, anti-slop ATS resume checks, repo defense drills, and usage disclaimers.",
-  alternates: {
-    canonical: "/about",
-  },
+    "What ProofOS is, how each student module works, and independent project disclaimers.",
 };
+
+const MODULES = [
+  {
+    name: "Hackathon Radar",
+    desc: "Live, filtered student hackathons with eligibility checks, skill-match scoring, and deadline reminders.",
+    href: "/radar",
+    icon: Radar,
+  },
+  {
+    name: "Resume Studio",
+    desc: "Client-side PDF/DOCX extraction, fluff detection, targeted bullet rewrites, and clean ATS PDF export.",
+    href: "/resume",
+    icon: FileCheck2,
+  },
+  {
+    name: "Repo Studio",
+    desc: "Public GitHub repository inspection, file-level walkthroughs, and viva/interview defense drills.",
+    href: "/prep",
+    icon: Terminal,
+  },
+  {
+    name: "Prep & Quiz",
+    desc: "24-hour sprint playbooks, structured technical prep sheets, and interactive quizzes (coming soon).",
+    href: "/learn",
+    icon: BookOpen,
+  },
+  {
+    name: "Campus Kit",
+    desc: "Attendance safety margin calculator, SGPA/CGPA forecaster, exam-clash tracker, and free student dev perks.",
+    href: "/campus",
+    icon: GraduationCap,
+  },
+  {
+    name: "Find Teammates",
+    desc: "Dedicated team matching and direct student chat for upcoming hackathons (coming soon).",
+    href: "/teammates",
+    icon: Users,
+  },
+];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#F8FAFF] text-[#0F172A] animate-fade-up">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
-        <div className="space-y-3">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-[#1D4ED8] transition-colors"
+    <main className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+      {/* Header */}
+      <section className="rounded-3xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-7 sm:p-9 shadow-xs space-y-3">
+        <p className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
+          About ProofOS
+        </p>
+        <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
+          One focused workspace for student builders.
+        </h1>
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+          ProofOS brings hackathon discovery, resume refinement, GitHub code defense, and semester planning into a fast, zero-login browser workspace. No accounts, no paywalls, and no unnecessary clutter.
+        </p>
+      </section>
+
+      {/* Core Modules */}
+      <section className="space-y-4">
+        <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+          What is inside
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {MODULES.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <Link
+                key={mod.name}
+                href={mod.href}
+                className="group rounded-2xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 hover:border-[#3B82F6] p-5 space-y-2 transition shadow-2xs"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#60A5FA] flex items-center justify-center">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#0F172A] dark:text-white group-hover:text-[#1D4ED8] dark:group-hover:text-[#60A5FA] transition-colors">
+                    {mod.name}
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {mod.desc}
+                </p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Principles & Disclaimers */}
+      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[#0F172A] dark:text-white">
+          Key Notes &amp; Disclaimers
+        </h2>
+        <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-5">
+          <li>
+            <strong>Local-first storage:</strong> Resumes, bookmarks, prep progress, and campus logs stay in your browser&apos;s <code className="text-[#1D4ED8] dark:text-[#60A5FA]">localStorage</code>. Clearing browser data removes them unless you export a JSON backup from Settings.
+          </li>
+          <li>
+            <strong>Verify AI output &amp; deadlines:</strong> AI feedback and scraped hackathon dates can occasionally be inaccurate. Always confirm official event portals and verify resume facts before submitting.
+          </li>
+          <li>
+            <strong>Independent project:</strong> ProofOS is built independently by <strong>Akhlesh Prajapati</strong> (All Rights Reserved) and is not affiliated with Devpost, Unstop, Devfolio, GitHub, or any university.
+          </li>
+        </ul>
+      </section>
+
+      {/* Contact & Links */}
+      <section className="rounded-2xl bg-[#F8FAFF] dark:bg-slate-900/80 border border-[#DBEAFE] dark:border-slate-800 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Developer Contact
+          </p>
+          <p className="text-sm font-bold text-[#0F172A] dark:text-white">
+            AKHLESH PRAJAPATI
+          </p>
+          <a
+            href="mailto:akhleshprajapati050@gmail.com"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1D4ED8] dark:text-[#60A5FA] hover:underline"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            Back to ProofOS Workspace
-          </Link>
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
-              <BookOpen className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A]">
-                About ProofOS
-              </h1>
-              <p className="text-xs text-slate-600 mt-1">
-                Zero-login student builder platform &bull; Built for real proof of work
-              </p>
-            </div>
-          </div>
+            <Mail className="w-3.5 h-3.5" />
+            akhleshprajapati050@gmail.com
+          </a>
         </div>
 
-        {/* Mission */}
-        <section className="rounded-2xl bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] p-6 space-y-3">
-          <h2 className="text-lg font-bold text-[#0F172A]">What ProofOS Solves</h2>
-          <p className="text-sm text-slate-700 leading-relaxed">
-            Students juggle scattered hackathon portals, bloated resume builders that output
-            generic AI filler, unpracticed project defenses, and manual attendance spreadsheets.
-            ProofOS combines all four workflows into a fast, account-free workspace you can open
-            and use immediately.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
-            <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-1">
-              <h3 className="font-semibold text-[#0F172A]">Hackathon Radar (/radar)</h3>
-              <p className="text-xs text-slate-600">
-                Aggregates open hackathons from Devpost, Unstop, and Devfolio every 12 hours via
-                GitHub Actions, with deadline countdowns and calendar exports.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-1">
-              <h3 className="font-semibold text-[#0F172A]">Resume Studio (/resume)</h3>
-              <p className="text-xs text-slate-600">
-                Runs browser-side PDF/photo text extraction, local buzzword scoring, and opt-in
-                AI resume roasting and ATS rewrites.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-1">
-              <h3 className="font-semibold text-[#0F172A]">Repo Griller &amp; Prep (/prep)</h3>
-              <p className="text-xs text-slate-600">
-                Inspects public GitHub repositories or project notes to simulate skeptical
-                hackathon judges and senior engineering interviewers.
-              </p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#F8FAFF] border border-[#DBEAFE] space-y-1">
-              <h3 className="font-semibold text-[#0F172A]">Campus Survival (/campus)</h3>
-              <p className="text-xs text-slate-600">
-                Tracks safe-skip attendance buffers, SGPA/CGPA targets, exam-vs-hackathon date
-                collisions, and verified student developer perks.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Architecture */}
-        <section className="rounded-2xl bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#0F172A]">
-            <Clock className="w-5 h-5 text-[#1D4ED8] shrink-0" />
-            <h2 className="text-lg font-bold">Architecture &amp; Transparency</h2>
-          </div>
-          <ul className="space-y-2 text-sm text-slate-700">
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
-              <span>
-                <strong>Local-first workspace:</strong> Personal workspace data lives in your
-                browser&apos;s <code className="text-[#0F172A]">localStorage</code> with one-click
-                JSON export and restore.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
-              <span>
-                <strong>Serverless AI guardrails:</strong> Opt-in AI endpoints enforce origin
-                checks, 64 KB payload caps, rate limiting, and automated email/phone redaction
-                before calling NVIDIA NIM.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
-              <span>
-                <strong>Strict scraper tagging:</strong> Tags such as Free Entry, No PPT Round,
-                and degree eligibility are only applied when confirmed in source metadata;
-                otherwise events display &ldquo;Check Eligibility.&rdquo;
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        {/* Disclaimers */}
-        <section className="rounded-2xl bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#0F172A]">
-            <ShieldCheck className="w-5 h-5 text-[#1D4ED8] shrink-0" />
-            <h2 className="text-lg font-bold">Important Disclaimers</h2>
-          </div>
-          <ul className="list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>
-              <strong>Hackathon details:</strong> Deadlines, entry fees, prize pools, and degree
-              rules can change without notice. Always confirm final terms on the official host
-              platform before registering.
-            </li>
-            <li>
-              <strong>AI-generated feedback:</strong> Resume critiques, ATS rewrites, and repo
-              interview drills are automated suggestions generated via NVIDIA NIM. Review all
-              metrics, dates, and technical claims for accuracy before submitting applications.
-            </li>
-            <li>
-              <strong>Campus calculations:</strong> Attendance buffers and SGPA/CGPA calculators
-              are personal planning estimates and do not replace official university records.
-            </li>
-            <li>
-              <strong>Non-affiliation:</strong> ProofOS is an independent student
-              project and is not affiliated with Devpost, Unstop, Devfolio, GitHub, or NVIDIA.
-            </li>
-          </ul>
-        </section>
-
-        {/* Links */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           <Link
             href="/privacy"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-slate-700 transition"
           >
-            Read Privacy Policy
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Privacy &amp; Policy
           </Link>
           <Link
             href="/changelog"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#EFF6FF] hover:bg-[#DBEAFE]/70 text-[#0F172A] border border-[#BFDBFE] transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-[#DBEAFE] dark:border-slate-700 transition"
           >
-            View Changelog
+            <History className="w-3.5 h-3.5" />
+            Changelog
           </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

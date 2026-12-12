@@ -20,7 +20,7 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://proofos.vercel.app");
+    : "https://proofos-xi.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,21 +38,30 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('proofos_theme')||'light';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-[#F8FAFF] text-[#0F172A] font-sans antialiased min-h-screen flex flex-col selection:bg-[#DBEAFE] selection:text-[#0F172A] print:bg-white print:text-black">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-[#F8FAFF] dark:bg-[#090F1D] text-[#0F172A] dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-[#DBEAFE] selection:text-[#0F172A] dark:selection:bg-[#1D4ED8]/40 dark:selection:text-white print:bg-white print:text-black transition-colors duration-200">
         {/* Global Subtle Grid + Nordic Ambient Top Glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
         >
           <div className="absolute inset-0 bg-proof-grid [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.45),transparent_65%)]" />
-          <div className="animate-drift-glow absolute left-1/2 -translate-x-1/2 -top-36 w-[980px] h-[440px] rounded-full bg-gradient-to-r from-[#DBEAFE]/85 via-[#93C5FD]/35 to-[#EFF6FF]/80 blur-3xl" />
+          <div className="animate-drift-glow absolute left-1/2 -translate-x-1/2 -top-36 w-[980px] h-[440px] rounded-full bg-gradient-to-r from-[#DBEAFE]/85 via-[#93C5FD]/35 to-[#EFF6FF]/80 dark:from-[#1D4ED8]/20 dark:via-[#3B82F6]/12 dark:to-[#0F172A]/20 blur-3xl" />
         </div>
 
         <Navbar />

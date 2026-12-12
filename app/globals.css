@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -7,6 +8,10 @@
 
 :root {
   color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 html {
@@ -23,6 +28,10 @@ html {
 .bg-proof-grid {
   background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+html.dark .bg-proof-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
 }
 
 @keyframes fadeUp {
@@ -83,6 +92,13 @@ html {
     0 12px 32px -12px rgba(15, 23, 42, 0.1);
 }
 
+html.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.82);
+  box-shadow:
+    inset 0 1px 0 0 rgba(148, 163, 184, 0.14),
+    0 12px 32px -12px rgba(2, 6, 23, 0.65);
+}
+
 .glass-dock {
   background: rgba(248, 250, 255, 0.86);
   backdrop-filter: blur(18px);
@@ -91,6 +107,66 @@ html {
     inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
     0 14px 36px -8px rgba(15, 23, 42, 0.18),
     0 2px 6px rgba(29, 78, 216, 0.08);
+}
+
+html.dark .glass-dock {
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow:
+    inset 0 1px 0 0 rgba(148, 163, 184, 0.15),
+    0 14px 36px -8px rgba(2, 6, 23, 0.75);
+}
+
+/* Automatic dark-mode surface mapping for pages without explicit dark: utilities */
+html.dark .bg-[\#F8FAFF]:not([class*="dark:bg-"]) {
+  background-color: #0B1120;
+}
+
+html.dark :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-white\/80):not([class*="dark:bg-"]) {
+  background-color: #111A2E;
+}
+
+html.dark .bg-[\#EFF6FF]:not([class*="dark:bg-"]) {
+  background-color: #172542;
+}
+
+html.dark .bg-[\#DBEAFE]:not([class*="dark:bg-"]) {
+  background-color: #1E335A;
+}
+
+html.dark .bg-slate-50:not([class*="dark:bg-"]) {
+  background-color: #0F172A;
+}
+
+html.dark .bg-slate-100:not([class*="dark:bg-"]) {
+  background-color: #1E293B;
+}
+
+html.dark .bg-[\#0F172A]:not([class*="dark:bg-"]) {
+  background-color: #1E293B;
+}
+
+html.dark :is(.border-[\#DBEAFE], .border-[\#BFDBFE], .border-slate-200):not([class*="dark:border-"]) {
+  border-color: #24324D;
+}
+
+html.dark .text-[\#0F172A]:not([class*="dark:text-"]) {
+  color: #F1F5F9;
+}
+
+html.dark .text-slate-700:not([class*="dark:text-"]) {
+  color: #E2E8F0;
+}
+
+html.dark .text-slate-600:not([class*="dark:text-"]) {
+  color: #CBD5E1;
+}
+
+html.dark .text-slate-500:not([class*="dark:text-"]) {
+  color: #94A3B8;
+}
+
+html.dark .text-[\#1D4ED8]:not([class*="dark:text-"]) {
+  color: #60A5FA;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -112,6 +188,7 @@ html {
     margin: 12mm;
   }
 
+  html.dark,
   body {
     background: #ffffff !important;
     color: #000000 !important;
