@@ -26,7 +26,6 @@ import {
   Square,
   SlidersHorizontal,
   AlertTriangle,
-  Flag,
   RefreshCw,
   UserCheck,
   Landmark,
@@ -43,7 +42,6 @@ import {
   isConfirmedDeadline,
   evaluateEligibility,
   evaluateStudentFit,
-  buildReportListingUrl,
   getDaysLeft,
   downloadHackathonIcs,
 } from "@/lib/radar-helpers";
@@ -1079,19 +1077,6 @@ export default function RadarPage() {
                       <CalendarPlus className="w-3.5 h-3.5" />
                       .ics
                     </button>
-
-                    {!ev.isCustom && (
-                      <a
-                        href={buildReportListingUrl(ev)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title="Report incorrect deadline, city, or eligibility"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#F8FAFF] border border-slate-200 text-slate-500 hover:text-red-700 hover:border-red-200 transition"
-                      >
-                        <Flag className="w-3 h-3" />
-                        Report
-                      </a>
-                    )}
 
                     {ev.isCustom && (
                       <button

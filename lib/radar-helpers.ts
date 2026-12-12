@@ -185,25 +185,6 @@ export function evaluateStudentFit(
   };
 }
 
-export function buildReportListingUrl(ev: HackathonEvent): string {
-  const title = `[Radar Listing] Incorrect details: ${ev.title}`;
-  const body = [
-    "Please review this Hackathon Radar listing:",
-    "",
-    `- **Title:** ${ev.title}`,
-    `- **Platform:** ${ev.platform}`,
-    `- **URL:** ${ev.url}`,
-    `- **City / Mode:** ${ev.city} (${ev.mode})`,
-    `- **Deadline shown:** ${ev.deadline}`,
-    "",
-    "**What is wrong?** (e.g., expired, wrong city, wrong deadline, not a hackathon)",
-    "- ",
-  ].join("\n");
-
-  const params = new URLSearchParams({ title, body });
-  return `https://github.com/akhleshprajapati/proofos/issues/new?${params.toString()}`;
-}
-
 export function computeSkillMatch(
   eventSkills: string[],
   resumeTokens: string[]
