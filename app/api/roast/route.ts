@@ -17,7 +17,7 @@ interface AiFeedback {
 // Primary: NVIDIA Nemotron 3 Ultra (Free NIM) | Fallback: Qwen3 Next 80B (Free NIM)
 const MODEL_PRIORITY = [
   "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "nvidia/nemotron-3.5-bolt-e4b",
+  "nvidia/nemotron-3-ultra-550b-a55b",
 ];
 
 function extractJsonObject(rawText: string): AiFeedback | null {

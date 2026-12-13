@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 const NVIDIA_ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions";
 const MODEL_PRIORITY = [
   "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "nvidia/nemotron-3.5-bolt-e4b"
+  "nvidia/nemotron-3-ultra-550b-a55b"
 ];
 
 const ALLOWED_DEGREES = [
