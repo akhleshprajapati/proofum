@@ -1,59 +1,31 @@
 [
   {
-    "id": "devpost-32239",
-    "title": "SpyHack",
+    "id": "devpost-31552",
+    "title": "UGREEN Hackathon 2026 on AI NAS",
     "platform": "Devpost",
-    "organizer": "Manchester Intelligence Society",
-    "url": "https://spyhack-mis.devpost.com/",
-    "mode": "offline",
-    "city": "India / TBA",
-    "deadline": "2026-12-12",
-    "deadlineConfirmed": true,
-    "prize": "£ 900",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Cybersecurity"
-    ],
-    "description": "Hosted by Manchester Intelligence Society. Themes: Beginner Friendly, Cybersecurity."
-  },
-  {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "organizer": "UGREEN",
+    "url": "https://ugreenhackathon.devpost.com/",
     "mode": "online",
     "city": "Online / Global",
-    "deadline": "2026-12-12",
+    "deadline": "2026-12-13",
     "deadlineConfirmed": true,
-    "prize": "$ 0",
+    "prize": "$ 46,000",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "Check Eligibility"
+      "Final Year"
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [],
     "skills": [
       "AI / ML",
-      "Enterprise",
-      "Fintech",
+      "Lifehacks",
+      "Machine Learning/AI",
       "Productivity"
     ],
-    "description": "Hosted by Creators AI. Themes: Enterprise, Fintech, Productivity."
+    "description": "Hosted by UGREEN. Themes: Lifehacks, Machine Learning/AI, Productivity."
   },
   {
     "id": "devpost-32072",
@@ -205,34 +177,6 @@
       "Social Good"
     ],
     "description": "Hosted by ML Empowerment Foundation. Themes: Beginner Friendly, Machine Learning/AI, Social Good."
-  },
-  {
-    "id": "devpost-31552",
-    "title": "UGREEN Hackathon 2026 on AI NAS",
-    "platform": "Devpost",
-    "organizer": "UGREEN",
-    "url": "https://ugreenhackathon.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-16",
-    "deadlineConfirmed": true,
-    "prize": "$ 46,000",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Lifehacks",
-      "Machine Learning/AI",
-      "Productivity"
-    ],
-    "description": "Hosted by UGREEN. Themes: Lifehacks, Machine Learning/AI, Productivity."
   },
   {
     "id": "devfolio-hackerzember",
@@ -430,6 +374,34 @@
     "description": "Limitless mind and endless ideas"
   },
   {
+    "id": "unstop-1832324",
+    "title": "ABHINAVA - 2K26",
+    "platform": "Unstop",
+    "organizer": "Vishnu Institute of Technology (VIT), Kovvada, Andhra Pradesh",
+    "url": "https://unstop.com/hackathons/abhinava-2k26-vishnu-institute-of-technology-vit-kovvada-andhra-pradesh-1832324",
+    "mode": "offline",
+    "city": "Bhimavaram",
+    "deadline": "2026-12-19",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E."
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "4-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Undergraduate"
+    ],
+    "description": "Organized by Vishnu Institute of Technology (VIT), Kovvada, Andhra Pradesh. Eligibility & tags: Engineering Students, Undergraduate."
+  },
+  {
     "id": "unstop-1844967",
     "title": "Hackwise: The Hackathon Event | IRIS'27",
     "platform": "Unstop",
@@ -462,66 +434,63 @@
     "description": "Organized by Indian Institute of Management (IIM), Indore. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
-    "id": "unstop-1849206",
-    "title": "Road Safety Hackathon 2027",
-    "platform": "Unstop",
-    "organizer": "Indian Institute of Technology (IIT), Madras",
-    "url": "https://unstop.com/hackathons/road-safety-innovation-challenge-and-hackathon-2027-iit-madras-1849206",
+    "id": "devpost-32261",
+    "title": "STEM For Tomorrow",
+    "platform": "Devpost",
+    "organizer": "GlobalInnovationLeague",
+    "url": "https://stem-for-tomorrow.devpost.com/",
     "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-20",
+    "city": "Online / Global",
+    "deadline": "2026-12-19",
     "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
+    "prize": "$ 100",
     "degrees": [
       "Check Eligibility"
     ],
     "years": [
-      "3rd Year"
+      "Check Eligibility"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "beginner"
     ],
     "skills": [
-      "All"
+      "AR/VR",
+      "Beginner Friendly",
+      "Social Good"
     ],
-    "description": "Organized by Indian Institute of Technology (IIT), Madras. Eligibility & tags: All."
+    "description": "Hosted by GlobalInnovationLeague. Themes: AR/VR, Beginner Friendly, Social Good."
   },
   {
-    "id": "unstop-1849209",
-    "title": "Skillinf App Design Challenge 2026 – Design the Future of Skillinf",
-    "platform": "Unstop",
-    "organizer": "Skillinf",
-    "url": "https://unstop.com/hackathons/skillinf-app-design-challenge-2026-design-the-future-of-skillinf-skillinf-1849209",
+    "id": "devpost-32218",
+    "title": "Global Perceive Drawing Challenge",
+    "platform": "Devpost",
+    "organizer": "Perceive",
+    "url": "https://perceive-drawing-challenge.devpost.com/",
     "mode": "online",
-    "city": "Online / Remote (India)",
+    "city": "Online / Global",
     "deadline": "2026-12-20",
     "deadlineConfirmed": true,
-    "prize": "₹10,000 + ₹5,000",
+    "prize": "$ 50",
     "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
+      "Check Eligibility"
     ],
     "years": [
-      "Final Year"
+      "Check Eligibility"
     ],
-    "teamSize": "Solo",
-    "requiresResume": true,
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
     "tags": [
-      "free_entry",
-      "resume_required"
+      "beginner"
     ],
     "skills": [
       "UI / UX",
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Fresher",
-      "Management"
+      "Beginner Friendly",
+      "Design",
+      "Music/Art"
     ],
-    "description": "Organized by Skillinf. Eligibility & tags: Experienced Professionals, Engineering Students, Postgraduate, Undergraduate, Fresher, Management."
+    "description": "Hosted by Perceive. Themes: Beginner Friendly, Design, Music/Art."
   },
   {
     "id": "unstop-1853619",
@@ -852,6 +821,33 @@
     "description": "Organized by Army Institute of Technology (AIT), Pune. Eligibility & tags: All."
   },
   {
+    "id": "unstop-1859127",
+    "title": "Baloon National Hackathon 2.0",
+    "platform": "Unstop",
+    "organizer": "Baloon",
+    "url": "https://unstop.com/hackathons/baloon-national-hackathon-20-baloon-1859127",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-26",
+    "deadlineConfirmed": true,
+    "prize": "₹10,000 + ₹3,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-2 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "All"
+    ],
+    "description": "Organized by Baloon. Eligibility & tags: All."
+  },
+  {
     "id": "unstop-1849632",
     "title": "We4Tech 6.5",
     "platform": "Unstop",
@@ -939,23 +935,21 @@
     "description": "Organized by AI Charge labs. Eligibility & tags: All."
   },
   {
-    "id": "unstop-1856976",
-    "title": "HackNITR 8.0",
+    "id": "unstop-1858368",
+    "title": "EnCode 2027: Code To Innovate",
     "platform": "Unstop",
-    "organizer": "National Institute of Technology (NIT), Rourkela",
-    "url": "https://unstop.com/hackathons/hacknitr-80-nit-rourkela-1856976",
-    "mode": "offline",
-    "city": "Rourkela",
-    "deadline": "2027-01-01",
+    "organizer": "Indian Institute of Technology (IIT), Guwahati",
+    "url": "https://unstop.com/hackathons/encode-2027-code-to-innovate-udgam27-iit-guwahati-1858368",
+    "mode": "hybrid",
+    "city": "Guwahati",
+    "deadline": "2026-12-31",
     "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
+    "prize": "₹50,000 + ₹30,000",
     "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
+      "Check Eligibility"
     ],
     "years": [
-      "Check Eligibility"
+      "3rd Year"
     ],
     "teamSize": "1-4 Members",
     "requiresResume": false,
@@ -963,18 +957,13 @@
       "free_entry"
     ],
     "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical",
-      "Law"
+      "All"
     ],
-    "description": "Organized by National Institute of Technology (NIT), Rourkela. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+    "description": "Organized by Indian Institute of Technology (IIT), Guwahati. Eligibility & tags: All."
   },
   {
     "id": "unstop-1854332",
-    "title": "CodeSpark India 2027 – National-Level Hackathon",
+    "title": "CodeSpark India 2027 – National-Level Hackathon + 3 LAPTOPS & 3 Lakhs Cash Awards",
     "platform": "Unstop",
     "organizer": "Kakaraparti Bhavanarayana (KBN) College, Kothapet, Vijayawada",
     "url": "https://unstop.com/hackathons/codespark-india-2027-national-level-hackathon-kakaraparti-bhavanarayana-kbn-college-kothapet-vijayawada-1854332",
@@ -1087,36 +1076,6 @@
     "description": "Organized by Ofpeople Foundation. Eligibility & tags: Experienced Professionals, Fresher."
   },
   {
-    "id": "unstop-1849847",
-    "title": "ChaiAndCode Hackathon",
-    "platform": "Unstop",
-    "organizer": "HackWithPune",
-    "url": "https://unstop.com/hackathons/chaiandcode-hackathon-hackwithpune-1849847",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2027-01-08",
-    "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-6 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate"
-    ],
-    "description": "Organized by HackWithPune. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others."
-  },
-  {
     "id": "unstop-1786997",
     "title": "Singularity",
     "platform": "Unstop",
@@ -1179,6 +1138,40 @@
       "Management"
     ],
     "description": "Organized by Pepper Build. Eligibility & tags: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
+  },
+  {
+    "id": "unstop-1856976",
+    "title": "HackNITR 8.0",
+    "platform": "Unstop",
+    "organizer": "National Institute of Technology (NIT), Rourkela",
+    "url": "https://unstop.com/hackathons/hacknitr-80-nit-rourkela-1856976",
+    "mode": "offline",
+    "city": "Rourkela",
+    "deadline": "2027-01-14",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
+    ],
+    "description": "Organized by National Institute of Technology (NIT), Rourkela. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
     "id": "unstop-1852167",
@@ -1846,6 +1839,37 @@
     "description": "Touch grass. Touch hardware. Ship it."
   },
   {
+    "id": "devpost-32272",
+    "title": "AI Sprouts Winter Hackathon",
+    "platform": "Devpost",
+    "organizer": "AI Sprouts",
+    "url": "https://ai-sprouts-winter-hackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 100",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "AI / ML",
+      "Web / Full-Stack",
+      "Beginner Friendly",
+      "Machine Learning/AI",
+      "Web"
+    ],
+    "description": "Hosted by AI Sprouts. Themes: Beginner Friendly, Machine Learning/AI, Web."
+  },
+  {
     "id": "devpost-32066",
     "title": "Arioron Think 2026",
     "platform": "Devpost",
@@ -1934,34 +1958,6 @@
     "description": "Hosted by CS4ALL. Themes: Beginner Friendly, Education, Machine Learning/AI."
   },
   {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "Deadline not confirmed",
-    "deadlineConfirmed": false,
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Enterprise",
-      "Low/No Code",
-      "Productivity"
-    ],
-    "description": "Hosted by Hackspire AI. Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
     "id": "devpost-32378",
     "title": "Global AI and Robotics Hackathon 2026",
     "platform": "Devpost",
@@ -2020,6 +2016,36 @@
     "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
   },
   {
+    "id": "devpost-27509",
+    "title": "hack::peel 2026",
+    "platform": "Devpost",
+    "organizer": "Absolute Robotics #4308",
+    "url": "https://hack-peel.devpost.com/",
+    "mode": "offline",
+    "city": "India / TBA",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$CAD 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "IoT / Hardware",
+      "Education",
+      "Open Ended",
+      "Beginner Friendly"
+    ],
+    "description": "Hosted by Absolute Robotics #4308. Themes: Education, Open Ended, Beginner Friendly."
+  },
+  {
     "id": "devpost-32339",
     "title": "Meltdown Hacks",
     "platform": "Devpost",
@@ -2076,34 +2102,5 @@
       "Productivity"
     ],
     "description": "Hosted by ryze. Themes: Education, Beginner Friendly, Productivity."
-  },
-  {
-    "id": "devpost-31767",
-    "title": "Westlake_Chaparrals_Hack",
-    "platform": "Devpost",
-    "organizer": "Westlake High School",
-    "url": "https://chaparrals.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "Deadline not confirmed",
-    "deadlineConfirmed": false,
-    "prize": "$ 0",
-    "degrees": [
-      "High School"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Low/No Code",
-      "Open Ended"
-    ],
-    "description": "Hosted by Westlake High School. Themes: Beginner Friendly, Low/No Code, Open Ended."
   }
 ]
