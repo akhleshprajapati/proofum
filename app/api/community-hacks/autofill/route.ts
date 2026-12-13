@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const NVIDIA_ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions";
-const NVIDIA_MODEL = "meta/llama-3.3-70b-instruct";
+const MODEL_PRIORITY = [
+  "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "nvidia/nemotron-3.5-bolt-e4b"
+];
 
 const ALLOWED_DEGREES = [
   "All Degrees",
@@ -282,125 +285,126 @@ Strict accuracy rules:
 - Never invent a deadline, prize, or city that is not supported by the source. Leave unknown fields as "" or [].
 - If the page mentions multiple competitions/tracks, summarize the tracks clearly in description.`;
 
-  try {
-    const aiRes = await fetch(NVIDIA_ENDPOINT, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: NVIDIA_MODEL,
-        temperature: 0.1,
-        max_tokens: 700,
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: combinedSource.slice(0, 12000) },
-        ],
-      }),
-      signal: AbortSignal.timeout(25000),
-    });
+  let parsed: Record<string, unknown> | null = null;
+  let lastErrorDetail = "";
 
-    if (!aiRes.ok) {
-      const errTxt = await aiRes.text().catch(() => "");
-      console.error("NVIDIA autofill failed:", aiRes.status, errTxt.slice(0, 300));
-      return NextResponse.json(
-        {
-          error:
-            "AI extraction service is busy right now. Please try again or fill manually.",
+  for (const model of MODEL_PRIORITY) {
+    try {
+      const aiRes = await fetch(NVIDIA_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
         },
-        { status: 502 }
-      );
+        body: JSON.stringify({
+          model,
+          temperature: 0.1,
+          max_tokens: 700,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: combinedSource.slice(0, 12000) },
+          ],
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      if (!aiRes.ok) {
+        const errTxt = await aiRes.text().catch(() => "");
+        lastErrorDetail = `${model} (${aiRes.status})`;
+        console.error("NVIDIA autofill failed:", model, aiRes.status, errTxt.slice(0, 300));
+        continue;
+      }
+
+      const aiJson = await aiRes.json();
+      const content = aiJson?.choices?.[0]?.message?.content;
+      if (typeof content !== "string" || !content.trim()) {
+        lastErrorDetail = `${model} (empty response)`;
+        continue;
+      }
+
+      const candidate = parseJsonObject(content);
+      if (!candidate) {
+        lastErrorDetail = `${model} (invalid JSON)`;
+        console.error("NVIDIA autofill JSON parse failed:", model, content.slice(0, 200));
+        continue;
+      }
+
+      parsed = candidate;
+      break;
+    } catch (err) {
+      lastErrorDetail = `${model} (timeout/network)`;
+      console.error("NVIDIA autofill exception:", model, err);
     }
+  }
 
-    const aiJson = await aiRes.json();
-    const content = aiJson?.choices?.[0]?.message?.content;
-    if (typeof content !== "string") {
-      return NextResponse.json(
-        { error: "AI returned an empty response. Please try again." },
-        { status: 502 }
-      );
-    }
-
-    const parsed = parseJsonObject(content);
-    if (!parsed) {
-      return NextResponse.json(
-        {
-          error:
-            "Could not parse AI output cleanly. Try pasting the event text directly.",
-        },
-        { status: 502 }
-      );
-    }
-
-    const modeRaw = cleanStr(parsed.mode, 20).toLowerCase();
-    const mode =
-      modeRaw === "online" || modeRaw === "offline" || modeRaw === "hybrid"
-        ? modeRaw
-        : "";
-    const deadlineRaw = cleanStr(parsed.deadline, 20);
-    const deadline = /^\d{4}-\d{2}-\d{2}$/.test(deadlineRaw) ? deadlineRaw : "";
-
-    const degrees = Array.isArray(parsed.degrees)
-      ? Array.from(
-          new Set(
-            parsed.degrees
-              .map((d) => cleanStr(d, 30))
-              .filter((d) => ALLOWED_DEGREES.includes(d))
-          )
-        )
-      : [];
-
-    const years = Array.isArray(parsed.years)
-      ? Array.from(
-          new Set(
-            parsed.years
-              .map((y) => cleanStr(y, 30))
-              .filter((y) => ALLOWED_YEARS.includes(y))
-          )
-        )
-      : [];
-
-    const tags = Array.isArray(parsed.tags)
-      ? Array.from(
-          new Set(
-            parsed.tags
-              .map((t) => cleanStr(t, 30))
-              .filter((t) => ALLOWED_TAGS.has(t))
-          )
-        )
-      : [];
-
-    const skills = Array.isArray(parsed.skills)
-      ? Array.from(
-          new Set(parsed.skills.map((s) => cleanStr(s, 30)).filter(Boolean))
-        ).slice(0, 8)
-      : [];
-
-    return NextResponse.json({
-      extracted: {
-        title: cleanStr(parsed.title, 120),
-        organizer: cleanStr(parsed.organizer, 80),
-        mode,
-        city: cleanStr(parsed.city, 80),
-        deadline,
-        prize: cleanStr(parsed.prize, 100),
-        teamSize: cleanStr(parsed.teamSize, 40),
-        skills,
-        degrees: degrees.length ? degrees : ["All Degrees"],
-        years: years.length ? years : ["All Years"],
-        tags,
-        description: cleanStr(parsed.description, 320),
-      },
-      warning: fetchWarning || undefined,
-    });
-  } catch (err) {
-    console.error("Autofill error:", err);
+  if (!parsed) {
     return NextResponse.json(
       {
-        error: "AI auto-fill timed out. Please retry or fill the fields manually.",
+        error: `AI extraction failed (${lastErrorDetail || "service busy"}). Try 'Paste poster / WhatsApp text' or fill manually.`,
       },
-      { status: 500 }
+      { status: 502 }
     );
   }
+
+  const modeRaw = cleanStr(parsed.mode, 20).toLowerCase();
+  const mode =
+    modeRaw === "online" || modeRaw === "offline" || modeRaw === "hybrid"
+      ? modeRaw
+      : "";
+  const deadlineRaw = cleanStr(parsed.deadline, 20);
+  const deadline = /^\d{4}-\d{2}-\d{2}$/.test(deadlineRaw) ? deadlineRaw : "";
+
+  const degrees = Array.isArray(parsed.degrees)
+    ? Array.from(
+        new Set(
+          parsed.degrees
+            .map((d) => cleanStr(d, 30))
+            .filter((d) => ALLOWED_DEGREES.includes(d))
+        )
+      )
+    : [];
+
+  const years = Array.isArray(parsed.years)
+    ? Array.from(
+        new Set(
+          parsed.years
+            .map((y) => cleanStr(y, 30))
+            .filter((y) => ALLOWED_YEARS.includes(y))
+        )
+      )
+    : [];
+
+  const tags = Array.isArray(parsed.tags)
+    ? Array.from(
+        new Set(
+          parsed.tags
+            .map((t) => cleanStr(t, 30))
+            .filter((t) => ALLOWED_TAGS.has(t))
+        )
+      )
+    : [];
+
+  const skills = Array.isArray(parsed.skills)
+    ? Array.from(
+        new Set(parsed.skills.map((s) => cleanStr(s, 30)).filter(Boolean))
+      ).slice(0, 8)
+    : [];
+
+  return NextResponse.json({
+    extracted: {
+      title: cleanStr(parsed.title, 120),
+      organizer: cleanStr(parsed.organizer, 80),
+      mode,
+      city: cleanStr(parsed.city, 80),
+      deadline,
+      prize: cleanStr(parsed.prize, 100),
+      teamSize: cleanStr(parsed.teamSize, 40),
+      skills,
+      degrees: degrees.length ? degrees : ["All Degrees"],
+      years: years.length ? years : ["All Years"],
+      tags,
+      description: cleanStr(parsed.description, 320),
+    },
+    warning: fetchWarning || undefined,
+  });
 }
