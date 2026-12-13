@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { HackathonEvent } from "@/lib/radar-helpers";
 
-export const runtime = "nodejs";
 
 interface CommunityHackRow {
   id: string;
