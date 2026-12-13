@@ -167,6 +167,7 @@ export default function RadarPage() {
   const router = useRouter();
   const [events, setEvents] = useState<HackathonEvent[]>([]);
   const [customEvents, setCustomEvents] = useState<HackathonEvent[]>([]);
+  const [communityEvents, setCommunityEvents] = useState<HackathonEvent[]>([]);
   const [meta, setMeta] = useState<RadarMeta | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -196,6 +197,9 @@ export default function RadarPage() {
   const [cSkills, setCSkills] = useState("Python, React, AI");
   const [cUrl, setCUrl] = useState("");
   const [cResumeReq, setCResumeReq] = useState(false);
+  const [cOrganizer, setCOrganizer] = useState("");
+  const [submittingCustom, setSubmittingCustom] = useState(false);
+  const [customError, setCustomError] = useState("");
 
   useEffect(() => {
     async function loadAll() {
@@ -227,9 +231,10 @@ export default function RadarPage() {
         }
 
         const cacheBust = reloadTick > 0 ? `?t=${Date.now()}` : "";
-        const [evRes, metaRes] = await Promise.all([
+        const [evRes, metaRes, commRes] = await Promise.all([
           fetch(`/hackathons.json${cacheBust}`, { cache: "no-store" }),
           fetch(`/radar-meta.json${cacheBust}`, { cache: "no-store" }).catch(() => null),
+          fetch(`/api/community-hacks${cacheBust}`, { cache: "no-store" }).catch(() => null),
         ]);
 
         if (!evRes.ok) {
@@ -243,6 +248,13 @@ export default function RadarPage() {
 
         if (metaRes && metaRes.ok) {
           setMeta(await metaRes.json());
+        }
+
+        if (commRes && commRes.ok) {
+          const commData = await commRes.json();
+          if (Array.isArray(commData?.events)) {
+            setCommunityEvents(commData.events);
+          }
         }
       } catch (err) {
         console.error("Failed to load radar data:", err);
@@ -259,8 +271,8 @@ export default function RadarPage() {
   }, [reloadTick]);
 
   const allEvents = useMemo(
-    () => [...customEvents, ...events],
-    [customEvents, events]
+    () => [...communityEvents, ...customEvents, ...events],
+    [communityEvents, customEvents, events]
   );
 
   const cityOptions = useMemo(() => {
@@ -300,47 +312,53 @@ export default function RadarPage() {
     );
   }
 
-  // Upgrade #6: Add/Delete Custom College/Local Hackathon
-  function handleAddCustom(e: React.FormEvent) {
+  // Phase 4: Publish Community College/Local Hackathon via Supabase API
+  async function handleAddCustom(e: React.FormEvent) {
     e.preventDefault();
-    if (!cTitle.trim() || !cDeadline) return;
+    setCustomError("");
 
-    const skills = cSkills
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
+    if (!cTitle.trim() || !cDeadline || !cUrl.trim()) {
+      setCustomError("Please fill in the hackathon name, deadline, and official registration URL.");
+      return;
+    }
 
-    const tags = ["free_entry"];
-    if (cResumeReq) tags.push("resume_required");
+    setSubmittingCustom(true);
+    try {
+      const res = await fetch("/api/community-hacks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: cTitle.trim(),
+          organizer: cOrganizer.trim() || "Student Submitted",
+          city: cMode === "online" ? "Online / Remote" : cCity.trim(),
+          mode: cMode,
+          deadline: cDeadline,
+          prize: cPrize.trim() || "Prizes & Certificates",
+          skills: cSkills,
+          url: cUrl.trim(),
+          resumeRequired: cResumeReq,
+        }),
+      });
 
-    const newEv: HackathonEvent = {
-      id: `custom-${Date.now()}`,
-      title: cTitle.trim(),
-      platform: "Custom",
-      organizer: "Added by You",
-      url: cUrl.trim() || "https://proofos.local",
-      mode: cMode,
-      city: cMode === "online" ? "Online / Remote" : cCity.trim() || "Local Campus",
-      deadline: cDeadline,
-      prize: cPrize.trim() || "Prizes & Swag",
-      degrees: ["All Degrees"],
-      years: ["All Years"],
-      teamSize: "1-4 Members",
-      requiresResume: cResumeReq,
-      tags,
-      skills: skills.length ? skills : ["Open Innovation"],
-      description: `Custom event added locally (${cCity}).`,
-      isCustom: true,
-    };
+      const data = await res.json();
+      if (!res.ok || !data?.event) {
+        throw new Error(data?.error || "Could not publish hackathon right now.");
+      }
 
-    const nextCustom = [newEv, ...customEvents];
-    setCustomEvents(nextCustom);
-    localStorage.setItem("proofos_custom_hackathons", JSON.stringify(nextCustom));
-    persistTracked({ ...tracked, [newEv.id]: "saved" });
+      const publishedEv = data.event as HackathonEvent;
+      setCommunityEvents((prev) => [publishedEv, ...prev.filter((ev) => ev.id !== publishedEv.id)]);
+      persistTracked({ ...tracked, [publishedEv.id]: "saved" });
 
-    setCTitle("");
-    setCUrl("");
-    setShowCustomModal(false);
+      setCTitle("");
+      setCOrganizer("");
+      setCUrl("");
+      setCResumeReq(false);
+      setShowCustomModal(false);
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "Failed to publish hackathon.");
+    } finally {
+      setSubmittingCustom(false);
+    }
   }
 
   function handleDeleteCustom(id: string) {
@@ -1504,47 +1522,73 @@ export default function RadarPage() {
         </div>
       )}
 
-      {/* Upgrade #6: Add Custom Local / College Hackathon Modal */}
+      {/* Phase 4: Publish Community Local / College Hackathon Modal */}
       {showCustomModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleAddCustom}
-            className="w-full max-w-md bg-[#F8FAFF] border border-[#DBEAFE] rounded-2xl p-6 space-y-4"
+            className="w-full max-w-md bg-[#F8FAFF] dark:bg-[#0F172A] border border-[#DBEAFE] dark:border-slate-700 rounded-2xl p-6 space-y-3.5 shadow-2xl"
           >
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#0F172A]">Add College / Local Hackathon</h2>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+                  Share a College / Local Hackathon
+                </h2>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  Published listings appear publicly on ProofOS Radar for all students.
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() => setShowCustomModal(false)}
-                className="text-slate-600 hover:text-[#0F172A] cursor-pointer"
+                onClick={() => {
+                  setShowCustomModal(false);
+                  setCustomError("");
+                }}
+                className="text-slate-500 hover:text-[#0F172A] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            {customError && (
+              <div className="flex items-start gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 p-3 text-xs text-red-700 dark:text-red-300">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{customError}</span>
+              </div>
+            )}
 
             <input
               required
               value={cTitle}
               onChange={(e) => setCTitle(e.target.value)}
               placeholder="Hackathon Name (e.g., Campus AI Sprint)"
-              className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
+              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
+            />
+
+            <input
+              value={cOrganizer}
+              onChange={(e) => setCOrganizer(e.target.value)}
+              placeholder="College or Organizer Name (e.g., Azim Premji University)"
+              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
             />
 
             <div className="grid grid-cols-2 gap-3">
               <select
                 value={cMode}
                 onChange={(e) => setCMode(e.target.value as "online" | "offline" | "hybrid")}
-                className="rounded-xl bg-white border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
+                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs text-[#0F172A] dark:text-white"
               >
                 <option value="offline">Offline</option>
                 <option value="online">Online</option>
                 <option value="hybrid">Hybrid</option>
               </select>
               <input
-                value={cCity}
+                required={cMode !== "online"}
+                disabled={cMode === "online"}
+                value={cMode === "online" ? "Online / Remote" : cCity}
                 onChange={(e) => setCCity(e.target.value)}
                 placeholder="City (e.g., Bengaluru)"
-                className="rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
+                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white disabled:opacity-60"
               />
             </div>
 
@@ -1554,13 +1598,13 @@ export default function RadarPage() {
                 type="date"
                 value={cDeadline}
                 onChange={(e) => setCDeadline(e.target.value)}
-                className="rounded-xl bg-white border border-[#DBEAFE] px-3 py-2 text-xs text-[#0F172A]"
+                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs text-[#0F172A] dark:text-white"
               />
               <input
                 value={cPrize}
                 onChange={(e) => setCPrize(e.target.value)}
                 placeholder="Prize Pool"
-                className="rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
+                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
               />
             </div>
 
@@ -1568,17 +1612,19 @@ export default function RadarPage() {
               value={cSkills}
               onChange={(e) => setCSkills(e.target.value)}
               placeholder="Skills (comma-separated: Python, ESP32, React)"
-              className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
+              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
             />
 
             <input
+              required
+              type="url"
               value={cUrl}
               onChange={(e) => setCUrl(e.target.value)}
-              placeholder="Registration URL (optional)"
-              className="w-full rounded-xl bg-white border border-[#DBEAFE] px-3.5 py-2 text-xs text-[#0F172A]"
+              placeholder="Official Registration / Event URL (https://...)"
+              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
             />
 
-            <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={cResumeReq}
@@ -1590,9 +1636,11 @@ export default function RadarPage() {
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] cursor-pointer"
+              disabled={submittingCustom}
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] disabled:opacity-60 transition cursor-pointer"
             >
-              Save to My Radar
+              {submittingCustom && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
+              {submittingCustom ? "Publishing to Radar..." : "Publish to ProofOS Radar"}
             </button>
           </form>
         </div>
