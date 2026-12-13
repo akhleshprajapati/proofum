@@ -640,12 +640,12 @@ export default function RadarPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800/60 text-cyan-700 dark:text-cyan-300 text-xs font-medium mb-3">
-            <Radar className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-50 dark:bg-lime-950/40 border border-lime-200 dark:border-lime-800/60 text-lime-700 dark:text-lime-300 text-xs font-medium mb-3">
+            <Radar className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" />
             Auto-Syncs Every 6h {meta ? `• Synced ${meta.lastSynced}` : ""}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Smart Hackathon <span className="text-cyan-600 dark:text-cyan-400">Radar</span>
+            Smart Hackathon <span className="text-lime-700 dark:text-lime-400">Radar</span>
           </h1>
           <p className="text-slate-600 text-sm mt-1">
             Filter real hackathons by city, degree, year, and resume screening—then tailor your resume in 1 click.

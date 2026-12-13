@@ -468,13 +468,13 @@ export default function ResumeStudioPage() {
       <main className="max-w-5xl mx-auto px-4 py-10 print:p-0 print:max-w-none animate-fade-up">
         <div className="print:hidden">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 text-xs font-medium mb-4">
-              <ShieldCheck className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-50 dark:bg-fuchsia-950/40 border border-fuchsia-200 dark:border-fuchsia-800/60 text-fuchsia-700 dark:text-fuchsia-300 text-xs font-medium mb-4">
+              <ShieldCheck className="w-3.5 h-3.5 text-fuchsia-700 dark:text-fuchsia-400" />
               Zero Database • Multi-Version Vault • Hackathon &amp; JD Tailoring
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
               Roast the slop.{" "}
-              <span className="bg-gradient-to-r from-violet-600 to-purple-500 dark:from-violet-400 dark:to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-fuchsia-700 to-pink-600 dark:from-fuchsia-400 dark:to-pink-400 bg-clip-text text-transparent">
                 Tailor real proof.
               </span>
             </h1>
@@ -495,7 +495,7 @@ export default function ResumeStudioPage() {
                 key={g.step}
                 className="flex items-start gap-2.5 rounded-xl bg-white/90 dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 px-3.5 py-2.5"
               >
-                <span className="h-5 w-5 rounded-full bg-violet-100 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="h-5 w-5 rounded-full bg-fuchsia-100 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {g.step}
                 </span>
                 <p className="text-slate-600 dark:text-slate-300 leading-snug">{g.text}</p>
