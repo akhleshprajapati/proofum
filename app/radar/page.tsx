@@ -202,6 +202,10 @@ export default function RadarPage() {
   const [cDegrees, setCDegrees] = useState<string[]>(["All Degrees"]);
   const [cYears, setCYears] = useState<string[]>(["All Years"]);
   const [cTags, setCTags] = useState<string[]>(["free_entry"]);
+  const [cRawText, setCRawText] = useState("");
+  const [showPasteFallback, setShowPasteFallback] = useState(false);
+  const [autofilling, setAutofilling] = useState(false);
+  const [autofillNotice, setAutofillNotice] = useState("");
   const [submittingCustom, setSubmittingCustom] = useState(false);
   const [customError, setCustomError] = useState("");
 
@@ -316,6 +320,33 @@ export default function RadarPage() {
     );
   }
 
+  const COMMUNITY_DEGREE_OPTIONS = [
+    "All Degrees",
+    "B.Tech / B.E.",
+    "B.Sc / BCA",
+    "M.Tech / MCA",
+    "MBA / Management",
+    "High School",
+  ];
+
+  const COMMUNITY_YEAR_OPTIONS = [
+    "All Years",
+    "1st Year",
+    "2nd Year",
+    "3rd Year",
+    "Final Year",
+    "Graduates / Pros",
+  ];
+
+  const COMMUNITY_TAG_OPTIONS: Array<[string, string]> = [
+    ["free_entry", "Free Entry"],
+    ["resume_required", "Resume Required"],
+    ["no_ppt", "No PPT Round"],
+    ["ppi_hiring", "PPI / Hiring"],
+    ["beginner", "Beginner Friendly"],
+    ["travel_covered", "Travel / Food Covered"],
+  ];
+
   function toggleCustomDegree(deg: string) {
     setCDegrees((prev) => {
       if (deg === "All Degrees") return ["All Degrees"];
@@ -342,6 +373,68 @@ export default function RadarPage() {
     setCTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
     );
+  }
+
+  async function handleAiAutofill() {
+    setCustomError("");
+    setAutofillNotice("");
+
+    if (!cUrl.trim() && cRawText.trim().length < 25) {
+      setCustomError("Paste an official hackathon URL (or event announcement text) first.");
+      return;
+    }
+
+    setAutofilling(true);
+    try {
+      const res = await fetch("/api/community-hacks/autofill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: cUrl.trim(),
+          rawText: cRawText.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.extracted) {
+        if (res.status === 422) setShowPasteFallback(true);
+        throw new Error(data?.error || "Could not auto-fill from that link.");
+      }
+
+      const ex = data.extracted;
+      if (ex.title) setCTitle(ex.title);
+      if (ex.organizer) setCOrganizer(ex.organizer);
+      if (ex.mode === "online" || ex.mode === "offline" || ex.mode === "hybrid") {
+        setCMode(ex.mode);
+      }
+      if (ex.city) setCCity(ex.city);
+      if (ex.deadline) setCDeadline(ex.deadline);
+      if (ex.prize) setCPrize(ex.prize);
+      if (ex.teamSize) setCTeamSize(ex.teamSize);
+      if (Array.isArray(ex.skills) && ex.skills.length > 0) {
+        setCSkills(ex.skills.join(", "));
+      }
+      if (Array.isArray(ex.degrees) && ex.degrees.length > 0) {
+        setCDegrees(ex.degrees);
+      }
+      if (Array.isArray(ex.years) && ex.years.length > 0) {
+        setCYears(ex.years);
+      }
+      if (Array.isArray(ex.tags)) {
+        setCTags(ex.tags);
+      }
+      if (ex.description) setCDescription(ex.description);
+
+      const missingDeadlineNote = !ex.deadline
+        ? " Deadline was not found on the page — please select it manually."
+        : "";
+      setAutofillNotice(
+        `AI filled the details below. Review and edit anything before publishing.${missingDeadlineNote}`
+      );
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : "AI auto-fill failed.");
+    } finally {
+      setAutofilling(false);
+    }
   }
 
   // Phase 4: Publish Community College/Local Hackathon via Supabase API
@@ -393,6 +486,9 @@ export default function RadarPage() {
       setCYears(["All Years"]);
       setCTags(["free_entry"]);
       setCUrl("");
+      setCRawText("");
+      setAutofillNotice("");
+      setShowPasteFallback(false);
       setShowCustomModal(false);
     } catch (err) {
       setCustomError(err instanceof Error ? err.message : "Failed to publish hackathon.");
@@ -1575,7 +1671,7 @@ export default function RadarPage() {
                   Share a College / Local Hackathon
                 </h2>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  Published listings appear publicly on ProofOS Radar for all students.
+                  Paste the event link to auto-fill with AI, or fill manually — then review and publish.
                 </p>
               </div>
               <button
@@ -1583,12 +1679,71 @@ export default function RadarPage() {
                 onClick={() => {
                   setShowCustomModal(false);
                   setCustomError("");
+                  setAutofillNotice("");
                 }}
                 className="text-slate-500 hover:text-[#0F172A] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            {/* AI Auto-Fill Box */}
+            <div className="rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#BFDBFE] dark:border-slate-700 p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#1D4ED8] dark:text-[#93C5FD]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Official Event URL &amp; AI Auto-Fill
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowPasteFallback((v) => !v)}
+                  className="text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#1D4ED8] underline cursor-pointer"
+                >
+                  {showPasteFallback ? "Hide pasted text" : "Paste poster / WhatsApp text"}
+                </button>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  required
+                  type="url"
+                  value={cUrl}
+                  onChange={(e) => setCUrl(e.target.value)}
+                  placeholder="https://www.iisc-ai-symposium.com/competitions"
+                  className="flex-1 rounded-xl bg-white dark:bg-slate-900 border border-[#BFDBFE] dark:border-slate-700 px-3 py-2 text-xs text-[#0F172A] dark:text-white"
+                />
+                <button
+                  type="button"
+                  disabled={autofilling}
+                  onClick={handleAiAutofill}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white disabled:opacity-60 transition cursor-pointer shrink-0"
+                >
+                  {autofilling ? (
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  {autofilling ? "Reading..." : "Auto-Fill AI"}
+                </button>
+              </div>
+
+              {showPasteFallback && (
+                <textarea
+                  rows={3}
+                  value={cRawText}
+                  onChange={(e) => setCRawText(e.target.value)}
+                  placeholder="Optional: paste WhatsApp announcement, Unstop text, or brochure details if the website blocks automated reading..."
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#BFDBFE] dark:border-slate-700 px-3 py-2 text-xs text-[#0F172A] dark:text-white resize-none"
+                />
+              )}
+            </div>
+
+            {autofillNotice && (
+              <div className="flex items-start gap-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 p-3 text-xs text-emerald-800 dark:text-emerald-300">
+                <Sparkles className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{autofillNotice}</span>
+              </div>
+            )}
 
             {customError && (
               <div className="flex items-start gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 p-3 text-xs text-red-700 dark:text-red-300">
@@ -1681,18 +1836,6 @@ export default function RadarPage() {
             </div>
 
             <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-              <span>Official Registration / Event URL *</span>
-              <input
-                required
-                type="url"
-                value={cUrl}
-                onChange={(e) => setCUrl(e.target.value)}
-                placeholder="https://..."
-                className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
-              />
-            </label>
-
-            <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
               <span>Skills &amp; Themes (comma-separated)</span>
               <input
                 value={cSkills}
@@ -1708,7 +1851,7 @@ export default function RadarPage() {
                 Eligible Degrees
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {DEGREE_OPTIONS.map((deg) => {
+                {COMMUNITY_DEGREE_OPTIONS.map((deg) => {
                   const active = cDegrees.includes(deg);
                   return (
                     <button
@@ -1734,7 +1877,7 @@ export default function RadarPage() {
                 Eligible Study Years
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {YEAR_OPTIONS.map((yr) => {
+                {COMMUNITY_YEAR_OPTIONS.map((yr) => {
                   const active = cYears.includes(yr);
                   return (
                     <button
@@ -1760,7 +1903,7 @@ export default function RadarPage() {
                 Requirements &amp; Perks (toggle any that apply)
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {Object.entries(TAG_LABELS).map(([key, label]) => {
+                {COMMUNITY_TAG_OPTIONS.map(([key, label]) => {
                   const active = cTags.includes(key);
                   return (
                     <button
@@ -1787,18 +1930,18 @@ export default function RadarPage() {
                 maxLength={320}
                 value={cDescription}
                 onChange={(e) => setCDescription(e.target.value)}
-                placeholder="e.g., Open to students from all disciplines. Tracks: Research Poster, AI Hackathon, Paper Pitch. Round 1 abstract online, finals at IISc."
+                placeholder="e.g., Open to students from all disciplines. Tracks: Research Poster, AI Hackathon, Paper Pitch."
                 className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white resize-none"
               />
             </label>
 
             <button
               type="submit"
-              disabled={submittingCustom}
+              disabled={submittingCustom || autofilling}
               className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] disabled:opacity-60 transition cursor-pointer"
             >
               {submittingCustom && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
-              {submittingCustom ? "Publishing to Radar..." : "Publish to ProofOS Radar"}
+              {submittingCustom ? "Publishing to Radar..." : "Confirm & Publish to ProofOS Radar"}
             </button>
           </form>
         </div>
