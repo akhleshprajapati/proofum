@@ -222,21 +222,84 @@ export async function POST(req: NextRequest) {
 
   if (url) {
     try {
-      const pageRes = await fetch(url, {
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-          Accept:
-            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        },
-        redirect: "follow",
-        signal: AbortSignal.timeout(10000),
-      });
+      const MAX_REDIRECTS = 3;
+      const MAX_BYTES = 256 * 1024;
+      let currentUrl: string | null = url;
+      let pageRes: Response | null = null;
 
-      if (pageRes.ok) {
-        const html = await pageRes.text();
-        pageContext = extractPageContext(html);
-      } else {
+      for (let hop = 0; hop <= MAX_REDIRECTS && currentUrl; hop++) {
+        const res = await fetch(currentUrl, {
+          headers: {
+            "User-Agent":
+              "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            Accept:
+              "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          },
+          redirect: "manual",
+          signal: AbortSignal.timeout(10000),
+        });
+
+        if (res.status >= 300 && res.status < 400) {
+          await res.body?.cancel().catch(() => {});
+          const location = res.headers.get("location");
+          if (!location || hop === MAX_REDIRECTS) {
+            fetchWarning = "Website redirected too many times.";
+            break;
+          }
+          try {
+            const nextRaw = new URL(location, currentUrl).toString();
+            const safeNext = normalizePublicUrl(nextRaw);
+            if (!safeNext) {
+              fetchWarning = "Redirect target was blocked for safety.";
+              break;
+            }
+            currentUrl = safeNext;
+            continue;
+          } catch {
+            fetchWarning = "Website returned an invalid redirect URL.";
+            break;
+          }
+        }
+
+        pageRes = res;
+        break;
+      }
+
+      if (pageRes && pageRes.ok) {
+        const ctype = (pageRes.headers.get("content-type") || "").toLowerCase();
+        const isTextual =
+          !ctype ||
+          ctype.includes("text/") ||
+          ctype.includes("xhtml") ||
+          ctype.includes("xml") ||
+          ctype.includes("json");
+
+        if (!isTextual) {
+          await pageRes.body?.cancel().catch(() => {});
+          fetchWarning = "URL did not return a readable webpage.";
+        } else if (pageRes.body) {
+          const reader = pageRes.body.getReader();
+          const decoder = new TextDecoder("utf-8", { fatal: false });
+          let html = "";
+          let received = 0;
+          try {
+            while (received < MAX_BYTES) {
+              const { done, value } = await reader.read();
+              if (done || !value) break;
+              received += value.byteLength;
+              html += decoder.decode(value, { stream: true });
+            }
+            html += decoder.decode();
+          } finally {
+            reader.cancel().catch(() => {});
+          }
+          pageContext = extractPageContext(html);
+        } else {
+          const html = (await pageRes.text()).slice(0, MAX_BYTES);
+          pageContext = extractPageContext(html);
+        }
+      } else if (pageRes && !fetchWarning) {
+        await pageRes.body?.cancel().catch(() => {});
         fetchWarning = `Website returned HTTP ${pageRes.status}.`;
       }
     } catch {

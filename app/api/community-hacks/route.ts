@@ -273,9 +273,29 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
+  if (typeof body.hp === "string" && body.hp.trim().length > 0) {
+    return NextResponse.json(
+      { error: "Invalid submission." },
+      { status: 400 }
+    );
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
     return NextResponse.json(
       { error: "Please select a valid deadline date." },
+      { status: 400 }
+    );
+  }
+  const parsedDeadline = new Date(`${deadline}T00:00:00Z`);
+  const minDeadline = new Date(Date.now() - 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  if (
+    Number.isNaN(parsedDeadline.getTime()) ||
+    parsedDeadline.toISOString().slice(0, 10) !== deadline ||
+    deadline < minDeadline
+  ) {
+    return NextResponse.json(
+      { error: "Deadline must be a valid upcoming date." },
       { status: 400 }
     );
   }
@@ -290,6 +310,21 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const dupEndpoint = `${cfg.baseUrl}/rest/v1/community_hackathons?select=id&url=eq.${encodeURIComponent(url)}&deadline=gte.${minDeadline}&limit=1`;
+    const dupRes = await fetch(dupEndpoint, {
+      headers: buildSupabaseHeaders(cfg.key),
+      cache: "no-store",
+    });
+    if (dupRes.ok) {
+      const existing = await dupRes.json();
+      if (Array.isArray(existing) && existing.length > 0) {
+        return NextResponse.json(
+          { error: "This hackathon link is already listed on Radar." },
+          { status: 409 }
+        );
+      }
+    }
+
     const endpoint = `${cfg.baseUrl}/rest/v1/community_hackathons`;
     const res = await fetch(endpoint, {
       method: "POST",
