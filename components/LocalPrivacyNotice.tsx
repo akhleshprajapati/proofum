@@ -28,38 +28,6 @@ function triggerBackup(): { ok: boolean; message: string } {
   }
 }
 
-export function HomeBackupButton() {
-  const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
-
-  const handleExport = () => {
-    const res = triggerBackup();
-    setStatus(res);
-    window.setTimeout(() => setStatus(null), 4000);
-  };
-
-  return (
-    <div className="inline-flex flex-col items-center gap-1.5">
-      <button
-        type="button"
-        onClick={handleExport}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-white/90 dark:bg-slate-900/90 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-200 border border-[#DBEAFE] dark:border-slate-700 shadow-2xs transition-colors cursor-pointer"
-      >
-        {status?.ok ? (
-          <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-        ) : (
-          <Download className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" aria-hidden="true" />
-        )}
-        <span>{status?.ok ? status.message : "Download my data"}</span>
-      </button>
-      {status && !status.ok && (
-        <p role="status" className="text-[11px] font-medium text-amber-700 dark:text-amber-300">
-          {status.message}
-        </p>
-      )}
-    </div>
-  );
-}
-
 export function LocalPrivacyNotice({
   containerClass = "max-w-6xl mx-auto px-4",
   hasAi = false,

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HomeBackupButton } from "@/components/LocalPrivacyNotice";
 import {
   Radar,
   FileCheck2,
@@ -193,10 +192,6 @@ export default function HomePage() {
             &bull;
           </span>
           <span>No account required</span>
-        </div>
-
-        <div className="mt-5">
-          <HomeBackupButton />
         </div>
 
         <a
