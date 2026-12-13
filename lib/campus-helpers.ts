@@ -168,14 +168,14 @@ export function exportWorkspaceBackup() {
   const backup: Record<string, string> = {};
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    if (key && key.startsWith("proofos_")) {
+    if (key && key.startsWith("proofum_")) {
       const val = localStorage.getItem(key);
       if (val !== null) backup[key] = val;
     }
   }
 
   const payload = {
-    app: "ProofOS",
+    app: "Proofum",
     version: 1,
     exportedAt: new Date().toISOString(),
     data: backup,
@@ -187,7 +187,7 @@ export function exportWorkspaceBackup() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `proofos-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `proofum-backup-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -205,12 +205,12 @@ export async function importWorkspaceBackup(file: File): Promise<number> {
   }
 
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-    throw new Error("Invalid ProofOS backup format.");
+    throw new Error("Invalid Proofum backup format.");
   }
 
   const record = parsed as { app?: unknown; data?: unknown };
-  if (record.app !== "ProofOS" || !record.data || typeof record.data !== "object" || Array.isArray(record.data)) {
-    throw new Error("Invalid ProofOS backup file.");
+  if (record.app !== "Proofum" || !record.data || typeof record.data !== "object" || Array.isArray(record.data)) {
+    throw new Error("Invalid Proofum backup file.");
   }
 
   const entries = Object.entries(record.data as Record<string, unknown>);
@@ -219,7 +219,7 @@ export async function importWorkspaceBackup(file: File): Promise<number> {
   }
 
   const validEntries: Array<[string, string]> = [];
-  const keyPattern = /^proofos_[a-z0-9_]{1,64}$/i;
+  const keyPattern = /^proofum_[a-z0-9_]{1,64}$/i;
 
   for (const [key, val] of entries) {
     if (!keyPattern.test(key) || typeof val !== "string" || val.length > 512 * 1024) {
@@ -238,7 +238,7 @@ export async function importWorkspaceBackup(file: File): Promise<number> {
   }
 
   if (validEntries.length === 0) {
-    throw new Error("No valid ProofOS workspace entries found inside this file.");
+    throw new Error("No valid Proofum workspace entries found inside this file.");
   }
 
   for (const [key, val] of validEntries) {

@@ -21,25 +21,28 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://proofos-xi.vercel.app");
+    : "https://proofum.vercel.app");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
-  title: "ProofOS — Student Builder OS",
+  verification: {
+    google: "XWmcnV7VHbxTbc2acXkxP7ail_UFZ-fvGQJilgDELtk",
+  },
+  title: "Proofum — Student Builder Workspace",
   description:
     "All-in-one zero-login student platform for quality-filtered hackathons, anti-slop ATS resumes, project defense prep, and campus survival.",
   openGraph: {
-    title: "ProofOS — Student Builder OS",
+    title: "Proofum — Student Builder Workspace",
     description:
       "Find live hackathons, eliminate AI resume slop, defend your GitHub repos, and manage semester survival—100% free and local-first.",
     type: "website",
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('proofos_theme')||'light';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('proofum_theme')||'light';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export default function RootLayout({
   children,

@@ -10,9 +10,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Find Teammates — ProofOS",
+  title: "Find Teammates — Proofum",
   description:
-    "Connect with student builders, match by hackathon and tech stack, and confirm your team inside ProofOS.",
+    "Connect with student builders, match by hackathon and tech stack, and confirm your team inside Proofum.",
 };
 
 const PLANNED_CAPABILITIES = [

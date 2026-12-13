@@ -63,7 +63,7 @@ export default function Navbar() {
 
   useEffect(() => {
     try {
-      const saved = (localStorage.getItem("proofos_theme") as ThemeChoice | null) || "light";
+      const saved = (localStorage.getItem("proofum_theme") as ThemeChoice | null) || "light";
       setTheme(saved);
       applyTheme(saved);
     } catch {
@@ -99,7 +99,7 @@ export default function Navbar() {
   function handleThemeChange(choice: ThemeChoice) {
     setTheme(choice);
     try {
-      localStorage.setItem("proofos_theme", choice);
+      localStorage.setItem("proofum_theme", choice);
     } catch {
       // Ignore storage write errors
     }
@@ -108,14 +108,14 @@ export default function Navbar() {
 
   function handleWipeLocalData() {
     const ok = window.confirm(
-      "Wipe all ProofOS data saved in this browser (resumes, tracked hackathons, prep progress, campus logs)? This cannot be undone."
+      "Wipe all Proofum data saved in this browser (resumes, tracked hackathons, prep progress, campus logs)? This cannot be undone."
     );
     if (!ok) return;
 
     const keysToDelete: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key && key.startsWith("proofos_") && key !== "proofos_theme") {
+      if (key && key.startsWith("proofum_") && key !== "proofum_theme") {
         keysToDelete.push(key);
       }
     }
@@ -137,7 +137,7 @@ export default function Navbar() {
             </span>
             <div className="flex flex-col leading-none">
               <span className="font-bold text-[15px] tracking-tight">
-                Proof<span className="text-[#1D4ED8] dark:text-[#60A5FA]">OS</span>
+                Proof<span className="text-[#1D4ED8] dark:text-[#60A5FA]">um</span>
               </span>
               <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:inline">
                 local-first
@@ -245,7 +245,7 @@ export default function Navbar() {
                     P/
                   </span>
                   <span className="font-bold text-sm text-[#0F172A] dark:text-white">
-                    ProofOS Menu
+                    Proofum Menu
                   </span>
                 </div>
               )}

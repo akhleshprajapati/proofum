@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ProofOS — Student Builder OS",
-    short_name: "ProofOS",
+    name: "Proofum — Student Builder Workspace",
+    short_name: "Proofum",
     description: "Zero-login student platform for live hackathons, anti-slop ATS resumes, repo defense drills, and campus tools.",
     start_url: "/",
     display: "standalone",

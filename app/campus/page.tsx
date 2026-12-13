@@ -69,10 +69,10 @@ export default function CampusSurvivalPage() {
   useEffect(() => {
     async function loadCampusData() {
       try {
-        const sRaw = localStorage.getItem("proofos_campus_attendance");
+        const sRaw = localStorage.getItem("proofum_campus_attendance");
         setSubjects(sRaw ? JSON.parse(sRaw) : DEFAULT_SUBJECTS);
 
-        const gRaw = localStorage.getItem("proofos_campus_gpa");
+        const gRaw = localStorage.getItem("proofum_campus_gpa");
         if (gRaw) {
           const parsed = JSON.parse(gRaw);
           setCourses(Array.isArray(parsed.courses) ? parsed.courses : DEFAULT_COURSES);
@@ -82,17 +82,17 @@ export default function CampusSurvivalPage() {
           setCourses(DEFAULT_COURSES);
         }
 
-        const eRaw = localStorage.getItem("proofos_campus_exams");
+        const eRaw = localStorage.getItem("proofum_campus_exams");
         if (eRaw) setExams(JSON.parse(eRaw));
 
-        const pRaw = localStorage.getItem("proofos_campus_perks");
+        const pRaw = localStorage.getItem("proofum_campus_perks");
         if (pRaw) setClaimedPerks(JSON.parse(pRaw));
 
         // Load tracked hackathons for collision detection
-        const savedHackMapRaw = localStorage.getItem("proofos_saved_hackathons");
+        const savedHackMapRaw = localStorage.getItem("proofum_saved_hackathons");
         if (savedHackMapRaw) {
           const map: Record<string, string> = JSON.parse(savedHackMapRaw);
-          const customRaw = localStorage.getItem("proofos_custom_hackathons");
+          const customRaw = localStorage.getItem("proofum_custom_hackathons");
           const customList: TrackedHackInfo[] = customRaw ? JSON.parse(customRaw) : [];
           const res = await fetch("/hackathons.json");
           const liveList: TrackedHackInfo[] = res.ok ? await res.json() : [];
@@ -108,7 +108,7 @@ export default function CampusSurvivalPage() {
 
   function saveSubjects(next: AttendanceSubject[]) {
     setSubjects(next);
-    localStorage.setItem("proofos_campus_attendance", JSON.stringify(next));
+    localStorage.setItem("proofum_campus_attendance", JSON.stringify(next));
   }
 
   function handleAddSubject(e: React.FormEvent) {
@@ -145,7 +145,7 @@ export default function CampusSurvivalPage() {
     setPrevCgpa(nextPrevCgpa);
     setPrevCredits(nextPrevCredits);
     localStorage.setItem(
-      "proofos_campus_gpa",
+      "proofum_campus_gpa",
       JSON.stringify({ courses: nextCourses, prevCgpa: nextPrevCgpa, prevCredits: nextPrevCredits })
     );
   }
@@ -172,7 +172,7 @@ export default function CampusSurvivalPage() {
       (a, b) => a.date.localeCompare(b.date)
     );
     setExams(next);
-    localStorage.setItem("proofos_campus_exams", JSON.stringify(next));
+    localStorage.setItem("proofum_campus_exams", JSON.stringify(next));
     setExamTitle("");
     setExamDate("");
   }
@@ -180,14 +180,14 @@ export default function CampusSurvivalPage() {
   function removeExam(id: string) {
     const next = exams.filter((e) => e.id !== id);
     setExams(next);
-    localStorage.setItem("proofos_campus_exams", JSON.stringify(next));
+    localStorage.setItem("proofum_campus_exams", JSON.stringify(next));
   }
 
   function togglePerkClaimed(id: string) {
     const next = { ...claimedPerks, [id]: !claimedPerks[id] };
     if (!next[id]) delete next[id];
     setClaimedPerks(next);
-    localStorage.setItem("proofos_campus_perks", JSON.stringify(next));
+    localStorage.setItem("proofum_campus_perks", JSON.stringify(next));
   }
 
   // Computed GPA

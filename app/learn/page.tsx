@@ -25,9 +25,9 @@ import { PREP_TRACKS, type PrepTrack } from "@/lib/prep-sheets";
 type LearnTab = "tips" | "sheets" | "quiz";
 type CreatorMode = "ai" | "manual";
 
-const PROGRESS_KEY = "proofos_prep_progress";
-const CUSTOM_TRACKS_KEY = "proofos_custom_prep_tracks";
-const HIDDEN_TRACKS_KEY = "proofos_hidden_prep_tracks";
+const PROGRESS_KEY = "proofum_prep_progress";
+const CUSTOM_TRACKS_KEY = "proofum_custom_prep_tracks";
+const HIDDEN_TRACKS_KEY = "proofum_hidden_prep_tracks";
 
 export default function PrepAndQuizPage() {
   const [activeTab, setActiveTab] = useState<LearnTab>("tips");

@@ -93,7 +93,7 @@ export default function ResumeStudioPage() {
 
   useEffect(() => {
     try {
-      const rawVault = localStorage.getItem("proofos_resume_vault");
+      const rawVault = localStorage.getItem("proofum_resume_vault");
       if (rawVault) {
         const parsed: SavedResumeVersion[] = JSON.parse(rawVault);
         setVault(parsed);
@@ -103,7 +103,7 @@ export default function ResumeStudioPage() {
           setVersionLabel(parsed[0].label);
         }
       } else {
-        const legacy = localStorage.getItem("proofos_latest_resume");
+        const legacy = localStorage.getItem("proofum_latest_resume");
         if (legacy) {
           const parsed: FixedResume = JSON.parse(legacy);
           setFixedResume(parsed);
@@ -112,7 +112,7 @@ export default function ResumeStudioPage() {
       }
 
       // Auto-load target if student clicked "Tailor Resume" from Hackathon Radar
-      const rawTarget = localStorage.getItem("proofos_tailor_target");
+      const rawTarget = localStorage.getItem("proofum_tailor_target");
       if (rawTarget) {
         const t: TailorTarget = JSON.parse(rawTarget);
         setTargetSource(t.source || "hackathon");
@@ -123,7 +123,7 @@ export default function ResumeStudioPage() {
         if (t.title) {
           setVersionLabel(`${t.title.slice(0, 26)} Resume`);
         }
-        localStorage.removeItem("proofos_tailor_target");
+        localStorage.removeItem("proofum_tailor_target");
       }
     } catch (err) {
       console.error("Failed to load local vault:", err);
@@ -265,8 +265,8 @@ export default function ResumeStudioPage() {
         : [entry, ...vault];
 
     setVault(nextVault);
-    localStorage.setItem("proofos_resume_vault", JSON.stringify(nextVault));
-    localStorage.setItem("proofos_latest_resume", JSON.stringify(fixedResume));
+    localStorage.setItem("proofum_resume_vault", JSON.stringify(nextVault));
+    localStorage.setItem("proofum_latest_resume", JSON.stringify(fixedResume));
     setSavedBanner(`Saved "${label}" to browser vault!`);
     setTimeout(() => setSavedBanner(""), 3000);
   }
@@ -276,17 +276,17 @@ export default function ResumeStudioPage() {
     setResumeText(resumeToPlainText(ver.resume));
     setVersionLabel(ver.label);
     setAfterScore(analyzeResumeLocally(resumeToPlainText(ver.resume)));
-    localStorage.setItem("proofos_latest_resume", JSON.stringify(ver.resume));
+    localStorage.setItem("proofum_latest_resume", JSON.stringify(ver.resume));
   }
 
   function handleDeleteVersion(id: string) {
     const nextVault = vault.filter((v) => v.id !== id);
     setVault(nextVault);
-    localStorage.setItem("proofos_resume_vault", JSON.stringify(nextVault));
+    localStorage.setItem("proofum_resume_vault", JSON.stringify(nextVault));
     if (nextVault.length > 0) {
-      localStorage.setItem("proofos_latest_resume", JSON.stringify(nextVault[0].resume));
+      localStorage.setItem("proofum_latest_resume", JSON.stringify(nextVault[0].resume));
     } else {
-      localStorage.removeItem("proofos_latest_resume");
+      localStorage.removeItem("proofum_latest_resume");
     }
   }
 

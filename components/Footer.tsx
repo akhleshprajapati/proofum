@@ -18,7 +18,7 @@ export default function Footer() {
                 P/
               </span>
               <span className="text-base font-bold tracking-tight text-white">
-                Proof<span className="text-[#93C5FD]">OS</span>
+                Proof<span className="text-[#93C5FD]">um</span>
               </span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed max-w-xs">
@@ -104,7 +104,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-400">
-          <p>&copy; 2026 ProofOS &bull; All rights reserved.</p>
+          <p>&copy; 2026 Proofum &bull; All rights reserved.</p>
           <p>Zero login &bull; Saved locally in your browser</p>
         </div>
       </div>

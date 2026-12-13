@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy & Policy — ProofOS",
+  title: "Privacy & Policy — Proofum",
   description:
     "Clear breakdown of what stays in your browser, what opt-in AI features process, cookieless analytics, and how to export or delete your data.",
 };
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           Privacy &amp; Policy
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-          ProofOS requires no account and does not store your personal workspace on a central database. Here is exactly what stays on your device, what is counted anonymously, and what is sent when you trigger an AI tool.
+          Proofum requires no account and does not store your personal workspace on a central database. Here is exactly what stays on your device, what is counted anonymously, and what is sent when you trigger an AI tool.
         </p>
       </section>
 
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
           </h2>
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          Your saved resumes, tracked hackathons, eligibility preferences, prep checklists, attendance records, GPA inputs, exam dates, and theme preference are stored locally inside your browser&apos;s <code className="text-[#1D4ED8] dark:text-[#60A5FA]">localStorage</code>. PDF and DOCX resume parsing also runs inside your browser without uploading raw files to a ProofOS server.
+          Your saved resumes, tracked hackathons, eligibility preferences, prep checklists, attendance records, GPA inputs, exam dates, and theme preference are stored locally inside your browser&apos;s <code className="text-[#1D4ED8] dark:text-[#60A5FA]">localStorage</code>. PDF and DOCX resume parsing also runs inside your browser without uploading raw files to a Proofum server.
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">
           Only public local or college hackathons that you explicitly submit through <strong>Add Local / College Hack</strong> are stored in our shared Supabase database so other students can discover them. You can export a JSON backup or wipe all local workspace data at any time from <strong>Menu (☰) → Settings</strong>.
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
           </h2>
         </div>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          ProofOS uses <strong>Vercel Web Analytics</strong> to count aggregate page views, popular tabs, referring websites, and broad country-level visits so we know which tools help students most. It runs completely without cookies, does not build personal profiles, and does not track you across other websites.
+          Proofum uses <strong>Vercel Web Analytics</strong> to count aggregate page views, popular tabs, referring websites, and broad country-level visits so we know which tools help students most. It runs completely without cookies, does not build personal profiles, and does not track you across other websites.
         </p>
       </section>
 
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
             Questions, Policy Concerns, or Takedowns
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            ProofOS is an independent student project by <strong>AKHLESH PRAJAPATI</strong> (All Rights Reserved).
+            Proofum is an independent student project by <strong>AKHLESH PRAJAPATI</strong> (All Rights Reserved).
           </p>
           <a
             href="mailto:akhleshprajapati050@gmail.com"

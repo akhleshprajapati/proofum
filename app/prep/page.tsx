@@ -103,10 +103,10 @@ interface GrillAttempt {
   date: string;
 }
 
-const PROGRESS_KEY = "proofos_prep_progress";
-const CUSTOM_TRACKS_KEY = "proofos_custom_prep_tracks";
-const HIDDEN_TRACKS_KEY = "proofos_hidden_prep_tracks";
-const GRILL_HISTORY_KEY = "proofos_grill_history";
+const PROGRESS_KEY = "proofum_prep_progress";
+const CUSTOM_TRACKS_KEY = "proofum_custom_prep_tracks";
+const HIDDEN_TRACKS_KEY = "proofum_hidden_prep_tracks";
+const GRILL_HISTORY_KEY = "proofum_grill_history";
 
 export default function PrepHubPage() {
   const [mainTab, setMainTab] = useState<MainTab>("repo");
@@ -339,7 +339,7 @@ export default function PrepHubPage() {
         .filter(Boolean)
         .join("\n\n"),
     };
-    localStorage.setItem("proofos_tailor_target", JSON.stringify(target));
+    localStorage.setItem("proofum_tailor_target", JSON.stringify(target));
     router.push("/resume");
   }
 

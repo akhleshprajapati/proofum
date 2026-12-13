@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "ProofOS — Student Builder OS: Hackathons, Anti-Slop Resumes, Repo Defense & Campus Survival";
+  "Proofum — Student Builder Workspace: Hackathons, Anti-Slop Resumes, Repo Defense & Campus Survival";
 export const size = {
   width: 1200,
   height: 630,
@@ -75,7 +75,7 @@ export default function OpenGraphImage() {
                 color: "#FFFFFF",
               }}
             >
-              ProofOS
+              Proofum
             </div>
           </div>
 
@@ -115,7 +115,7 @@ export default function OpenGraphImage() {
               color: "#FFFFFF",
             }}
           >
-            Student Builder OS
+            Student Builder Workspace
           </div>
           <div
             style={{
@@ -177,7 +177,7 @@ export default function OpenGraphImage() {
             }}
           >
             <div style={{ display: "flex", color: "#60A5FA", fontWeight: 700 }}>
-              proofos-xi.vercel.app
+              proofum.vercel.app
             </div>
             <div style={{ display: "flex" }}>
               No Accounts • No Cookies • Browser-Private Workspace

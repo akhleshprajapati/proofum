@@ -328,7 +328,7 @@ export async function POST(req: NextRequest) {
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  const systemPrompt = `You extract structured hackathon/student competition details for ProofOS Radar.
+  const systemPrompt = `You extract structured hackathon/student competition details for Proofum Radar.
 Today's date is ${today}.
 Return ONLY a valid JSON object (no markdown, no explanation) with these exact keys:
 {

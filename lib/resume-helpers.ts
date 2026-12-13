@@ -151,7 +151,7 @@ export function downloadScorecardPng(params: {
   // Header
   ctx.fillStyle = "#34d399";
   ctx.font = "bold 26px sans-serif";
-  ctx.fillText("PROOFOS // ANTI-SLOP RESUME SCORECARD", 76, 102);
+  ctx.fillText("PROOFUM // ANTI-SLOP RESUME SCORECARD", 76, 102);
 
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 46px sans-serif";
@@ -217,10 +217,10 @@ export function downloadScorecardPng(params: {
   // Footer
   ctx.fillStyle = "#71717a";
   ctx.font = "20px sans-serif";
-  ctx.fillText("Built locally with ProofOS • Zero Login • Zero Slop", 76, 550);
+  ctx.fillText("Built locally with Proofum • Zero Login • Zero Slop", 76, 550);
 
   const link = document.createElement("a");
-  link.download = "proofos-scorecard.png";
+  link.download = "proofum-scorecard.png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 }

@@ -13,9 +13,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About — ProofOS",
+  title: "About — Proofum",
   description:
-    "What ProofOS is, how each student module works, and independent project disclaimers.",
+    "What Proofum is, how each student module works, and independent project disclaimers.",
 };
 
 const MODULES = [
@@ -63,13 +63,13 @@ export default function AboutPage() {
       {/* Header */}
       <section className="rounded-3xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-7 sm:p-9 shadow-xs space-y-3">
         <p className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-[#60A5FA] font-semibold">
-          About ProofOS
+          About Proofum
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
           One focused workspace for student builders.
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-          ProofOS brings hackathon discovery, resume refinement, GitHub code defense, and semester planning into a fast, zero-login browser workspace. No accounts, no paywalls, and no unnecessary clutter.
+          Proofum brings hackathon discovery, resume refinement, GitHub code defense, and semester planning into a fast, zero-login browser workspace. No accounts, no paywalls, and no unnecessary clutter.
         </p>
       </section>
 
@@ -117,7 +117,7 @@ export default function AboutPage() {
             <strong>Verify AI output &amp; deadlines:</strong> AI feedback and scraped hackathon dates can occasionally be inaccurate. Always confirm official event portals and verify resume facts before submitting.
           </li>
           <li>
-            <strong>Independent project:</strong> ProofOS is built independently by <strong>Akhlesh Prajapati</strong> (All Rights Reserved) and is not affiliated with Devpost, Unstop, Devfolio, GitHub, or any university.
+            <strong>Independent project:</strong> Proofum is built independently by <strong>Akhlesh Prajapati</strong> (All Rights Reserved) and is not affiliated with Devpost, Unstop, Devfolio, GitHub, or any university.
           </li>
         </ul>
       </section>

@@ -36,7 +36,7 @@ export function parseGitHubUrl(url: string): { owner: string; repo: string } | n
 
 function githubHeaders() {
   return {
-    "User-Agent": "ProofOS-Repo-Explorer",
+    "User-Agent": "Proofum-Repo-Explorer",
     Accept: "application/vnd.github+json",
     ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
   };

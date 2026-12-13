@@ -70,7 +70,7 @@ export function downloadProofCardPng(data: ProofCardData): void {
   // Brand header
   ctx.fillStyle = "#93C5FD";
   ctx.font = "bold 20px monospace";
-  ctx.fillText("PROOFOS // CODE DEFENSE PROOF CARD", 88, 108);
+  ctx.fillText("PROOFUM // CODE DEFENSE PROOF CARD", 88, 108);
 
   const dateText = data.date || new Date().toLocaleDateString();
   ctx.fillStyle = "#94A3B8";
@@ -161,9 +161,9 @@ export function downloadProofCardPng(data: ProofCardData): void {
   // Footer
   ctx.fillStyle = "#64748B";
   ctx.font = "600 16px monospace";
-  ctx.fillText("100% Local-First • Zero Login • Verified via ProofOS Repo Griller", 88, 548);
+  ctx.fillText("100% Local-First • Zero Login • Verified via Proofum Repo Griller", 88, 548);
 
-  const safeName = data.repoLabel.replace(/[^a-z0-9-_]+/gi, "-").toLowerCase() || "proofos";
+  const safeName = data.repoLabel.replace(/[^a-z0-9-_]+/gi, "-").toLowerCase() || "proofum";
   const link = document.createElement("a");
   link.download = `proof-card-${safeName}.png`;
   link.href = canvas.toDataURL("image/png");

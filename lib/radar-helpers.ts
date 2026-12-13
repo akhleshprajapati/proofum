@@ -245,9 +245,9 @@ export function downloadHackathonIcs(ev: HackathonEvent) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//ProofOS//Hackathon Radar//EN",
+    "PRODID:-//Proofum//Hackathon Radar//EN",
     "BEGIN:VEVENT",
-    `UID:${safeUid}@proofos.local`,
+    `UID:${safeUid}@proofum.local`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${startDate}`,
     `DTEND;VALUE=DATE:${endDate}`,

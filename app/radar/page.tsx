@@ -154,14 +154,14 @@ export default function RadarPage() {
   function updateFitProfile(patch: Partial<StudentFitProfile>) {
     setFitProfile((prev) => {
       const next = { ...prev, ...patch };
-      localStorage.setItem("proofos_student_fit_profile", JSON.stringify(next));
+      localStorage.setItem("proofum_student_fit_profile", JSON.stringify(next));
       return next;
     });
   }
 
   function clearFitProfile() {
     setFitProfile(DEFAULT_FIT_PROFILE);
-    localStorage.removeItem("proofos_student_fit_profile");
+    localStorage.removeItem("proofum_student_fit_profile");
   }
 
   const router = useRouter();
@@ -214,21 +214,21 @@ export default function RadarPage() {
       setLoading(true);
       setFetchError("");
       try {
-        const storedProfile = localStorage.getItem("proofos_student_fit_profile");
+        const storedProfile = localStorage.getItem("proofum_student_fit_profile");
         if (storedProfile) {
           setFitProfile({ ...DEFAULT_FIT_PROFILE, ...JSON.parse(storedProfile) });
         }
 
-        const storedTracked = localStorage.getItem("proofos_saved_hackathons");
+        const storedTracked = localStorage.getItem("proofum_saved_hackathons");
         if (storedTracked) setTracked(JSON.parse(storedTracked));
 
-        const storedCustom = localStorage.getItem("proofos_custom_hackathons");
+        const storedCustom = localStorage.getItem("proofum_custom_hackathons");
         if (storedCustom) setCustomEvents(JSON.parse(storedCustom));
 
-        const storedWar = localStorage.getItem("proofos_warroom_notes");
+        const storedWar = localStorage.getItem("proofum_warroom_notes");
         if (storedWar) setWarRooms(JSON.parse(storedWar));
 
-        const storedResume = localStorage.getItem("proofos_latest_resume");
+        const storedResume = localStorage.getItem("proofum_latest_resume");
         if (storedResume) {
           const parsedResume: FixedResume = JSON.parse(storedResume);
           const tokens = extractSkillTokens(parsedResume);
@@ -299,7 +299,7 @@ export default function RadarPage() {
 
   function persistTracked(next: Record<string, TrackStatus>) {
     setTracked(next);
-    localStorage.setItem("proofos_saved_hackathons", JSON.stringify(next));
+    localStorage.setItem("proofum_saved_hackathons", JSON.stringify(next));
   }
 
   function toggleTrack(id: string) {
@@ -500,7 +500,7 @@ export default function RadarPage() {
   function handleDeleteCustom(id: string) {
     const nextCustom = customEvents.filter((ev) => ev.id !== id);
     setCustomEvents(nextCustom);
-    localStorage.setItem("proofos_custom_hackathons", JSON.stringify(nextCustom));
+    localStorage.setItem("proofum_custom_hackathons", JSON.stringify(nextCustom));
     if (tracked[id]) {
       const nextTracked = { ...tracked };
       delete nextTracked[id];
@@ -515,7 +515,7 @@ export default function RadarPage() {
     const updated: WarRoomNote = { ...current, ...patch };
     const nextMap = { ...warRooms, [activeWarEvent.id]: updated };
     setWarRooms(nextMap);
-    localStorage.setItem("proofos_warroom_notes", JSON.stringify(nextMap));
+    localStorage.setItem("proofum_warroom_notes", JSON.stringify(nextMap));
   }
 
   function toggleWarCheck(key: keyof WarRoomNote["checklist"]) {
@@ -534,7 +534,7 @@ export default function RadarPage() {
       skills: ev.skills,
       description: `${ev.description || ""} Platform: ${ev.platform}. Mode: ${ev.mode} (${ev.city}). Prize: ${ev.prize}. Eligible Degrees: ${(ev.degrees || ["All Degrees"]).join(", ")}.`,
     };
-    localStorage.setItem("proofos_tailor_target", JSON.stringify(target));
+    localStorage.setItem("proofum_tailor_target", JSON.stringify(target));
     router.push("/resume");
   }
 
@@ -1941,7 +1941,7 @@ export default function RadarPage() {
               className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white hover:bg-[#0F172A] disabled:opacity-60 transition cursor-pointer"
             >
               {submittingCustom && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
-              {submittingCustom ? "Publishing to Radar..." : "Confirm & Publish to ProofOS Radar"}
+              {submittingCustom ? "Publishing to Radar..." : "Confirm & Publish to Proofum Radar"}
             </button>
           </form>
         </div>
