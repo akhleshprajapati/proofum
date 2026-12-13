@@ -157,6 +157,7 @@ function extractPageContext(html: string): string {
 
 function parseJsonObject(raw: string): Record<string, unknown> | null {
   const cleaned = raw
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/i, "")
     .trim();
@@ -298,14 +299,15 @@ Strict accuracy rules:
         },
         body: JSON.stringify({
           model,
+          chat_template_kwargs: { enable_thinking: false },
           temperature: 0.1,
-          max_tokens: 700,
+          max_tokens: 1200,
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: combinedSource.slice(0, 12000) },
           ],
         }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(25000),
       });
 
       if (!aiRes.ok) {
