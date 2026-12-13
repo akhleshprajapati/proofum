@@ -380,7 +380,7 @@ export default function Navbar() {
                         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-slate-700 transition cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        <span>Export Workspace Backup (JSON)</span>
+                        <span>Download My Data (JSON)</span>
                       </button>
                       <button
                         type="button"
