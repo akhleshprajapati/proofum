@@ -47,6 +47,8 @@ const MOBILE_DOCK_ITEMS = [
   { href: "/radar", label: "Radar", icon: Radar },
   { href: "/resume", label: "Resume", icon: FileCheck2 },
   { href: "/prep", label: "Repo", icon: Terminal },
+  { href: "/learn", label: "Prep & Quiz", icon: BookOpen },
+  { href: "/campus", label: "Campus", icon: GraduationCap },
 ];
 
 function applyTheme(choice: ThemeChoice) {
@@ -431,9 +433,9 @@ export default function Navbar() {
       {/* Mobile Glass Capsule Floating Bottom Dock */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md rounded-full glass-dock border border-[#BFDBFE]/90 dark:border-slate-700/90 p-1.5 print:hidden"
+        className="lg:hidden fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md rounded-full glass-dock border border-[#BFDBFE]/90 dark:border-slate-700/90 p-1.5 print:hidden overflow-hidden"
       >
-        <div className="grid grid-cols-5 gap-1">
+        <div className="flex items-center gap-1 overflow-x-auto scroll-smooth snap-x touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = pathname === item.href;
@@ -441,7 +443,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-[10px] font-semibold transition-all duration-200 ${
+                className={`shrink-0 snap-start min-w-[68px] px-3 py-1.5 flex flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap transition-all duration-200 ${
                   isActive
                     ? "bg-[#1D4ED8] text-white shadow-sm"
                     : "text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white"
@@ -452,21 +454,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <button
-            type="button"
-            onClick={() => {
-              setDrawerView("menu");
-              setMenuOpen(true);
-            }}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-[10px] font-semibold transition-all duration-200 cursor-pointer ${
-              menuOpen || ["/learn", "/campus", "/teammates"].includes(pathname)
-                ? "bg-[#1D4ED8] text-white shadow-sm"
-                : "text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white"
-            }`}
-          >
-            <Menu className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>More</span>
-          </button>
         </div>
       </nav>
     </>
