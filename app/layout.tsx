@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default function RootLayout({
         <Navbar />
         <div className="flex-1 pb-24 md:pb-0">{children}</div>
         <Footer />
+              <Analytics />
       </body>
     </html>
   );
