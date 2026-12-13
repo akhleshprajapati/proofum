@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { HomeBackupButton } from "@/components/LocalPrivacyNotice";
 import {
   Radar,
   FileCheck2,
@@ -132,6 +134,12 @@ const DASHBOARD_PREVIEW_TILES = [
   },
 ];
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function HomePage() {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -185,6 +193,10 @@ export default function HomePage() {
             &bull;
           </span>
           <span>No account required</span>
+        </div>
+
+        <div className="mt-5">
+          <HomeBackupButton />
         </div>
 
         <a

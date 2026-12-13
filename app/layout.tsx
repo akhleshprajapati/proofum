@@ -1,9 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StorageStatusBanner from "@/components/StorageStatusBanner";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -25,8 +27,13 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: {
-    canonical: "/",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
   },
   verification: {
     google: "XWmcnV7VHbxTbc2acXkxP7ail_UFZ-fvGQJilgDELtk",
@@ -59,6 +66,13 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="bg-[#F8FAFF] dark:bg-[#090F1D] text-[#0F172A] dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-[#DBEAFE] selection:text-[#0F172A] dark:selection:bg-[#1D4ED8]/40 dark:selection:text-white print:bg-white print:text-black transition-colors duration-200">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#1D4ED8] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+
         {/* Global Subtle Grid + Nordic Ambient Top Glow */}
         <div
           aria-hidden="true"
@@ -69,9 +83,11 @@ export default function RootLayout({
         </div>
 
         <Navbar />
-        <div className="flex-1 pb-24 md:pb-0">{children}</div>
+        <StorageStatusBanner />
+        <div id="main-content" tabIndex={-1} className="flex-1 pb-24 md:pb-0 focus:outline-none">{children}</div>
         <Footer />
               <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

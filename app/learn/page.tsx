@@ -1,5 +1,7 @@
 "use client";
 
+import { safeStorage } from "@/lib/safe-storage";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -48,11 +50,11 @@ export default function PrepAndQuizPage() {
 
   useEffect(() => {
     try {
-      const p = localStorage.getItem(PROGRESS_KEY);
+      const p = safeStorage.getItem(PROGRESS_KEY);
       if (p) setProgress(JSON.parse(p));
-      const c = localStorage.getItem(CUSTOM_TRACKS_KEY);
+      const c = safeStorage.getItem(CUSTOM_TRACKS_KEY);
       if (c) setCustomTracks(JSON.parse(c));
-      const h = localStorage.getItem(HIDDEN_TRACKS_KEY);
+      const h = safeStorage.getItem(HIDDEN_TRACKS_KEY);
       if (h) setHiddenTrackIds(JSON.parse(h));
     } catch {
       // Ignore malformed localStorage
@@ -77,7 +79,7 @@ export default function PrepAndQuizPage() {
   function toggleItem(itemId: string) {
     const next = { ...progress, [itemId]: !progress[itemId] };
     setProgress(next);
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
+    safeStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
   }
 
   function resetTrackProgress(track: PrepTrack) {
@@ -86,7 +88,7 @@ export default function PrepAndQuizPage() {
       delete next[item.id];
     });
     setProgress(next);
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
+    safeStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
   }
 
   function toggleHiddenTrack(trackId: string) {
@@ -94,13 +96,13 @@ export default function PrepAndQuizPage() {
       ? hiddenTrackIds.filter((id) => id !== trackId)
       : [...hiddenTrackIds, trackId];
     setHiddenTrackIds(next);
-    localStorage.setItem(HIDDEN_TRACKS_KEY, JSON.stringify(next));
+    safeStorage.setItem(HIDDEN_TRACKS_KEY, JSON.stringify(next));
   }
 
   function deleteCustomTrack(trackId: string) {
     const next = customTracks.filter((t) => t.id !== trackId);
     setCustomTracks(next);
-    localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
+    safeStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
   }
 
   async function handleGenerateAiSheet(e: React.FormEvent) {
@@ -125,7 +127,7 @@ export default function PrepAndQuizPage() {
 
       const next = [data.track as PrepTrack, ...customTracks];
       setCustomTracks(next);
-      localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
+      safeStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
       setAiTopic("");
       setShowCreator(false);
     } catch (err) {
@@ -164,7 +166,7 @@ export default function PrepAndQuizPage() {
 
     const next = [newTrack, ...customTracks];
     setCustomTracks(next);
-    localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
+    safeStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
     setManualTitle("");
     setManualSubtitle("");
     setManualLines("");

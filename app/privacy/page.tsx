@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "Privacy & Policy — Proofum",
   description:
     "Clear breakdown of what stays in your browser, what opt-in AI features process, cookieless analytics, and how to export or delete your data.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 const AI_ROUTES = [

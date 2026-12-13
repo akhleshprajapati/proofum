@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "About — Proofum",
   description:
     "What Proofum is, how each student module works, and independent project disclaimers.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const MODULES = [

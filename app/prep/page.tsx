@@ -1,5 +1,7 @@
 "use client";
 
+import { safeStorage } from "@/lib/safe-storage";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -164,13 +166,13 @@ export default function PrepHubPage() {
   // Load local storage state
   useEffect(() => {
     try {
-      const p = localStorage.getItem(PROGRESS_KEY);
+      const p = safeStorage.getItem(PROGRESS_KEY);
       if (p) setProgress(JSON.parse(p));
-      const c = localStorage.getItem(CUSTOM_TRACKS_KEY);
+      const c = safeStorage.getItem(CUSTOM_TRACKS_KEY);
       if (c) setCustomTracks(JSON.parse(c));
-      const h = localStorage.getItem(HIDDEN_TRACKS_KEY);
+      const h = safeStorage.getItem(HIDDEN_TRACKS_KEY);
       if (h) setHiddenTrackIds(JSON.parse(h));
-      const g = localStorage.getItem(GRILL_HISTORY_KEY);
+      const g = safeStorage.getItem(GRILL_HISTORY_KEY);
       if (g) setHistory(JSON.parse(g));
     } catch {
       // Ignore malformed local storage
@@ -206,7 +208,7 @@ export default function PrepHubPage() {
 
   function saveProgress(next: Record<string, boolean>) {
     setProgress(next);
-    localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
+    safeStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
   }
 
   function toggleItem(itemId: string) {
@@ -218,13 +220,13 @@ export default function PrepHubPage() {
       ? hiddenTrackIds.filter((id) => id !== trackId)
       : [...hiddenTrackIds, trackId];
     setHiddenTrackIds(next);
-    localStorage.setItem(HIDDEN_TRACKS_KEY, JSON.stringify(next));
+    safeStorage.setItem(HIDDEN_TRACKS_KEY, JSON.stringify(next));
   }
 
   function deleteCustomTrack(trackId: string) {
     const next = customTracks.filter((t) => t.id !== trackId);
     setCustomTracks(next);
-    localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
+    safeStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
   }
 
   async function handleExploreRepo() {
@@ -339,7 +341,7 @@ export default function PrepHubPage() {
         .filter(Boolean)
         .join("\n\n"),
     };
-    localStorage.setItem("proofum_tailor_target", JSON.stringify(target));
+    safeStorage.setItem("proofum_tailor_target", JSON.stringify(target));
     router.push("/resume");
   }
 
@@ -521,7 +523,7 @@ export default function PrepHubPage() {
 
         const nextHistory = [attempt, ...history.filter((h) => h.id !== attempt.id)].slice(0, 8);
         setHistory(nextHistory);
-        localStorage.setItem(GRILL_HISTORY_KEY, JSON.stringify(nextHistory));
+        safeStorage.setItem(GRILL_HISTORY_KEY, JSON.stringify(nextHistory));
       }
     } catch (err) {
       setRepoError(err instanceof Error ? err.message : "Failed to grade answer.");
@@ -549,7 +551,7 @@ export default function PrepHubPage() {
 
       const next = [data.track as PrepTrack, ...customTracks];
       setCustomTracks(next);
-      localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
+      safeStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
       setAiTopic("");
       setShowCreator(false);
     } catch (err) {
@@ -587,7 +589,7 @@ export default function PrepHubPage() {
 
     const next = [newTrack, ...customTracks];
     setCustomTracks(next);
-    localStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
+    safeStorage.setItem(CUSTOM_TRACKS_KEY, JSON.stringify(next));
     setManualTitle("");
     setManualSubtitle("");
     setManualLines("");

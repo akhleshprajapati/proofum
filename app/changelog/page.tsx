@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, History } from "lucide-react";
 
@@ -48,6 +49,15 @@ const RELEASES = [
     ],
   },
 ];
+
+export const metadata: Metadata = {
+  title: "Changelog — Proofum",
+  description:
+    "Product updates, security hardening milestones, and new student tools shipped in Proofum.",
+  alternates: {
+    canonical: "/changelog",
+  },
+};
 
 export default function ChangelogPage() {
   return (

@@ -1,3 +1,4 @@
+import { safeStorage } from "@/lib/safe-storage";
 export interface AttendanceSubject {
   id: string;
   name: string;
@@ -166,10 +167,10 @@ export function calculateAttendanceStats(attended: number, total: number, target
 
 export function exportWorkspaceBackup() {
   const backup: Record<string, string> = {};
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
+  for (let i = 0; i < safeStorage.length; i++) {
+    const key = safeStorage.key(i);
     if (key && key.startsWith("proofum_")) {
-      const val = localStorage.getItem(key);
+      const val = safeStorage.getItem(key);
       if (val !== null) backup[key] = val;
     }
   }
@@ -242,7 +243,7 @@ export async function importWorkspaceBackup(file: File): Promise<number> {
   }
 
   for (const [key, val] of validEntries) {
-    localStorage.setItem(key, val);
+    safeStorage.setItem(key, val);
   }
   return validEntries.length;
 }

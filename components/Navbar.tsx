@@ -1,5 +1,7 @@
 "use client";
 
+import { safeStorage } from "@/lib/safe-storage";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -63,7 +65,7 @@ export default function Navbar() {
 
   useEffect(() => {
     try {
-      const saved = (localStorage.getItem("proofum_theme") as ThemeChoice | null) || "light";
+      const saved = (safeStorage.getItem("proofum_theme") as ThemeChoice | null) || "light";
       setTheme(saved);
       applyTheme(saved);
     } catch {
@@ -99,7 +101,7 @@ export default function Navbar() {
   function handleThemeChange(choice: ThemeChoice) {
     setTheme(choice);
     try {
-      localStorage.setItem("proofum_theme", choice);
+      safeStorage.setItem("proofum_theme", choice);
     } catch {
       // Ignore storage write errors
     }
@@ -113,13 +115,13 @@ export default function Navbar() {
     if (!ok) return;
 
     const keysToDelete: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
+    for (let i = 0; i < safeStorage.length; i++) {
+      const key = safeStorage.key(i);
       if (key && key.startsWith("proofum_") && key !== "proofum_theme") {
         keysToDelete.push(key);
       }
     }
-    keysToDelete.forEach((k) => localStorage.removeItem(k));
+    keysToDelete.forEach((k) => safeStorage.removeItem(k));
     window.location.reload();
   }
 

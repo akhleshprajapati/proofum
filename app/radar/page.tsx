@@ -1,5 +1,7 @@
 "use client";
 
+import { safeStorage } from "@/lib/safe-storage";
+
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -148,20 +150,29 @@ export default function RadarPage() {
   const [includeUnclear, setIncludeUnclear] = useState(true);
   const [showFitPanel, setShowFitPanel] = useState(false);
   const [showFilterDrawer, setShowFilterDrawer] = useState(false);
+
+  useEffect(() => {
+    if (!showFilterDrawer) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowFilterDrawer(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showFilterDrawer]);
   const [fitProfile, setFitProfile] = useState<StudentFitProfile>(DEFAULT_FIT_PROFILE);
   const [activeRadarTab, setActiveRadarTab] = useState<RadarTab>("hackathons");
 
   function updateFitProfile(patch: Partial<StudentFitProfile>) {
     setFitProfile((prev) => {
       const next = { ...prev, ...patch };
-      localStorage.setItem("proofum_student_fit_profile", JSON.stringify(next));
+      safeStorage.setItem("proofum_student_fit_profile", JSON.stringify(next));
       return next;
     });
   }
 
   function clearFitProfile() {
     setFitProfile(DEFAULT_FIT_PROFILE);
-    localStorage.removeItem("proofum_student_fit_profile");
+    safeStorage.removeItem("proofum_student_fit_profile");
   }
 
   const router = useRouter();
@@ -214,21 +225,21 @@ export default function RadarPage() {
       setLoading(true);
       setFetchError("");
       try {
-        const storedProfile = localStorage.getItem("proofum_student_fit_profile");
+        const storedProfile = safeStorage.getItem("proofum_student_fit_profile");
         if (storedProfile) {
           setFitProfile({ ...DEFAULT_FIT_PROFILE, ...JSON.parse(storedProfile) });
         }
 
-        const storedTracked = localStorage.getItem("proofum_saved_hackathons");
+        const storedTracked = safeStorage.getItem("proofum_saved_hackathons");
         if (storedTracked) setTracked(JSON.parse(storedTracked));
 
-        const storedCustom = localStorage.getItem("proofum_custom_hackathons");
+        const storedCustom = safeStorage.getItem("proofum_custom_hackathons");
         if (storedCustom) setCustomEvents(JSON.parse(storedCustom));
 
-        const storedWar = localStorage.getItem("proofum_warroom_notes");
+        const storedWar = safeStorage.getItem("proofum_warroom_notes");
         if (storedWar) setWarRooms(JSON.parse(storedWar));
 
-        const storedResume = localStorage.getItem("proofum_latest_resume");
+        const storedResume = safeStorage.getItem("proofum_latest_resume");
         if (storedResume) {
           const parsedResume: FixedResume = JSON.parse(storedResume);
           const tokens = extractSkillTokens(parsedResume);
@@ -299,7 +310,7 @@ export default function RadarPage() {
 
   function persistTracked(next: Record<string, TrackStatus>) {
     setTracked(next);
-    localStorage.setItem("proofum_saved_hackathons", JSON.stringify(next));
+    safeStorage.setItem("proofum_saved_hackathons", JSON.stringify(next));
   }
 
   function toggleTrack(id: string) {
@@ -500,7 +511,7 @@ export default function RadarPage() {
   function handleDeleteCustom(id: string) {
     const nextCustom = customEvents.filter((ev) => ev.id !== id);
     setCustomEvents(nextCustom);
-    localStorage.setItem("proofum_custom_hackathons", JSON.stringify(nextCustom));
+    safeStorage.setItem("proofum_custom_hackathons", JSON.stringify(nextCustom));
     if (tracked[id]) {
       const nextTracked = { ...tracked };
       delete nextTracked[id];
@@ -515,7 +526,7 @@ export default function RadarPage() {
     const updated: WarRoomNote = { ...current, ...patch };
     const nextMap = { ...warRooms, [activeWarEvent.id]: updated };
     setWarRooms(nextMap);
-    localStorage.setItem("proofum_warroom_notes", JSON.stringify(nextMap));
+    safeStorage.setItem("proofum_warroom_notes", JSON.stringify(nextMap));
   }
 
   function toggleWarCheck(key: keyof WarRoomNote["checklist"]) {
@@ -534,7 +545,7 @@ export default function RadarPage() {
       skills: ev.skills,
       description: `${ev.description || ""} Platform: ${ev.platform}. Mode: ${ev.mode} (${ev.city}). Prize: ${ev.prize}. Eligible Degrees: ${(ev.degrees || ["All Degrees"]).join(", ")}.`,
     };
-    localStorage.setItem("proofum_tailor_target", JSON.stringify(target));
+    safeStorage.setItem("proofum_tailor_target", JSON.stringify(target));
     router.push("/resume");
   }
 
@@ -1011,6 +1022,7 @@ export default function RadarPage() {
       {showFilterDrawer && (
         <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Filter hackathons">
           <div
+            aria-hidden="true"
             className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
             onClick={() => setShowFilterDrawer(false)}
           />
