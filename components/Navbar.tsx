@@ -443,11 +443,12 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`shrink-0 snap-start min-w-[68px] px-3 py-1.5 flex flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap transition-all duration-200 ${
-                  isActive
+                className={
+                  "shrink-0 snap-start min-w-[68px] px-3 py-1.5 flex flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap transition-all duration-200 " +
+                  (isActive
                     ? "bg-[#1D4ED8] text-white shadow-sm"
-                    : "text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white"
-                }`}
+                    : "text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-white")
+                }
               >
                 <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
