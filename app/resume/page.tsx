@@ -468,13 +468,13 @@ export default function ResumeStudioPage() {
       <main className="max-w-5xl mx-auto px-4 py-10 print:p-0 print:max-w-none animate-fade-up">
         <div className="print:hidden">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-medium mb-4">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/60 text-violet-700 dark:text-violet-300 text-xs font-medium mb-4">
+              <ShieldCheck className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
               Zero Database • Multi-Version Vault • Hackathon &amp; JD Tailoring
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
               Roast the slop.{" "}
-              <span className="bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-violet-600 to-purple-500 dark:from-violet-400 dark:to-purple-400 bg-clip-text text-transparent">
                 Tailor real proof.
               </span>
             </h1>

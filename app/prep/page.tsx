@@ -608,12 +608,12 @@ export default function PrepHubPage() {
       {/* Header + Primary Tab Switch */}
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#BFDBFE] text-[#1D4ED8] text-xs font-semibold shadow-2xs">
-            <Terminal className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/60 text-orange-700 dark:text-orange-300 text-xs font-semibold shadow-2xs">
+            <Terminal className="w-3.5 h-3.5 text-orange-600 dark:text-orange-400" />
             Repo Explorer &amp; Defense Griller
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-            GitHub <span className="text-[#1D4ED8]">Repo Studio</span>
+            GitHub <span className="text-orange-600 dark:text-orange-400">Repo Studio</span>
           </h1>
           <p className="text-sm text-slate-600 max-w-2xl">
             Understand any public GitHub repo in seconds, drill into individual files, rehearse
