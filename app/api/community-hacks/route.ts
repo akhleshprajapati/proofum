@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { HackathonEvent } from "@/lib/radar-helpers";
 
-
 interface CommunityHackRow {
   id: string;
   title: string;
@@ -13,8 +12,21 @@ interface CommunityHackRow {
   skills: string[] | null;
   url: string;
   tags: string[] | null;
+  degrees?: string[] | null;
+  years?: string[] | null;
+  team_size?: string | null;
+  description?: string | null;
   created_at?: string;
 }
+
+const ALLOWED_TAGS = new Set([
+  "free_entry",
+  "resume_required",
+  "no_ppt",
+  "ppi_hiring",
+  "beginner",
+  "travel_covered",
+]);
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const MAX_POSTS_PER_WINDOW = 6;
@@ -28,12 +40,14 @@ function getSupabaseConfig() {
   return { baseUrl, key };
 }
 
-function buildSupabaseHeaders(key: string, extra?: Record<string, string>): Record<string, string> {
+function buildSupabaseHeaders(
+  key: string,
+  extra?: Record<string, string>
+): Record<string, string> {
   const headers: Record<string, string> = {
     apikey: key,
     ...extra,
   };
-  // Legacy JWT service_role keys require Bearer auth; new sb_secret_ keys authenticate via apikey.
   if (key.startsWith("eyJ")) {
     headers.Authorization = `Bearer ${key}`;
   }
@@ -48,7 +62,9 @@ function getClientIp(req: NextRequest): string {
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
-  const recent = (postTracker.get(ip) || []).filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+  const recent = (postTracker.get(ip) || []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
+  );
   if (recent.length >= MAX_POSTS_PER_WINDOW) {
     postTracker.set(ip, recent);
     return true;
@@ -67,7 +83,9 @@ function normalizeHttpUrl(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const trimmed = raw.trim();
   if (!trimmed) return null;
-  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  const candidate = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
   try {
     const parsed = new URL(candidate);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null;
@@ -78,14 +96,28 @@ function normalizeHttpUrl(raw: unknown): string | null {
   }
 }
 
-function normalizeSkills(raw: unknown): string[] {
+function normalizeStringList(
+  raw: unknown,
+  fallback: string[],
+  maxItems = 10,
+  maxLen = 40
+): string[] {
   const list = Array.isArray(raw)
-    ? raw.map((s) => cleanText(s, 30))
+    ? raw.map((s) => cleanText(s, maxLen))
     : typeof raw === "string"
-    ? raw.split(",").map((s) => cleanText(s, 30))
+    ? raw.split(",").map((s) => cleanText(s, maxLen))
     : [];
-  const cleaned = Array.from(new Set(list.filter(Boolean))).slice(0, 10);
-  return cleaned.length ? cleaned : ["Open Innovation"];
+  const cleaned = Array.from(new Set(list.filter(Boolean))).slice(0, maxItems);
+  return cleaned.length ? cleaned : fallback;
+}
+
+function normalizeTags(raw: unknown, resumeRequired: boolean): string[] {
+  const incoming = Array.isArray(raw)
+    ? raw.map((t) => cleanText(t, 30)).filter((t) => ALLOWED_TAGS.has(t))
+    : ["free_entry"];
+  const set = new Set(incoming);
+  if (resumeRequired) set.add("resume_required");
+  return Array.from(set);
 }
 
 function toHackathonEvent(row: CommunityHackRow): HackathonEvent {
@@ -93,10 +125,23 @@ function toHackathonEvent(row: CommunityHackRow): HackathonEvent {
     row.mode === "offline" || row.mode === "hybrid" || row.mode === "online"
       ? row.mode
       : "offline";
-  const tags = Array.isArray(row.tags) && row.tags.length > 0 ? row.tags : ["free_entry"];
+  const tags = Array.isArray(row.tags) ? row.tags : [];
   const skills =
-    Array.isArray(row.skills) && row.skills.length > 0 ? row.skills : ["Open Innovation"];
+    Array.isArray(row.skills) && row.skills.length > 0
+      ? row.skills
+      : ["Open Innovation"];
+  const degrees =
+    Array.isArray(row.degrees) && row.degrees.length > 0
+      ? row.degrees
+      : ["All Degrees"];
+  const years =
+    Array.isArray(row.years) && row.years.length > 0
+      ? row.years
+      : ["All Years"];
   const city = row.city || (mode === "online" ? "Online / Remote" : "India");
+  const description =
+    row.description?.trim() ||
+    `Community-submitted ${mode} hackathon (${city}). Verify rules on the official link.`;
 
   return {
     id: `community-${row.id}`,
@@ -109,13 +154,13 @@ function toHackathonEvent(row: CommunityHackRow): HackathonEvent {
     deadline: row.deadline,
     deadlineConfirmed: true,
     prize: row.prize || "Prizes & Certificates",
-    degrees: ["All Degrees"],
-    years: ["All Years"],
-    teamSize: "1-4 Members",
+    degrees,
+    years,
+    teamSize: row.team_size?.trim() || "1-4 Members",
     requiresResume: tags.includes("resume_required"),
     tags,
     skills,
-    description: `Community-submitted ${mode} hackathon (${city}). Verify rules on the official link.`,
+    description,
     isCustom: false,
   };
 }
@@ -127,8 +172,10 @@ export async function GET() {
   }
 
   try {
-    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    const endpoint = `${cfg.baseUrl}/rest/v1/community_hackathons?select=id,title,organizer,city,mode,deadline,prize,skills,url,tags,created_at&deadline=gte.${cutoff}&order=created_at.desc&limit=100`;
+    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    const endpoint = `${cfg.baseUrl}/rest/v1/community_hackathons?select=id,title,organizer,city,mode,deadline,prize,skills,url,tags,degrees,years,team_size,description,created_at&deadline=gte.${cutoff}&order=created_at.desc&limit=100`;
     const res = await fetch(endpoint, {
       headers: buildSupabaseHeaders(cfg.key),
       cache: "no-store",
@@ -138,7 +185,11 @@ export async function GET() {
       const errText = await res.text().catch(() => "");
       console.error("Supabase GET failed:", res.status, errText);
       return NextResponse.json(
-        { events: [], sharedEnabled: true, error: "Could not load community hackathons." },
+        {
+          events: [],
+          sharedEnabled: true,
+          error: "Could not load community hackathons.",
+        },
         { status: 502 }
       );
     }
@@ -149,7 +200,11 @@ export async function GET() {
   } catch (err) {
     console.error("Community GET error:", err);
     return NextResponse.json(
-      { events: [], sharedEnabled: true, error: "Network error loading community hackathons." },
+      {
+        events: [],
+        sharedEnabled: true,
+        error: "Network error loading community hackathons.",
+      },
       { status: 500 }
     );
   }
@@ -159,7 +214,10 @@ export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: "Too many submissions in a short time. Please wait a few minutes and try again." },
+      {
+        error:
+          "Too many submissions in a short time. Please wait a few minutes and try again.",
+      },
       { status: 429 }
     );
   }
@@ -176,21 +234,26 @@ export async function POST(req: NextRequest) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
   }
 
   const title = cleanText(body.title, 120);
   const organizer = cleanText(body.organizer, 80) || "Student Submitted";
   const modeRaw = cleanText(body.mode, 20).toLowerCase();
   const city =
-    modeRaw === "online"
-      ? "Online / Remote"
-      : cleanText(body.city, 80);
+    modeRaw === "online" ? "Online / Remote" : cleanText(body.city, 80);
   const deadline = cleanText(body.deadline, 20);
   const prize = cleanText(body.prize, 100) || "Prizes & Certificates";
-  const skills = normalizeSkills(body.skills);
+  const teamSize = cleanText(body.teamSize, 40) || "1-4 Members";
+  const description = cleanText(body.description, 320);
+  const skills = normalizeStringList(body.skills, ["Open Innovation"], 10, 30);
+  const degrees = normalizeStringList(body.degrees, ["All Degrees"], 6, 30);
+  const years = normalizeStringList(body.years, ["All Years"], 6, 30);
   const url = normalizeHttpUrl(body.url);
-  const resumeRequired = Boolean(body.resumeRequired);
+  const tags = normalizeTags(body.tags, Boolean(body.resumeRequired));
 
   if (title.length < 3) {
     return NextResponse.json(
@@ -218,13 +281,13 @@ export async function POST(req: NextRequest) {
   }
   if (!url) {
     return NextResponse.json(
-      { error: "Enter a valid official registration or event link (e.g., https://...)." },
+      {
+        error:
+          "Enter a valid official registration or event link (e.g., https://...).",
+      },
       { status: 400 }
     );
   }
-
-  const tags = ["free_entry"];
-  if (resumeRequired) tags.push("resume_required");
 
   try {
     const endpoint = `${cfg.baseUrl}/rest/v1/community_hackathons`;
@@ -244,6 +307,10 @@ export async function POST(req: NextRequest) {
         skills,
         url,
         tags,
+        degrees,
+        years,
+        team_size: teamSize,
+        description,
       }),
     });
 

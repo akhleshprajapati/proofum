@@ -196,8 +196,12 @@ export default function RadarPage() {
   const [cPrize, setCPrize] = useState("₹25,000 + Certificates");
   const [cSkills, setCSkills] = useState("Python, React, AI");
   const [cUrl, setCUrl] = useState("");
-  const [cResumeReq, setCResumeReq] = useState(false);
   const [cOrganizer, setCOrganizer] = useState("");
+  const [cTeamSize, setCTeamSize] = useState("1-4 Members");
+  const [cDescription, setCDescription] = useState("");
+  const [cDegrees, setCDegrees] = useState<string[]>(["All Degrees"]);
+  const [cYears, setCYears] = useState<string[]>(["All Years"]);
+  const [cTags, setCTags] = useState<string[]>(["free_entry"]);
   const [submittingCustom, setSubmittingCustom] = useState(false);
   const [customError, setCustomError] = useState("");
 
@@ -312,6 +316,34 @@ export default function RadarPage() {
     );
   }
 
+  function toggleCustomDegree(deg: string) {
+    setCDegrees((prev) => {
+      if (deg === "All Degrees") return ["All Degrees"];
+      const withoutAll = prev.filter((d) => d !== "All Degrees");
+      const next = withoutAll.includes(deg)
+        ? withoutAll.filter((d) => d !== deg)
+        : [...withoutAll, deg];
+      return next.length ? next : ["All Degrees"];
+    });
+  }
+
+  function toggleCustomYear(yr: string) {
+    setCYears((prev) => {
+      if (yr === "All Years") return ["All Years"];
+      const withoutAll = prev.filter((y) => y !== "All Years");
+      const next = withoutAll.includes(yr)
+        ? withoutAll.filter((y) => y !== yr)
+        : [...withoutAll, yr];
+      return next.length ? next : ["All Years"];
+    });
+  }
+
+  function toggleCustomTag(tag: string) {
+    setCTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  }
+
   // Phase 4: Publish Community College/Local Hackathon via Supabase API
   async function handleAddCustom(e: React.FormEvent) {
     e.preventDefault();
@@ -334,9 +366,13 @@ export default function RadarPage() {
           mode: cMode,
           deadline: cDeadline,
           prize: cPrize.trim() || "Prizes & Certificates",
+          teamSize: cTeamSize.trim() || "1-4 Members",
+          description: cDescription.trim(),
           skills: cSkills,
+          degrees: cDegrees,
+          years: cYears,
+          tags: cTags,
           url: cUrl.trim(),
-          resumeRequired: cResumeReq,
         }),
       });
 
@@ -351,8 +387,12 @@ export default function RadarPage() {
 
       setCTitle("");
       setCOrganizer("");
+      setCTeamSize("1-4 Members");
+      setCDescription("");
+      setCDegrees(["All Degrees"]);
+      setCYears(["All Years"]);
+      setCTags(["free_entry"]);
       setCUrl("");
-      setCResumeReq(false);
       setShowCustomModal(false);
     } catch (err) {
       setCustomError(err instanceof Error ? err.message : "Failed to publish hackathon.");
@@ -1527,7 +1567,7 @@ export default function RadarPage() {
         <div className="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleAddCustom}
-            className="w-full max-w-md bg-[#F8FAFF] dark:bg-[#0F172A] border border-[#DBEAFE] dark:border-slate-700 rounded-2xl p-6 space-y-3.5 shadow-2xl"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#F8FAFF] dark:bg-[#0F172A] border border-[#DBEAFE] dark:border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -1557,81 +1597,199 @@ export default function RadarPage() {
               </div>
             )}
 
-            <input
-              required
-              value={cTitle}
-              onChange={(e) => setCTitle(e.target.value)}
-              placeholder="Hackathon Name (e.g., Campus AI Sprint)"
-              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
-            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>Hackathon / Competition Name *</span>
+                <input
+                  required
+                  value={cTitle}
+                  onChange={(e) => setCTitle(e.target.value)}
+                  placeholder="e.g., AI Symposium 2027"
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
+                />
+              </label>
 
-            <input
-              value={cOrganizer}
-              onChange={(e) => setCOrganizer(e.target.value)}
-              placeholder="College or Organizer Name (e.g., Azim Premji University)"
-              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
-            />
-
-            <div className="grid grid-cols-2 gap-3">
-              <select
-                value={cMode}
-                onChange={(e) => setCMode(e.target.value as "online" | "offline" | "hybrid")}
-                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs text-[#0F172A] dark:text-white"
-              >
-                <option value="offline">Offline</option>
-                <option value="online">Online</option>
-                <option value="hybrid">Hybrid</option>
-              </select>
-              <input
-                required={cMode !== "online"}
-                disabled={cMode === "online"}
-                value={cMode === "online" ? "Online / Remote" : cCity}
-                onChange={(e) => setCCity(e.target.value)}
-                placeholder="City (e.g., Bengaluru)"
-                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white disabled:opacity-60"
-              />
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>College / Organizer</span>
+                <input
+                  value={cOrganizer}
+                  onChange={(e) => setCOrganizer(e.target.value)}
+                  placeholder="e.g., IISc Bengaluru / Club Name"
+                  className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
+                />
+              </label>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>Format *</span>
+                <select
+                  value={cMode}
+                  onChange={(e) => setCMode(e.target.value as "online" | "offline" | "hybrid")}
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
+                >
+                  <option value="offline">Offline</option>
+                  <option value="online">Online</option>
+                  <option value="hybrid">Hybrid</option>
+                </select>
+              </label>
+
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>City / Venue *</span>
+                <input
+                  required={cMode !== "online"}
+                  disabled={cMode === "online"}
+                  value={cMode === "online" ? "Online / Remote" : cCity}
+                  onChange={(e) => setCCity(e.target.value)}
+                  placeholder="e.g., Bengaluru (IISc)"
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white disabled:opacity-60"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>Deadline *</span>
+                <input
+                  required
+                  type="date"
+                  value={cDeadline}
+                  onChange={(e) => setCDeadline(e.target.value)}
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>Prize Pool</span>
+                <input
+                  value={cPrize}
+                  onChange={(e) => setCPrize(e.target.value)}
+                  placeholder="e.g., ₹1.1L + Certificates"
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                <span>Team Size</span>
+                <input
+                  value={cTeamSize}
+                  onChange={(e) => setCTeamSize(e.target.value)}
+                  placeholder="e.g., 1-4 Members"
+                  className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span>Official Registration / Event URL *</span>
               <input
                 required
-                type="date"
-                value={cDeadline}
-                onChange={(e) => setCDeadline(e.target.value)}
-                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs text-[#0F172A] dark:text-white"
+                type="url"
+                value={cUrl}
+                onChange={(e) => setCUrl(e.target.value)}
+                placeholder="https://..."
+                className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
               />
+            </label>
+
+            <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span>Skills &amp; Themes (comma-separated)</span>
               <input
-                value={cPrize}
-                onChange={(e) => setCPrize(e.target.value)}
-                placeholder="Prize Pool"
-                className="rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
+                value={cSkills}
+                onChange={(e) => setCSkills(e.target.value)}
+                placeholder="e.g., AI, Python, Robotics, Research, Open Innovation"
+                className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white"
               />
+            </label>
+
+            {/* Eligible Degrees */}
+            <div className="space-y-1.5">
+              <span className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                Eligible Degrees
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {DEGREE_OPTIONS.map((deg) => {
+                  const active = cDegrees.includes(deg);
+                  return (
+                    <button
+                      key={deg}
+                      type="button"
+                      onClick={() => toggleCustomDegree(deg)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+                        active
+                          ? "bg-[#DBEAFE] dark:bg-[#1D4ED8]/30 border-[#3B82F6] text-[#1D4ED8] dark:text-[#93C5FD]"
+                          : "bg-white dark:bg-slate-900 border-[#DBEAFE] dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                      }`}
+                    >
+                      {deg}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <input
-              value={cSkills}
-              onChange={(e) => setCSkills(e.target.value)}
-              placeholder="Skills (comma-separated: Python, ESP32, React)"
-              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
-            />
+            {/* Eligible Study Years */}
+            <div className="space-y-1.5">
+              <span className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                Eligible Study Years
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {YEAR_OPTIONS.map((yr) => {
+                  const active = cYears.includes(yr);
+                  return (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => toggleCustomYear(yr)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+                        active
+                          ? "bg-[#DBEAFE] dark:bg-[#1D4ED8]/30 border-[#3B82F6] text-[#1D4ED8] dark:text-[#93C5FD]"
+                          : "bg-white dark:bg-slate-900 border-[#DBEAFE] dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            <input
-              required
-              type="url"
-              value={cUrl}
-              onChange={(e) => setCUrl(e.target.value)}
-              placeholder="Official Registration / Event URL (https://...)"
-              className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3.5 py-2 text-xs text-[#0F172A] dark:text-white"
-            />
+            {/* Requirements & Perks Tags */}
+            <div className="space-y-1.5">
+              <span className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                Requirements &amp; Perks (toggle any that apply)
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {Object.entries(TAG_LABELS).map(([key, label]) => {
+                  const active = cTags.includes(key);
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => toggleCustomTag(key)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition cursor-pointer ${
+                        active
+                          ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300"
+                          : "bg-white dark:bg-slate-900 border-[#DBEAFE] dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-            <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={cResumeReq}
-                onChange={(e) => setCResumeReq(e.target.checked)}
-                className="accent-emerald-400"
+            <label className="flex flex-col gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span>Short Description, Tracks &amp; Eligibility Notes</span>
+              <textarea
+                rows={3}
+                maxLength={320}
+                value={cDescription}
+                onChange={(e) => setCDescription(e.target.value)}
+                placeholder="e.g., Open to students from all disciplines. Tracks: Research Poster, AI Hackathon, Paper Pitch. Round 1 abstract online, finals at IISc."
+                className="w-full rounded-xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 px-3 py-2 text-xs font-normal text-[#0F172A] dark:text-white resize-none"
               />
-              Requires resume submission / screening
             </label>
 
             <button
