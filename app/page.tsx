@@ -25,12 +25,12 @@ const WORKSPACE_MODULES = [
     icon: Radar,
     soon: false,
     cardClass:
-      "border-sky-200/90 dark:border-sky-900/60 hover:border-sky-400 dark:hover:border-sky-500 bg-gradient-to-br from-sky-50/80 via-white to-white dark:from-sky-950/35 dark:via-[#111A2E] dark:to-[#111A2E]",
+      "border-teal-200/90 dark:border-teal-900/60 hover:border-teal-400 dark:hover:border-teal-500 bg-gradient-to-br from-teal-50/80 via-white to-white dark:from-teal-950/35 dark:via-[#111A2E] dark:to-[#111A2E]",
     iconClass:
-      "bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200/80 dark:border-sky-800/70",
+      "bg-teal-100 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 border border-teal-200/80 dark:border-teal-800/70",
     tagClass:
-      "bg-sky-100/80 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300",
-    ctaClass: "text-sky-700 dark:text-sky-300",
+      "bg-teal-100/80 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300",
+    ctaClass: "text-teal-700 dark:text-teal-300",
   },
   {
     href: "/resume",
@@ -40,12 +40,12 @@ const WORKSPACE_MODULES = [
     icon: FileCheck2,
     soon: false,
     cardClass:
-      "border-violet-200/90 dark:border-violet-900/60 hover:border-violet-400 dark:hover:border-violet-500 bg-gradient-to-br from-violet-50/80 via-white to-white dark:from-violet-950/35 dark:via-[#111A2E] dark:to-[#111A2E]",
+      "border-fuchsia-200/90 dark:border-fuchsia-900/60 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 bg-gradient-to-br from-fuchsia-50/80 via-white to-white dark:from-fuchsia-950/35 dark:via-[#111A2E] dark:to-[#111A2E]",
     iconClass:
-      "bg-violet-100 dark:bg-violet-950/80 text-violet-700 dark:text-violet-300 border border-violet-200/80 dark:border-violet-800/70",
+      "bg-fuchsia-100 dark:bg-fuchsia-950/80 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200/80 dark:border-fuchsia-800/70",
     tagClass:
-      "bg-violet-100/80 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300",
-    ctaClass: "text-violet-700 dark:text-violet-300",
+      "bg-fuchsia-100/80 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300",
+    ctaClass: "text-fuchsia-700 dark:text-fuchsia-300",
   },
   {
     href: "/prep",
@@ -55,12 +55,12 @@ const WORKSPACE_MODULES = [
     icon: Terminal,
     soon: false,
     cardClass:
-      "border-indigo-200/90 dark:border-indigo-900/60 hover:border-indigo-400 dark:hover:border-indigo-500 bg-gradient-to-br from-indigo-50/80 via-white to-white dark:from-indigo-950/35 dark:via-[#111A2E] dark:to-[#111A2E]",
+      "border-orange-200/90 dark:border-orange-900/60 hover:border-orange-400 dark:hover:border-orange-500 bg-gradient-to-br from-orange-50/80 via-white to-white dark:from-orange-950/35 dark:via-[#111A2E] dark:to-[#111A2E]",
     iconClass:
-      "bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70",
+      "bg-orange-100 dark:bg-orange-950/80 text-orange-700 dark:text-orange-300 border border-orange-200/80 dark:border-orange-800/70",
     tagClass:
-      "bg-indigo-100/80 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300",
-    ctaClass: "text-indigo-700 dark:text-indigo-300",
+      "bg-orange-100/80 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300",
+    ctaClass: "text-orange-700 dark:text-orange-300",
   },
   {
     href: "/learn",

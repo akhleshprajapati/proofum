@@ -640,12 +640,12 @@ export default function RadarPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lime-50 dark:bg-lime-950/40 border border-lime-200 dark:border-lime-800/60 text-lime-700 dark:text-lime-300 text-xs font-medium mb-3">
-            <Radar className="w-3.5 h-3.5 text-lime-700 dark:text-lime-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 text-teal-700 dark:text-teal-300 text-xs font-medium mb-3">
+            <Radar className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
             Auto-Syncs Every 6h {meta ? `• Synced ${meta.lastSynced}` : ""}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Smart Hackathon <span className="text-lime-700 dark:text-lime-400">Radar</span>
+            Smart Hackathon <span className="bg-gradient-to-r from-teal-600 to-cyan-600 dark:from-teal-400 dark:to-cyan-400 bg-clip-text text-transparent">Radar</span>
           </h1>
           <p className="text-slate-600 text-sm mt-1">
             Filter real hackathons by city, degree, year, and resume screening—then tailor your resume in 1 click.
@@ -704,7 +704,7 @@ export default function RadarPage() {
               onClick={() => setActiveRadarTab(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                 isActive
-                  ? "bg-[#1D4ED8] text-white shadow-xs"
+                  ? "bg-teal-600 text-white shadow-xs"
                   : "text-slate-600 hover:bg-[#EFF6FF] hover:text-[#0F172A]"
               }`}
             >
@@ -758,7 +758,7 @@ export default function RadarPage() {
             {resumeTokens.length === 0 ? (
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 border border-[#BFDBFE] dark:border-slate-700 text-[#1D4ED8] dark:text-[#93C5FD] text-xs font-semibold hover:bg-[#DBEAFE] transition"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-900/50 transition"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 Add Resume for Skill Match
@@ -785,7 +785,7 @@ export default function RadarPage() {
             <button
               type="button"
               onClick={() => setShowFitPanel((v) => !v)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-slate-700 hover:bg-[#DBEAFE]/70 transition cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60 hover:bg-teal-100/80 dark:hover:bg-teal-900/50 transition cursor-pointer"
             >
               {showFitPanel ? "Done" : "Set My Eligibility"}
             </button>
