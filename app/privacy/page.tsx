@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, HardDrive, Cpu, AlertTriangle, Mail } from "lucide-react";
+import {
+  ShieldCheck,
+  HardDrive,
+  Cpu,
+  BarChart3,
+  AlertTriangle,
+  Mail,
+} from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy & Policy — ProofOS",
   description:
-    "Clear breakdown of what stays in your browser, what opt-in AI features process, and how to export or delete your data.",
+    "Clear breakdown of what stays in your browser, what opt-in AI features process, cookieless analytics, and how to export or delete your data.",
 };
 
 const AI_ROUTES = [
@@ -21,6 +28,10 @@ const AI_ROUTES = [
     route: "/api/prep-sheet",
     data: "Only the topic name and difficulty level you enter to generate a custom checklist.",
   },
+  {
+    route: "/api/community-hacks/autofill",
+    data: "Public hackathon URLs or announcement text you paste to extract event details before submitting a community listing.",
+  },
 ];
 
 export default function PrivacyPage() {
@@ -30,13 +41,13 @@ export default function PrivacyPage() {
       <section className="rounded-3xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-7 sm:p-9 shadow-xs space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
           <ShieldCheck className="w-3.5 h-3.5" />
-          Last updated: December 12, 2026
+          Last updated: December 13, 2026
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
           Privacy &amp; Policy
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-          ProofOS requires no account and does not store your personal workspace on a central database. Here is exactly what stays on your device and what is sent when you trigger an AI tool.
+          ProofOS requires no account and does not store your personal workspace on a central database. Here is exactly what stays on your device, what is counted anonymously, and what is sent when you trigger an AI tool.
         </p>
       </section>
 
@@ -52,7 +63,7 @@ export default function PrivacyPage() {
           Your saved resumes, tracked hackathons, eligibility preferences, prep checklists, attendance records, GPA inputs, exam dates, and theme preference are stored locally inside your browser&apos;s <code className="text-[#1D4ED8] dark:text-[#60A5FA]">localStorage</code>. PDF and DOCX resume parsing also runs inside your browser without uploading raw files to a ProofOS server.
         </p>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          You can export a JSON backup or wipe all local workspace data at any time from <strong>Menu (☰) → Settings</strong>.
+          Only public local or college hackathons that you explicitly submit through <strong>Add Local / College Hack</strong> are stored in our shared Supabase database so other students can discover them. You can export a JSON backup or wipe all local workspace data at any time from <strong>Menu (☰) → Settings</strong>.
         </p>
       </section>
 
@@ -84,12 +95,25 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      {/* 3. PII & Usage Guidelines */}
+      {/* 3. Cookieless Traffic Analytics */}
+      <section className="rounded-2xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-6 space-y-3">
+        <div className="flex items-center gap-2.5">
+          <BarChart3 className="w-5 h-5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+          <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+            3. Cookieless Traffic Analytics
+          </h2>
+        </div>
+        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          ProofOS uses <strong>Vercel Web Analytics</strong> to count aggregate page views, popular tabs, referring websites, and broad country-level visits so we know which tools help students most. It runs completely without cookies, does not build personal profiles, and does not track you across other websites.
+        </p>
+      </section>
+
+      {/* 4. PII & Usage Guidelines */}
       <section className="rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/50 p-6 space-y-2.5">
         <div className="flex items-center gap-2.5 text-amber-900 dark:text-amber-300">
           <AlertTriangle className="w-5 h-5 shrink-0" />
           <h2 className="text-base font-bold">
-            3. Privacy Limits &amp; Responsible Use
+            4. Privacy Limits &amp; Responsible Use
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
@@ -97,7 +121,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      {/* 4. Ownership & Contact */}
+      {/* 5. Ownership & Contact */}
       <section className="rounded-2xl bg-[#F8FAFF] dark:bg-slate-900/80 border border-[#DBEAFE] dark:border-slate-800 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
