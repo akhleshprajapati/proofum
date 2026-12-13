@@ -649,13 +649,13 @@ export default function PrepHubPage() {
           {/* Unified Input + Mode Switch Card */}
           <section className="rounded-3xl bg-white border border-[#DBEAFE] p-5 sm:p-6 shadow-xs space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex p-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE]">
+              <div className="inline-flex p-1 rounded-full bg-orange-50 border border-[#DBEAFE]">
                 <button
                   type="button"
                   onClick={() => setRepoMode("explore")}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                     repoMode === "explore"
-                      ? "bg-[#1D4ED8] text-white shadow-xs"
+                      ? "bg-orange-600 text-white shadow-xs"
                       : "text-slate-600 hover:text-[#0F172A]"
                   }`}
                 >
@@ -695,7 +695,7 @@ export default function PrepHubPage() {
                   </div>
 
                   {/* Difficulty Toggle */}
-                  <div className="inline-flex p-0.5 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-xs">
+                  <div className="inline-flex p-0.5 rounded-lg bg-orange-50 border border-[#DBEAFE] text-xs">
                     {(
                       [
                         { id: "fresher", label: "Fresher" },
@@ -709,7 +709,7 @@ export default function PrepHubPage() {
                         onClick={() => setDifficulty(d.id)}
                         className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
                           difficulty === d.id
-                            ? "bg-[#1D4ED8] text-white shadow-2xs"
+                            ? "bg-orange-600 text-white shadow-2xs"
                             : "text-slate-600 hover:text-[#0F172A]"
                         }`}
                       >
@@ -734,7 +734,7 @@ export default function PrepHubPage() {
                   type="button"
                   disabled={exploring}
                   onClick={handleExploreRepo}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] disabled:opacity-60 text-white transition cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-orange-600 hover:bg-[#0F172A] disabled:opacity-60 text-white transition cursor-pointer shrink-0"
                 >
                   {exploring ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -748,7 +748,7 @@ export default function PrepHubPage() {
                   type="button"
                   disabled={grilling}
                   onClick={() => handleGenerateGrill()}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#0F172A] hover:bg-[#1D4ED8] disabled:opacity-60 text-white transition cursor-pointer shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#0F172A] hover:bg-orange-600 disabled:opacity-60 text-white transition cursor-pointer shrink-0"
                 >
                   {grilling ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -780,7 +780,7 @@ export default function PrepHubPage() {
                   key={sample.label}
                   type="button"
                   onClick={() => setRepoUrl(sample.url)}
-                  className="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg font-mono text-[11px] bg-orange-50 hover:bg-[#DBEAFE] text-orange-600 border border-orange-200 transition cursor-pointer"
                 >
                   {sample.label}
                 </button>

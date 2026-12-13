@@ -544,7 +544,7 @@ export default function ResumeStudioPage() {
           <section className="mb-6 bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#BFDBFE] rounded-2xl p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <Target className="w-4 h-4 text-[#1D4ED8]" />
+                <Target className="w-4 h-4 text-fuchsia-700" />
                 <span className="text-sm font-bold text-[#0F172A]">
                   {targetTitle
                     ? `Tailoring for: ${targetTitle}`
@@ -560,7 +560,7 @@ export default function ResumeStudioPage() {
                       setTargetSkillsText("");
                       setTargetDescription("");
                     }}
-                    className="text-xs px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-slate-600 hover:text-red-700 cursor-pointer"
+                    className="text-xs px-2.5 py-1 rounded-lg bg-fuchsia-50 text-slate-600 hover:text-red-700 cursor-pointer"
                   >
                     Clear Target
                   </button>

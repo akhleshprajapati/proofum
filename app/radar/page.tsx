@@ -645,7 +645,7 @@ export default function RadarPage() {
             Auto-Syncs Every 6h {meta ? `• Synced ${meta.lastSynced}` : ""}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Smart Hackathon <span className="bg-gradient-to-r from-teal-600 to-cyan-600 dark:from-teal-400 dark:to-cyan-400 bg-clip-text text-transparent">Radar</span>
+            Smart Hackathon <span className="bg-gradient-to-r from-teal-600 to-cyan-500 dark:from-teal-400 dark:to-cyan-400 bg-clip-text text-transparent">Radar</span>
           </h1>
           <p className="text-slate-600 text-sm mt-1">
             Filter real hackathons by city, degree, year, and resume screening—then tailor your resume in 1 click.
@@ -660,13 +660,13 @@ export default function RadarPage() {
             title="Reload the latest synced hackathon feed"
             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-100 border border-[#BFDBFE] dark:border-slate-700 disabled:opacity-60 transition cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA] ${loading ? "animate-spin" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-teal-700 dark:text-[#60A5FA] ${loading ? "animate-spin" : ""}`} />
             {loading ? "Refreshing..." : "Refresh"}
           </button>
           <button
             type="button"
             onClick={() => setShowCustomModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-teal-600 hover:bg-[#0F172A] text-white transition cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Local / College Hack
@@ -676,7 +676,7 @@ export default function RadarPage() {
             <span className="font-bold text-[#0F172A]">{filteredWithMatch.length}</span>
             <span className="text-zinc-600 mx-1.5">|</span>
             <span className="text-slate-600">Tracked: </span>
-            <span className="font-bold text-[#1D4ED8]">{trackedCount}</span>
+            <span className="font-bold text-teal-700">{trackedCount}</span>
           </div>
         </div>
       </div>
@@ -735,7 +735,7 @@ export default function RadarPage() {
         <div className="flex flex-wrap items-start sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <UserCheck className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0" />
+              <UserCheck className="w-4 h-4 text-teal-600 dark:text-[#60A5FA] shrink-0" />
               <span className="font-bold text-[#0F172A] dark:text-white">
                 Eligibility Checker (Your Profile)
               </span>
