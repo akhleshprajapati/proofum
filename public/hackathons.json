@@ -1,13 +1,13 @@
 [
   {
-    "id": "devpost-32305",
-    "title": "Algosoup FDE Hackathon",
+    "id": "devpost-32133",
+    "title": "Creators AI Winter Challenge",
     "platform": "Devpost",
-    "organizer": "Algosoup",
-    "url": "https://algosoup-fde-hackathon.devpost.com/",
-    "mode": "offline",
-    "city": "Corgi Cafe",
-    "deadline": "2026-12-13",
+    "organizer": "Creators AI",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2026-12-14",
     "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
@@ -21,39 +21,11 @@
     "tags": [],
     "skills": [
       "AI / ML",
-      "Machine Learning/AI",
+      "Enterprise",
+      "Fintech",
       "Productivity"
     ],
-    "description": "Hosted by Algosoup. Themes: Machine Learning/AI, Productivity."
-  },
-  {
-    "id": "devpost-32072",
-    "title": "InnovateHER Hackathon: Girls Who Code",
-    "platform": "Devpost",
-    "organizer": "Girls Who Code",
-    "url": "https://hackathon-girls-who-code.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-13",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "Beginner Friendly",
-      "Open Ended",
-      "Social Good"
-    ],
-    "description": "Hosted by Girls Who Code. Themes: Beginner Friendly, Open Ended, Social Good."
+    "description": "Hosted by Creators AI. Themes: Enterprise, Fintech, Productivity."
   },
   {
     "id": "unstop-1823424",
@@ -323,31 +295,6 @@
     "description": "Hosted by HETIC. Themes: Low/No Code, Machine Learning/AI, Productivity."
   },
   {
-    "id": "devfolio-hacknorth",
-    "title": "HackNorth: Polar Edition",
-    "platform": "Devfolio",
-    "organizer": "HackNorth: Polar Edition",
-    "url": "https://hacknorth.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "24 hours. One last build before the year ends."
-  },
-  {
     "id": "devfolio-hackfinity27",
     "title": "Hackfinity27",
     "platform": "Devfolio",
@@ -462,6 +409,31 @@
       "Social Good"
     ],
     "description": "Hosted by GlobalInnovationLeague. Themes: AR/VR, Beginner Friendly, Social Good."
+  },
+  {
+    "id": "unstop-1860794",
+    "title": "Hacktron 2026",
+    "platform": "Unstop",
+    "organizer": "Shree Venkateshwara Hi-Tech Engineering College",
+    "url": "https://unstop.com/hackathons/hacktron-2026-shree-venkateshwara-hi-tech-engineering-college-1860794",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
+    "prize": "₹100,000 + ₹50,000",
+    "degrees": [
+      "B.Tech / B.E."
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "All"
+    ],
+    "description": "Organized by Shree Venkateshwara Hi-Tech Engineering College. Eligibility & tags: All."
   },
   {
     "id": "devpost-32218",
@@ -615,6 +587,34 @@
     "description": "Organized by Axis Institute of Technology and Management. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
+    "id": "devpost-31572",
+    "title": "Codegeist 2026: Build with context. Ship with confidence.",
+    "platform": "Devpost",
+    "organizer": "Atlassian",
+    "url": "https://codegeist2026.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2026-12-22",
+    "deadlineConfirmed": true,
+    "prize": "$ 120,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "AI / ML",
+      "Machine Learning/AI",
+      "Enterprise",
+      "Productivity"
+    ],
+    "description": "Hosted by Atlassian. Themes: Machine Learning/AI, Enterprise, Productivity."
+  },
+  {
     "id": "unstop-1852528",
     "title": "Digital Safety Hackathon 2026 (Sample Listing)",
     "platform": "Unstop",
@@ -697,6 +697,36 @@
       "All"
     ],
     "description": "Organized by Bridgeye. Eligibility & tags: All."
+  },
+  {
+    "id": "devpost-32017",
+    "title": "Inceptrix 3.0",
+    "platform": "Devpost",
+    "organizer": "Tech Council - Jain Univeristy",
+    "url": "https://inceptrix-hackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "2026-12-24",
+    "deadlineConfirmed": true,
+    "prize": "₹ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [
+      "beginner"
+    ],
+    "skills": [
+      "Web / Full-Stack",
+      "Beginner Friendly",
+      "Education",
+      "Web"
+    ],
+    "description": "Hosted by Tech Council - Jain Univeristy. Themes: Beginner Friendly, Education, Web."
   },
   {
     "id": "unstop-1856112",
@@ -1334,7 +1364,7 @@
     "organizer": "Hack Nexus 2027",
     "url": "https://hack-nexus.devfolio.co",
     "mode": "offline",
-    "city": "Nagpur",
+    "city": "India / TBA",
     "deadline": "2027-01-24",
     "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
@@ -1893,37 +1923,6 @@
     "description": "Touch grass. Touch hardware. Ship it."
   },
   {
-    "id": "devpost-32272",
-    "title": "AI Sprouts Winter Hackathon",
-    "platform": "Devpost",
-    "organizer": "AI Sprouts",
-    "url": "https://ai-sprouts-winter-hackathon.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "Deadline not confirmed",
-    "deadlineConfirmed": false,
-    "prize": "$ 100",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "AI / ML",
-      "Web / Full-Stack",
-      "Beginner Friendly",
-      "Machine Learning/AI",
-      "Web"
-    ],
-    "description": "Hosted by AI Sprouts. Themes: Beginner Friendly, Machine Learning/AI, Web."
-  },
-  {
     "id": "devpost-32066",
     "title": "Arioron Think 2026",
     "platform": "Devpost",
@@ -1953,6 +1952,34 @@
     "description": "Hosted by Arioron. Themes: Beginner Friendly, Education, Social Good."
   },
   {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Global",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "$ 0",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo / Team",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "AI / ML",
+      "Enterprise",
+      "Low/No Code",
+      "Productivity"
+    ],
+    "description": "Hosted by Hackspire AI. Themes: Enterprise, Low/No Code, Productivity."
+  },
+  {
     "id": "devpost-32318",
     "title": "Hack4Service: AcessHack",
     "platform": "Devpost",
@@ -1979,36 +2006,6 @@
       "Health"
     ],
     "description": "Hosted by Hack4Service. Themes: Design, Education, Health."
-  },
-  {
-    "id": "devpost-27509",
-    "title": "hack::peel 2026",
-    "platform": "Devpost",
-    "organizer": "Absolute Robotics #4308",
-    "url": "https://hack-peel.devpost.com/",
-    "mode": "offline",
-    "city": "India / TBA",
-    "deadline": "Deadline not confirmed",
-    "deadlineConfirmed": false,
-    "prize": "$CAD 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [
-      "beginner"
-    ],
-    "skills": [
-      "IoT / Hardware",
-      "Education",
-      "Open Ended",
-      "Beginner Friendly"
-    ],
-    "description": "Hosted by Absolute Robotics #4308. Themes: Education, Open Ended, Beginner Friendly."
   },
   {
     "id": "devpost-32161",
