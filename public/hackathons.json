@@ -1,33 +1,5 @@
 [
   {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Global",
-    "deadline": "2026-12-14",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "Solo / Team",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "AI / ML",
-      "Enterprise",
-      "Fintech",
-      "Productivity"
-    ],
-    "description": "Hosted by Creators AI. Themes: Enterprise, Fintech, Productivity."
-  },
-  {
     "id": "unstop-1823424",
     "title": "Hack Sangram",
     "platform": "Unstop",
@@ -150,31 +122,6 @@
     "description": "Hosted by ML Empowerment Foundation. Themes: Beginner Friendly, Machine Learning/AI, Social Good."
   },
   {
-    "id": "devfolio-hackerzember",
-    "title": "Hackerz-Ember",
-    "platform": "Devfolio",
-    "organizer": "Hackerz-Ember",
-    "url": "https://hackerzember.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-16",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
-  },
-  {
     "id": "unstop-1847407",
     "title": "Sherlock'D : A Detective-Themed CTF Challenge",
     "platform": "Unstop",
@@ -202,40 +149,6 @@
       "All"
     ],
     "description": "Organized by R.V. College of Engineering (RVCE), Bangalore. Eligibility & tags: All."
-  },
-  {
-    "id": "unstop-1851398",
-    "title": "Klymb AI Hackathon 2026: One Hackathon, Two Ways to Build",
-    "platform": "Unstop",
-    "organizer": "klymb AI",
-    "url": "https://unstop.com/hackathons/klymb-ai-hackathon-2026-one-hackathon-two-ways-to-build-klymb-ai-1851398",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "1-3 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML",
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical"
-    ],
-    "description": "Organized by klymb AI. Eligibility & tags: Experienced Professionals, Engineering Students, Postgraduate, Undergraduate, Management, Medical."
   },
   {
     "id": "devpost-32265",
@@ -295,31 +208,6 @@
     "description": "Hosted by HETIC. Themes: Low/No Code, Machine Learning/AI, Productivity."
   },
   {
-    "id": "devfolio-hackfinity27",
-    "title": "Hackfinity27",
-    "platform": "Devfolio",
-    "organizer": "Hackfinity27",
-    "url": "https://hackfinity27.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Limitless mind and endless ideas"
-  },
-  {
     "id": "unstop-1832324",
     "title": "ABHINAVA - 2K26",
     "platform": "Unstop",
@@ -346,40 +234,6 @@
       "Undergraduate"
     ],
     "description": "Organized by Vishnu Institute of Technology (VIT), Kovvada, Andhra Pradesh. Eligibility & tags: Engineering Students, Undergraduate."
-  },
-  {
-    "id": "unstop-1844967",
-    "title": "Hackwise: The Hackathon Event | IRIS'27",
-    "platform": "Unstop",
-    "organizer": "Indian Institute of Management (IIM), Indore",
-    "url": "https://unstop.com/hackathons/hackwise-the-hackathon-event-iris27-iris-2027-iim-indores-flagship-fest-iim-indore-1844967",
-    "mode": "hybrid",
-    "city": "Indore",
-    "deadline": "2026-12-19",
-    "deadlineConfirmed": true,
-    "prize": "₹60,000",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "2-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical",
-      "Law"
-    ],
-    "description": "Organized by Indian Institute of Management (IIM), Indore. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
     "id": "devpost-32261",
@@ -409,6 +263,67 @@
       "Social Good"
     ],
     "description": "Hosted by GlobalInnovationLeague. Themes: AR/VR, Beginner Friendly, Social Good."
+  },
+  {
+    "id": "unstop-1862855",
+    "title": "Script Wars 2026",
+    "platform": "Unstop",
+    "organizer": "Indian Institute of Information Technology (IIIT), Allahabad",
+    "url": "https://unstop.com/hackathons/script-wars-2026-opencode-indian-institute-of-information-technology-iiit-allahabad-1862855",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
+    "prize": "₹2,500 + ₹1,500",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "All"
+    ],
+    "description": "Organized by Indian Institute of Information Technology (IIIT), Allahabad. Eligibility & tags: All."
+  },
+  {
+    "id": "unstop-1861419",
+    "title": "Robotrix - IEEE Hackathon",
+    "platform": "Unstop",
+    "organizer": "National Institute of Technology Karnataka (NITK), Surathkal",
+    "url": "https://unstop.com/hackathons/robotrix-ieee-hackathon-nitk-surathkal-1861419",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-2 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
+    ],
+    "description": "Organized by National Institute of Technology Karnataka (NITK), Surathkal. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
     "id": "unstop-1860794",
@@ -553,40 +468,6 @@
     "description": "Organized by Vijaybhoomi University. Eligibility & tags: All."
   },
   {
-    "id": "unstop-1850693",
-    "title": "Hackathon/Codechallenges",
-    "platform": "Unstop",
-    "organizer": "Axis Institute of Technology and Management",
-    "url": "https://unstop.com/hackathons/hackathoncodechallenges-axis-institute-of-technology-and-management-1850693",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-22",
-    "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-2 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical",
-      "Law"
-    ],
-    "description": "Organized by Axis Institute of Technology and Management. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
-  },
-  {
     "id": "devpost-31572",
     "title": "Codegeist 2026: Build with context. Ship with confidence.",
     "platform": "Devpost",
@@ -613,36 +494,6 @@
       "Productivity"
     ],
     "description": "Hosted by Atlassian. Themes: Machine Learning/AI, Enterprise, Productivity."
-  },
-  {
-    "id": "unstop-1852528",
-    "title": "Digital Safety Hackathon 2026 (Sample Listing)",
-    "platform": "Unstop",
-    "organizer": "Birla Institute of Technology & Science, Pilani Campus",
-    "url": "https://unstop.com/hackathons/digital-safety-hackathon-2026-sample-listing-bits-1852528",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-23",
-    "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Final Year"
-    ],
-    "teamSize": "2-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Postgraduate",
-      "Undergraduate",
-      "Management"
-    ],
-    "description": "Organized by Birla Institute of Technology & Science, Pilani Campus. Eligibility & tags: Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
   },
   {
     "id": "unstop-1854634",
@@ -729,6 +580,73 @@
     "description": "Hosted by Tech Council - Jain Univeristy. Themes: Beginner Friendly, Education, Web."
   },
   {
+    "id": "unstop-1860307",
+    "title": "AI Agent Innovation Challenge 2026",
+    "platform": "Unstop",
+    "organizer": "Hp Tech Board",
+    "url": "https://unstop.com/hackathons/ai-agent-innovation-challenge-2026-hp-tech-board-1860307",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA"
+    ],
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo",
+    "requiresResume": true,
+    "tags": [
+      "free_entry",
+      "resume_required"
+    ],
+    "skills": [
+      "AI / ML",
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Fresher"
+    ],
+    "description": "Organized by Hp Tech Board. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Fresher."
+  },
+  {
+    "id": "unstop-1860594",
+    "title": "Open Source Code Camp 2.0 – Open-Source Coding Competition",
+    "platform": "Unstop",
+    "organizer": "Atal Bihari Vajpayee-Indian Institute of Information Technology and Management",
+    "url": "https://unstop.com/hackathons/open-source-code-camp-20-open-source-coding-competition-atal-bihari-vajpayee-indian-institute-of-information--1860594",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Fresher",
+      "Management",
+      "Medical"
+    ],
+    "description": "Organized by Atal Bihari Vajpayee-Indian Institute of Information Technology and Management. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Fresher, Management, Medical."
+  },
+  {
     "id": "unstop-1856112",
     "title": "EBHIGNA 2K27 Bug2Gold",
     "platform": "Unstop",
@@ -757,62 +675,31 @@
     "description": "Organized by Pragati university. Eligibility & tags: Engineering Students, Undergraduate."
   },
   {
-    "id": "unstop-1852831",
-    "title": "AI AGENT HACKATHON 2026",
-    "platform": "Unstop",
-    "organizer": "Cosmicraft Labs",
-    "url": "https://unstop.com/hackathons/ai-agent-hackathon-2026-cosmicraft-labs-1852831",
+    "id": "devpost-28603",
+    "title": "MCA 2026 projects",
+    "platform": "Devpost",
+    "organizer": "Mizzou Computing Association",
+    "url": "https://mca-2026-projects.devpost.com/",
     "mode": "online",
-    "city": "Online / Remote (India)",
+    "city": "Online / Global",
     "deadline": "2026-12-25",
     "deadlineConfirmed": true,
-    "prize": "₹25,000 + ₹15,000",
+    "prize": "$ 0",
     "degrees": [
-      "Check Eligibility"
+      "M.Tech / MCA"
     ],
     "years": [
       "Final Year"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "Solo / Team",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "beginner"
     ],
     "skills": [
-      "AI / ML",
-      "All"
+      "Beginner Friendly"
     ],
-    "description": "Organized by Cosmicraft Labs. Eligibility & tags: All."
-  },
-  {
-    "id": "unstop-1850966",
-    "title": "JustCodeIt Hackathon",
-    "platform": "Unstop",
-    "organizer": "JustCode",
-    "url": "https://unstop.com/hackathons/justcodeit-hackathon-justcode-1850966",
-    "mode": "online",
-    "city": "Online / Remote (India)",
-    "deadline": "2026-12-25",
-    "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate"
-    ],
-    "description": "Organized by JustCode. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Arts, Commerce, Sciences & Others."
+    "description": "Hosted by Mizzou Computing Association. Themes: Beginner Friendly."
   },
   {
     "id": "unstop-1859127",
@@ -899,6 +786,33 @@
       "HealthTech"
     ],
     "description": "Devfolio builder hackathon (Mueang Chiang Mai District). Themes: HealthTech."
+  },
+  {
+    "id": "unstop-1863062",
+    "title": "Hacknova - National Level Innovation and Technology Hackathon",
+    "platform": "Unstop",
+    "organizer": "Bharat Academix",
+    "url": "https://unstop.com/hackathons/hacknova-national-level-innovation-and-technology-hackathon-bharat-academix-1863062",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2026-12-28",
+    "deadlineConfirmed": true,
+    "prize": "₹51,000 + ₹21,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-6 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "All"
+    ],
+    "description": "Organized by Bharat Academix. Eligibility & tags: All."
   },
   {
     "id": "unstop-1856637",
@@ -988,31 +902,6 @@
     "description": "Organized by Kakaraparti Bhavanarayana (KBN) College, Kothapet, Vijayawada. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
-    "id": "unstop-1833928",
-    "title": "Hackathon - RAGNATHON",
-    "platform": "Unstop",
-    "organizer": "Avantika University",
-    "url": "https://unstop.com/hackathons/ragnathon-hackathon-vision-beyond-tommorow-avantika-university-1833928",
-    "mode": "hybrid",
-    "city": "Ujjain",
-    "deadline": "2027-01-02",
-    "deadlineConfirmed": true,
-    "prize": "₹50,000 + ₹25,000",
-    "degrees": [
-      "Check Eligibility"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [],
-    "skills": [
-      "All"
-    ],
-    "description": "Organized by Avantika University. Eligibility & tags: All."
-  },
-  {
     "id": "unstop-1859645",
     "title": "ACM CodeNite 2027",
     "platform": "Unstop",
@@ -1070,32 +959,31 @@
     "description": "Organized by DevHarbour. Eligibility & tags: All."
   },
   {
-    "id": "unstop-1852523",
-    "title": "CODEATHON '27 – Innovate. Build. Transform.",
+    "id": "unstop-1863695",
+    "title": "Code Guerra 2026",
     "platform": "Unstop",
-    "organizer": "Sri Eshwar College of Engineering (SECE)",
-    "url": "https://unstop.com/hackathons/codeathon-27-innovate-build-transform-sri-eshwar-college-of-engineering-sece-1852523",
-    "mode": "hybrid",
-    "city": "Coimbatore",
-    "deadline": "2027-01-03",
+    "organizer": "Indian Institute of Information Technology (IIIT), Allahabad",
+    "url": "https://unstop.com/hackathons/code-guerra-2026-opencode-indian-institute-of-information-technology-iiit-allahabad-1863695",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2027-01-08",
     "deadlineConfirmed": true,
-    "prize": "₹20,000 + ₹10,000",
+    "prize": "₹2,500 + ₹1,500",
     "degrees": [
-      "B.Tech / B.E."
-    ],
-    "years": [
       "Check Eligibility"
     ],
-    "teamSize": "4-6 Members",
+    "years": [
+      "Final Year"
+    ],
+    "teamSize": "Solo",
     "requiresResume": false,
     "tags": [
       "free_entry"
     ],
     "skills": [
-      "Engineering Students",
-      "Undergraduate"
+      "All"
     ],
-    "description": "Organized by Sri Eshwar College of Engineering (SECE). Eligibility & tags: Engineering Students, Undergraduate."
+    "description": "Organized by Indian Institute of Information Technology (IIIT), Allahabad. Eligibility & tags: All."
   },
   {
     "id": "unstop-1786997",
@@ -1194,40 +1082,6 @@
       "Law"
     ],
     "description": "Organized by National Institute of Technology (NIT), Rourkela. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
-  },
-  {
-    "id": "unstop-1852167",
-    "title": "Code Wars",
-    "platform": "Unstop",
-    "organizer": "Indian Institute of Technology (IIT), Jodhpur",
-    "url": "https://unstop.com/hackathons/code-wars-prometeo-70-indian-institute-of-technology-iit-jodhpur-1852167",
-    "mode": "offline",
-    "city": "Jodhpur",
-    "deadline": "2027-01-16",
-    "deadlineConfirmed": true,
-    "prize": "Cash / Certificates / Goodies",
-    "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA",
-      "MBA / Management"
-    ],
-    "years": [
-      "Check Eligibility"
-    ],
-    "teamSize": "1-3 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate",
-      "Management",
-      "Medical",
-      "Law"
-    ],
-    "description": "Organized by Indian Institute of Technology (IIT), Jodhpur. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
   },
   {
     "id": "devfolio-techacks05",
@@ -1358,6 +1212,67 @@
     "description": "Make every commit, every contribution count this winter!"
   },
   {
+    "id": "unstop-1862838",
+    "title": "Maharashtra Student Innovation Hackathon 2027",
+    "platform": "Unstop",
+    "organizer": "Acharya Shrimannarayan Polytechnic, Pipri meghe ,Wardha",
+    "url": "https://unstop.com/hackathons/maharashtra-student-innovation-hackathon-2027-acharya-shrimannarayan-polytechnic-pipri-meghe-wardha-1862838",
+    "mode": "offline",
+    "city": "Pipri",
+    "deadline": "2027-01-20",
+    "deadlineConfirmed": true,
+    "prize": "Cash / Certificates / Goodies",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "3rd Year"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management",
+      "Medical",
+      "Law"
+    ],
+    "description": "Organized by Acharya Shrimannarayan Polytechnic, Pipri meghe ,Wardha. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Medical, Law."
+  },
+  {
+    "id": "unstop-1857389",
+    "title": "Hack Devengers 3.0",
+    "platform": "Unstop",
+    "organizer": "Devengers",
+    "url": "https://unstop.com/hackathons/hack-devengers-30-devengers-1857389",
+    "mode": "online",
+    "city": "Online / Remote (India)",
+    "deadline": "2027-01-23",
+    "deadlineConfirmed": true,
+    "prize": "₹40,000 + ₹20,000",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "Solo",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "All"
+    ],
+    "description": "Organized by Devengers. Eligibility & tags: All."
+  },
+  {
     "id": "devfolio-hack-nexus",
     "title": "Hack Nexus 2027",
     "platform": "Devfolio",
@@ -1433,6 +1348,31 @@
     "description": "Hack. Innovate. Elevate. 💡"
   },
   {
+    "id": "devfolio-devnexus-3",
+    "title": "DevNexus Vidisha",
+    "platform": "Devfolio",
+    "organizer": "DevNexus Vidisha",
+    "url": "https://devnexus-3.devfolio.co",
+    "mode": "offline",
+    "city": "Vidisha",
+    "deadline": "2027-01-24",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Connecting developers and innovation"
+  },
+  {
     "id": "unstop-1859718",
     "title": "Hack On-Line",
     "platform": "Unstop",
@@ -1492,6 +1432,31 @@
     "description": "Nerve to Innovate"
   },
   {
+    "id": "devfolio-hackcelerate27",
+    "title": "HackCelerate'27",
+    "platform": "Devfolio",
+    "organizer": "HackCelerate'27",
+    "url": "https://hackcelerate27.devfolio.co",
+    "mode": "offline",
+    "city": "Chennai",
+    "deadline": "2027-01-30",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "24 Hours. Build What Matters."
+  },
+  {
     "id": "unstop-1852166",
     "title": "MLCodefest Hackathon",
     "platform": "Unstop",
@@ -1503,8 +1468,7 @@
     "deadlineConfirmed": true,
     "prize": "Cash / Certificates / Goodies",
     "degrees": [
-      "B.Tech / B.E.",
-      "M.Tech / MCA"
+      "Check Eligibility"
     ],
     "years": [
       "Check Eligibility"
@@ -1515,11 +1479,9 @@
       "free_entry"
     ],
     "skills": [
-      "Engineering Students",
-      "Postgraduate",
-      "Undergraduate"
+      "All"
     ],
-    "description": "Organized by Indian Institute of Technology (IIT), Jodhpur. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate."
+    "description": "Organized by Indian Institute of Technology (IIT), Jodhpur. Eligibility & tags: All."
   },
   {
     "id": "unstop-1853268",
@@ -1647,6 +1609,31 @@
       "Open Innovation"
     ],
     "description": "Build Bold. Ride Beyond."
+  },
+  {
+    "id": "devfolio-convergence2027",
+    "title": "Convergence-1.0",
+    "platform": "Devfolio",
+    "organizer": "Convergence-1.0",
+    "url": "https://convergence2027.devfolio.co",
+    "mode": "offline",
+    "city": "Kalyani",
+    "deadline": "2027-02-06",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "Check Eligibility"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "More than a hackathon. Titan-level mission."
   },
   {
     "id": "devfolio-hacktu-8",
@@ -1923,6 +1910,38 @@
     "description": "Touch grass. Touch hardware. Ship it."
   },
   {
+    "id": "unstop-1863433",
+    "title": "𝐔𝐋𝐓𝐈𝐌𝐀𝐓𝐄 𝐗:-𝐈𝐃𝐄𝐀𝐓𝐇𝐎𝐍 [𝐃𝐄𝐋𝐇𝐈 𝐄𝐃𝐈𝐓𝐈𝐎𝐍]",
+    "platform": "Unstop",
+    "organizer": "Swastik Community",
+    "url": "https://unstop.com/hackathons/-swastik-community-1863433",
+    "mode": "offline",
+    "city": "New Delhi",
+    "deadline": "2027-04-25",
+    "deadlineConfirmed": true,
+    "prize": "₹10,000 + ₹6,000",
+    "degrees": [
+      "B.Tech / B.E.",
+      "M.Tech / MCA",
+      "MBA / Management"
+    ],
+    "years": [
+      "Check Eligibility"
+    ],
+    "teamSize": "2-5 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Engineering Students",
+      "Postgraduate",
+      "Undergraduate",
+      "Management"
+    ],
+    "description": "Organized by Swastik Community. Eligibility & tags: Engineering Students, Postgraduate, Undergraduate, Management, Arts, Commerce, Sciences & Others."
+  },
+  {
     "id": "devpost-32066",
     "title": "Arioron Think 2026",
     "platform": "Devpost",
@@ -1952,11 +1971,11 @@
     "description": "Hosted by Arioron. Themes: Beginner Friendly, Education, Social Good."
   },
   {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
+    "id": "devpost-32093",
+    "title": "FRONTIER//26",
     "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
+    "organizer": "LoveHack",
+    "url": "https://frontier26.devpost.com/",
     "mode": "online",
     "city": "Online / Global",
     "deadline": "Deadline not confirmed",
@@ -1970,14 +1989,16 @@
     ],
     "teamSize": "Solo / Team",
     "requiresResume": false,
-    "tags": [],
+    "tags": [
+      "beginner"
+    ],
     "skills": [
       "AI / ML",
-      "Enterprise",
-      "Low/No Code",
-      "Productivity"
+      "Machine Learning/AI",
+      "Beginner Friendly",
+      "Low/No Code"
     ],
-    "description": "Hosted by Hackspire AI. Themes: Enterprise, Low/No Code, Productivity."
+    "description": "Hosted by LoveHack. Themes: Machine Learning/AI, Beginner Friendly, Low/No Code."
   },
   {
     "id": "devpost-32318",
