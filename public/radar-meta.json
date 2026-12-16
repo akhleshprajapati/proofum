@@ -1,7 +1,11 @@
 {
-  "lastSynced": "2026-12-16 16:43 UTC",
-  "total": 14,
+  "lastSynced": "2026-12-16 16:48 UTC",
+  "total": 144,
   "platforms": {
-    "Devpost": 14
+    "Devpost": 30,
+    "Devfolio": 25,
+    "MLH": 56,
+    "lablab.ai": 24,
+    "Luma": 9
   }
 }

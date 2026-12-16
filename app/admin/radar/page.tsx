@@ -22,6 +22,22 @@ import type { HackathonEvent } from "@/lib/radar-helpers";
 
 const ADMIN_KEY_STORAGE = "proofum_admin_secret";
 
+const TAG_OPTIONS = [
+  { id: "free_entry", label: "Free Entry" },
+  { id: "beginner", label: "Beginner Friendly" },
+  { id: "no_ppt", label: "No PPT / Build First" },
+  { id: "ppi_hiring", label: "PPI / Hiring" },
+  { id: "resume_required", label: "Resume Required" },
+  { id: "travel_covered", label: "Travel Covered" },
+];
+
+const QUICK_REJECT_REASONS = [
+  "MCQ or quiz-only contest with no building or prototype round.",
+  "Paid course, workshop, or webinar—not a real hackathon.",
+  "Dead registration link or missing official organizer details.",
+  "Expired deadline or duplicate of an existing Radar listing.",
+];
+
 interface CommunitySubmission {
   id: string;
   title: string;
@@ -31,6 +47,7 @@ interface CommunitySubmission {
   deadline: string;
   prize: string;
   url: string;
+  tags?: string[] | null;
   description?: string;
   verification_status: "pending" | "auto_verified" | "dev_verified" | "rejected";
   ai_score?: number | null;
@@ -58,7 +75,6 @@ export default function AdminRadarPage() {
   const [search, setSearch] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  // Inline edit modal state
   const [editing, setEditing] = useState<{
     kind: "community" | "synced";
     id: string;
@@ -67,6 +83,13 @@ export default function AdminRadarPage() {
     city: string;
     deadline: string;
     prize: string;
+    tags: string[];
+  } | null>(null);
+
+  const [rejecting, setRejecting] = useState<{
+    id: string;
+    title: string;
+    reason: string;
   } | null>(null);
 
   const loadBoard = useCallback(async (adminSecret: string) => {
@@ -110,10 +133,7 @@ export default function AdminRadarPage() {
     }
   }, [loadBoard]);
 
-  async function updateCommunity(
-    id: string,
-    payload: Record<string, unknown>
-  ) {
+  async function updateCommunity(id: string, payload: Record<string, unknown>) {
     setBusyId(id);
     try {
       const res = await fetch("/api/admin/radar", {
@@ -127,7 +147,9 @@ export default function AdminRadarPage() {
       const data = await res.json();
       if (res.ok && data?.row) {
         setCommunity((prev) =>
-          prev.map((item) => (item.id === id ? (data.row as CommunitySubmission) : item))
+          prev.map((item) =>
+            item.id === id ? (data.row as CommunitySubmission) : item
+          )
         );
       }
     } finally {
@@ -188,6 +210,19 @@ export default function AdminRadarPage() {
     }
   }
 
+  function toggleEditTag(tagId: string) {
+    setEditing((prev) => {
+      if (!prev) return prev;
+      const exists = prev.tags.includes(tagId);
+      return {
+        ...prev,
+        tags: exists
+          ? prev.tags.filter((t) => t !== tagId)
+          : [...prev.tags, tagId],
+      };
+    });
+  }
+
   async function handleSaveEdit(e: React.FormEvent) {
     e.preventDefault();
     if (!editing) return;
@@ -198,6 +233,7 @@ export default function AdminRadarPage() {
         city: editing.city,
         deadline: editing.deadline,
         prize: editing.prize,
+        tags: editing.tags,
       });
     } else {
       const existing = overrides[editing.id];
@@ -210,10 +246,23 @@ export default function AdminRadarPage() {
           city: editing.city,
           deadline: editing.deadline,
           prize: editing.prize,
+          tags: editing.tags,
         },
       });
     }
     setEditing(null);
+  }
+
+  async function handleConfirmReject(e: React.FormEvent) {
+    e.preventDefault();
+    if (!rejecting) return;
+    await updateCommunity(rejecting.id, {
+      verificationStatus: "rejected",
+      aiReason:
+        rejecting.reason.trim() ||
+        "Rejected by developer during quality review.",
+    });
+    setRejecting(null);
   }
 
   if (!unlocked) {
@@ -268,7 +317,9 @@ export default function AdminRadarPage() {
   }
 
   const pendingCount = community.filter(
-    (c) => c.verification_status === "pending" || c.verification_status === "auto_verified"
+    (c) =>
+      c.verification_status === "pending" ||
+      c.verification_status === "auto_verified"
   ).length;
 
   const q = search.trim().toLowerCase();
@@ -331,7 +382,7 @@ export default function AdminRadarPage() {
                 : "bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 text-slate-600 dark:text-slate-300"
             }`}
           >
-            Community Submissions ({community.length} · {pendingCount} to review)
+            Community Submissions ({community.length} &middot; {pendingCount} to review)
           </button>
           <button
             type="button"
@@ -355,7 +406,7 @@ export default function AdminRadarPage() {
         />
       </div>
 
-      {/* Edit Modal */}
+      {/* Edit Modal (with Tags) */}
       {editing && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
           <form
@@ -363,7 +414,7 @@ export default function AdminRadarPage() {
             className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-700 p-6 space-y-4 shadow-xl"
           >
             <h2 className="text-base font-bold text-[#0F172A] dark:text-white">
-              Edit Hackathon Details
+              Edit Hackathon Details &amp; Tags
             </h2>
             <div className="space-y-3 text-xs">
               <label className="block space-y-1">
@@ -371,7 +422,9 @@ export default function AdminRadarPage() {
                 <input
                   required
                   value={editing.title}
-                  onChange={(e) => setEditing({ ...editing, title: e.target.value })}
+                  onChange={(e) =>
+                    setEditing({ ...editing, title: e.target.value })
+                  }
                   className="w-full px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700"
                 />
               </label>
@@ -390,7 +443,9 @@ export default function AdminRadarPage() {
                   <span className="font-semibold">City</span>
                   <input
                     value={editing.city}
-                    onChange={(e) => setEditing({ ...editing, city: e.target.value })}
+                    onChange={(e) =>
+                      setEditing({ ...editing, city: e.target.value })
+                    }
                     className="w-full px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700"
                   />
                 </label>
@@ -410,10 +465,34 @@ export default function AdminRadarPage() {
                   <span className="font-semibold">Prize</span>
                   <input
                     value={editing.prize}
-                    onChange={(e) => setEditing({ ...editing, prize: e.target.value })}
+                    onChange={(e) =>
+                      setEditing({ ...editing, prize: e.target.value })
+                    }
                     className="w-full px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700"
                   />
                 </label>
+              </div>
+              <div className="space-y-1.5 pt-1">
+                <span className="font-semibold">Tags</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {TAG_OPTIONS.map((tag) => {
+                    const active = editing.tags.includes(tag.id);
+                    return (
+                      <button
+                        key={tag.id}
+                        type="button"
+                        onClick={() => toggleEditTag(tag.id)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer transition ${
+                          active
+                            ? "bg-[#1D4ED8] text-white border-[#1D4ED8]"
+                            : "bg-[#F8FAFF] dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-[#DBEAFE] dark:border-slate-700"
+                        }`}
+                      >
+                        {tag.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">
@@ -429,6 +508,65 @@ export default function AdminRadarPage() {
                 className="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D4ED8] text-white cursor-pointer"
               >
                 Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Reject Reason Modal */}
+      {rejecting && (
+        <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleConfirmReject}
+            className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#111A2E] border border-amber-200 dark:border-amber-900/60 p-6 space-y-4 shadow-xl"
+          >
+            <div className="space-y-1">
+              <h2 className="text-base font-bold text-[#0F172A] dark:text-white">
+                Reject Submission
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Record why <strong>{rejecting.title}</strong> is rejected:
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {QUICK_REJECT_REASONS.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setRejecting({ ...rejecting, reason: preset })}
+                  className="text-left px-2.5 py-1 rounded-lg text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-900/60 hover:border-amber-400 cursor-pointer"
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+
+            <textarea
+              rows={3}
+              required
+              value={rejecting.reason}
+              onChange={(e) =>
+                setRejecting({ ...rejecting, reason: e.target.value })
+              }
+              placeholder="Write rejection reason..."
+              className="w-full px-3 py-2 rounded-xl bg-[#F8FAFF] dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-xs text-[#0F172A] dark:text-white"
+            />
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setRejecting(null)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white cursor-pointer"
+              >
+                Confirm Reject
               </button>
             </div>
           </form>
@@ -491,6 +629,19 @@ export default function AdminRadarPage() {
                     Organizer: <strong>{item.organizer}</strong> &bull; Prize: {item.prize}
                   </p>
 
+                  {Array.isArray(item.tags) && item.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {item.tags.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {item.ai_reason && (
                     <p className="text-xs text-slate-500 dark:text-slate-400 italic">
                       Audit Note: {item.ai_reason}
@@ -525,6 +676,7 @@ export default function AdminRadarPage() {
                         city: item.city,
                         deadline: item.deadline,
                         prize: item.prize,
+                        tags: Array.isArray(item.tags) ? item.tags : [],
                       })
                     }
                     className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold border border-[#DBEAFE] dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
@@ -537,8 +689,10 @@ export default function AdminRadarPage() {
                     type="button"
                     disabled={busyId === item.id}
                     onClick={() =>
-                      void updateCommunity(item.id, {
-                        verificationStatus: "rejected",
+                      setRejecting({
+                        id: item.id,
+                        title: item.title,
+                        reason: item.ai_reason || "",
                       })
                     }
                     className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-900 cursor-pointer"
@@ -571,8 +725,12 @@ export default function AdminRadarPage() {
             const isHidden = Boolean(ov?.hidden);
             const isDevVerified = Boolean(ov?.dev_verified);
             const displayTitle =
-              (typeof ov?.edited_fields?.title === "string" && ov.edited_fields.title) ||
+              (typeof ov?.edited_fields?.title === "string" &&
+                ov.edited_fields.title) ||
               ev.title;
+            const currentTags = Array.isArray(ov?.edited_fields?.tags)
+              ? (ov.edited_fields.tags as string[])
+              : ev.tags || [];
 
             return (
               <div
@@ -664,6 +822,7 @@ export default function AdminRadarPage() {
                           (typeof ov?.edited_fields?.prize === "string" &&
                             ov.edited_fields.prize) ||
                           ev.prize,
+                        tags: currentTags,
                       })
                     }
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#DBEAFE] dark:border-slate-700 cursor-pointer"

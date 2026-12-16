@@ -5,6 +5,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { checkOrigin, fetchWithTimeout, readJsonBody } from "@/lib/api-guard";
 import type { HackathonEvent } from "@/lib/radar-helpers";
 
+const ALLOWED_TAGS = new Set([
+  "free_entry",
+  "resume_required",
+  "no_ppt",
+  "ppi_hiring",
+  "beginner",
+  "travel_covered",
+]);
+
 function getSupabaseConfig() {
   const rawUrl = process.env.SUPABASE_URL?.trim() || "";
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || "";
@@ -140,6 +149,16 @@ export async function POST(req: NextRequest) {
     }
     if (typeof body.aiReason === "string") {
       patch.ai_reason = body.aiReason.trim().slice(0, 240);
+    }
+    if (Array.isArray(body.tags)) {
+      patch.tags = Array.from(
+        new Set(
+          body.tags
+            .filter((t): t is string => typeof t === "string")
+            .map((t) => t.trim())
+            .filter((t) => ALLOWED_TAGS.has(t))
+        )
+      );
     }
 
     const res = await fetchWithTimeout(
