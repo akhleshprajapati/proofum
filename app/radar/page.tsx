@@ -179,6 +179,8 @@ export default function RadarPage() {
   const [events, setEvents] = useState<HackathonEvent[]>([]);
   const [customEvents, setCustomEvents] = useState<HackathonEvent[]>([]);
   const [communityEvents, setCommunityEvents] = useState<HackathonEvent[]>([]);
+  const [radarOverrides, setRadarOverrides] = useState<Record<string, { hidden?: boolean; devVerified?: boolean; editedFields?: Record<string, unknown> }>>({});
+  const [devVerifiedOnly, setDevVerifiedOnly] = useState(false);
   const [meta, setMeta] = useState<RadarMeta | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -289,10 +291,26 @@ export default function RadarPage() {
     loadAll();
   }, [reloadTick]);
 
-  const allEvents = useMemo(
-    () => [...communityEvents, ...customEvents, ...events],
-    [communityEvents, customEvents, events]
-  );
+  const allEvents = useMemo(() => {
+    const merged = [...communityEvents, ...customEvents, ...events];
+    const out: HackathonEvent[] = [];
+    for (const ev of merged) {
+      const ov = radarOverrides[ev.id];
+      if (ov?.hidden) continue;
+      const ed = (ov?.editedFields && typeof ov.editedFields === "object") ? ov.editedFields : {};
+      const isDevVer = Boolean(ov?.devVerified) || ev.verificationStatus === "dev_verified";
+      out.push({
+        ...ev,
+        title: typeof ed.title === "string" && ed.title.trim() ? ed.title.trim() : ev.title,
+        organizer: typeof ed.organizer === "string" && ed.organizer.trim() ? ed.organizer.trim() : ev.organizer,
+        city: typeof ed.city === "string" && ed.city.trim() ? ed.city.trim() : ev.city,
+        deadline: typeof ed.deadline === "string" && ed.deadline.trim() ? ed.deadline.trim() : ev.deadline,
+        prize: typeof ed.prize === "string" && ed.prize.trim() ? ed.prize.trim() : ev.prize,
+        verificationStatus: isDevVer ? "dev_verified" : ev.verificationStatus,
+      });
+    }
+    return out;
+  }, [communityEvents, customEvents, events, radarOverrides]);
 
   const cityOptions = useMemo(() => {
     const cities = new Set<string>();
@@ -484,6 +502,9 @@ export default function RadarPage() {
       if (!res.ok || !data?.event) {
         throw new Error(data?.error || "Could not publish hackathon right now.");
       }
+      if (typeof data.message === "string" && data.message) {
+        setAutofillNotice(data.message);
+      }
 
       const publishedEv = data.event as HackathonEvent;
       setCommunityEvents((prev) => [publishedEv, ...prev.filter((ev) => ev.id !== publishedEv.id)]);
@@ -558,6 +579,7 @@ export default function RadarPage() {
         }
         if (cityFilter !== "All Cities" && ev.city !== cityFilter) return false;
         if (platformFilter !== "All Platforms" && ev.platform !== platformFilter) return false;
+        if (devVerifiedOnly && ev.verificationStatus !== "dev_verified") return false;
 
         const activeDeg = degreeFilter !== "All Degrees" ? degreeFilter : "All";
         const activeYr = yearFilter !== "All Years" ? yearFilter : "All";
@@ -1291,6 +1313,16 @@ export default function RadarPage() {
                       <span className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
                         {ev.platform}
                       </span>
+                      {ev.verificationStatus === "dev_verified" && (
+                        <span className="px-2 py-0.5 text-[11px] font-bold rounded-md bg-emerald-50 border border-emerald-300 text-emerald-800">
+                          Verified by Developer
+                        </span>
+                      )}
+                      {ev.verificationStatus === "auto_verified" && (
+                        <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-sky-50 border border-sky-200 text-sky-700">
+                          Auto-Verified
+                        </span>
+                      )}
                       {resumeTokens.length > 0 && match.percent > 0 && (
                         <span className="px-2.5 py-0.5 text-xs font-bold rounded-md bg-[#EFF6FF] border border-[#93C5FD] text-[#1D4ED8]">
                           {match.percent}% Skill Match

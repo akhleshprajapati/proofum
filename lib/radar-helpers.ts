@@ -17,6 +17,9 @@ export interface HackathonEvent {
   skills: string[];
   description?: string;
   isCustom?: boolean;
+  verificationStatus?: "pending" | "auto_verified" | "dev_verified" | "rejected";
+  aiScore?: number | null;
+  aiReason?: string | null;
 }
 
 export interface RadarMeta {
