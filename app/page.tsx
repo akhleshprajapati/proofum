@@ -8,14 +8,10 @@ import {
   GraduationCap,
   Users,
   ArrowRight,
-  Clock,
   Sparkles,
   Compass,
-  LayoutDashboard,
-  CheckCircle2,
-  Timer,
-  ShieldAlert,
 } from "lucide-react";
+import PersonalBuilderDashboard from "@/components/PersonalBuilderDashboard";
 
 const WORKSPACE_MODULES = [
   {
@@ -107,29 +103,6 @@ const WORKSPACE_MODULES = [
     tagClass:
       "bg-rose-100/80 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300",
     ctaClass: "text-rose-700 dark:text-rose-300",
-  },
-];
-
-const DASHBOARD_PREVIEW_TILES = [
-  {
-    label: "Upcoming Deadlines",
-    detail: "Saved hackathons & exam dates in one timeline",
-    icon: Timer,
-  },
-  {
-    label: "Resume Readiness",
-    detail: "Latest fluff score & top skill-match events",
-    icon: FileCheck2,
-  },
-  {
-    label: "Prep Progress",
-    detail: "Completed sheets, 24-hr sprint & quiz streaks",
-    icon: CheckCircle2,
-  },
-  {
-    label: "Attendance Guard",
-    detail: "Live buffer alerts across your semester subjects",
-    icon: ShieldAlert,
   },
 ];
 
@@ -274,61 +247,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ==================== SECTION 3: DASHBOARD (COMING SOON) ==================== */}
-      <section className="py-12 sm:py-16">
-        <div className="rounded-3xl bg-white/95 dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-7 sm:p-10 shadow-xs space-y-7">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900/60 text-[#1D4ED8] dark:text-[#93C5FD] text-xs font-semibold">
-                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Coming Soon</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <LayoutDashboard
-                  className="w-6 h-6 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0"
-                  aria-hidden="true"
-                />
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
-                  Personal Builder Dashboard
-                </h2>
-              </div>
-              <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                A single command view combining your saved hackathon deadlines,
-                resume match readiness, prep sheet progress, and attendance alerts—all
-                generated locally from your workspace.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {DASHBOARD_PREVIEW_TILES.map((tile) => {
-              const Icon = tile.icon;
-              return (
-                <div
-                  key={tile.label}
-                  className="rounded-2xl bg-[#F8FAFF] dark:bg-slate-900/70 border border-dashed border-[#BFDBFE] dark:border-slate-700 p-4 space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <Icon
-                      className="w-4 h-4 text-[#1D4ED8] dark:text-[#60A5FA]"
-                      aria-hidden="true"
-                    />
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      Planned
-                    </span>
-                  </div>
-                  <p className="text-sm font-bold text-[#0F172A] dark:text-white">
-                    {tile.label}
-                  </p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {tile.detail}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* ==================== SECTION 3: LIVE BUILDER COCKPIT ==================== */}
+      <PersonalBuilderDashboard />
     </main>
   );
 }
