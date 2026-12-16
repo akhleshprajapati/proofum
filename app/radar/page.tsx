@@ -620,6 +620,9 @@ export default function RadarPage() {
       });
 
     list.sort((a, b) => {
+        const aVer = a.ev.verificationStatus === "dev_verified" ? 1 : 0;
+        const bVer = b.ev.verificationStatus === "dev_verified" ? 1 : 0;
+        if (aVer !== bVer) return bVer - aVer;
       if (sortBy === "match") {
         if (b.match.percent !== a.match.percent) return b.match.percent - a.match.percent;
       }
@@ -1304,20 +1307,42 @@ export default function RadarPage() {
             return (
               <article
                 key={ev.id}
-                className="bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] hover:border-[#3B82F6] rounded-2xl p-5 flex flex-col justify-between gap-4 transition"
+                className={
+                  ev.verificationStatus === "dev_verified"
+                    ? "relative overflow-hidden bg-gradient-to-b from-emerald-50/55 via-white to-white dark:from-emerald-950/30 dark:via-[#111A2E] dark:to-[#111A2E] shadow-[0_10px_28px_-10px_rgba(16,185,129,0.35)] border-2 border-emerald-500/80 dark:border-emerald-500/70 ring-1 ring-emerald-500/15 rounded-2xl p-5 flex flex-col justify-between gap-4 transition"
+                    : "bg-white shadow-[0_2px_14px_-6px_rgba(15,23,42,0.08)] border border-[#DBEAFE] hover:border-[#3B82F6] rounded-2xl p-5 flex flex-col justify-between gap-4 transition"
+                }
               >
                 <div>
+                  {ev.verificationStatus === "dev_verified" && (
+                    <div className="-mx-5 -mt-5 mb-4 px-4 py-2 bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 text-white flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider">
+                        <svg
+                          className="w-3.5 h-3.5 shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        Verified by Developer
+                      </span>
+                      <span className="text-[10px] font-medium text-emerald-50/95">
+                        Official link &amp; rules checked
+                      </span>
+                    </div>
+                  )}
                   {/* Top Badges Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8]">
                         {ev.platform}
                       </span>
-                      {ev.verificationStatus === "dev_verified" && (
-                        <span className="px-2 py-0.5 text-[11px] font-bold rounded-md bg-emerald-50 border border-emerald-300 text-emerald-800">
-                          Verified by Developer
-                        </span>
-                      )}
                       {ev.verificationStatus === "auto_verified" && (
                         <span className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-sky-50 border border-sky-200 text-sky-700">
                           Auto-Verified
