@@ -636,27 +636,49 @@ def fetch_luma() -> list[dict]:
     return items
 
 
-# ==================== 6. KAGGLE (OPTIONAL API CREDENTIALS) ====================
+def load_local_env():
+    env_file = ROOT / ".env.local"
+    if not env_file.exists():
+        return
+    for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
+# ==================== 6. KAGGLE (API TOKEN OR LEGACY CREDENTIALS) ====================
 def fetch_kaggle() -> list[dict]:
     items = []
+    load_local_env()
+    api_token = os.environ.get("KAGGLE_API_TOKEN", "").strip()
     username = os.environ.get("KAGGLE_USERNAME", "").strip()
     key = os.environ.get("KAGGLE_KEY", "").strip()
-    if not username or not key:
-        print("[Kaggle] skipped (set KAGGLE_USERNAME and KAGGLE_KEY env vars to enable)")
+
+    if api_token:
+        auth_header = f"Bearer {api_token}"
+    elif username and key:
+        b64 = base64.b64encode(f"{username}:{key}".encode("utf-8")).decode("ascii")
+        auth_header = f"Basic {b64}"
+    else:
+        print("[Kaggle] skipped (set KAGGLE_API_TOKEN or KAGGLE_USERNAME+KAGGLE_KEY)")
         return items
 
     try:
-        token = base64.b64encode(f"{username}:{key}".encode("utf-8")).decode("ascii")
         data = fetch_json(
-            "https://www.kaggle.com/api/v1/competitions/list?sortBy=recentlyCreated&page=1",
-            extra_headers={"Authorization": f"Basic {token}"},
+            "https://www.kaggle.com/api/v1/competitions/list?sortBy=latestDeadline&page=1",
+            extra_headers={"Authorization": auth_header},
         )
         rows = data if isinstance(data, list) else (data.get("competitions") or [])
-        for c in rows[:20]:
+        for c in rows[:25]:
             if not isinstance(c, dict):
                 continue
             title = clean_text(c.get("title"), 120)
-            ref = str(c.get("ref") or "").strip()
+            ref = str(c.get("url") or c.get("ref") or "").strip()
             if not title or not ref:
                 continue
             category = str(c.get("category") or "").lower()
@@ -672,9 +694,15 @@ def fetch_kaggle() -> list[dict]:
             reward = clean_text(c.get("reward"), 60) or "Kaggle Medals & Prizes"
             desc = clean_text(c.get("description"), 200)
             org = clean_text(c.get("organizationName"), 80) or "Kaggle"
+            max_team = c.get("maxTeamSize")
+            team_size = (
+                f"1-{max_team} Members"
+                if isinstance(max_team, int) and max_team > 1
+                else "1-5 Members"
+            )
 
             items.append({
-                "id": f"kaggle-{slugify(ref.split('/')[-1] or title)}",
+                "id": f"kaggle-{slugify(url.rstrip('/').split('/')[-1] or title)}",
                 "title": title,
                 "platform": "Kaggle",
                 "organizer": org,
@@ -686,7 +714,7 @@ def fetch_kaggle() -> list[dict]:
                 "prize": reward,
                 "degrees": ["All Degrees"],
                 "years": ["All Years"],
-                "teamSize": "1-5 Members",
+                "teamSize": team_size,
                 "requiresResume": False,
                 "tags": ["free_entry", "no_ppt"],
                 "skills": infer_skills(f"AI ML Data Science Python {title} {desc}"),
@@ -696,6 +724,7 @@ def fetch_kaggle() -> list[dict]:
         print(f"[Kaggle] skip: {exc}")
     print(f"[Kaggle] fetched {len(items)}")
     return items
+
 
 
 def main():

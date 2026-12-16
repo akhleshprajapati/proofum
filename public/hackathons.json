@@ -576,33 +576,6 @@
     "description": "Devpost builder hackathon (Dec 05 - 27, 2026). Themes: AR/VR, Beginner Friendly, Design."
   },
   {
-    "id": "devfolio-chiangmai",
-    "title": "ETHChiangmai & Longevity Hackathon 2026",
-    "platform": "Devfolio",
-    "organizer": "ETHChiangmai & Longevity Hackathon 2026",
-    "url": "https://chiangmai.devfolio.co",
-    "mode": "offline",
-    "city": "4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ",
-    "deadline": "2026-12-27",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ). Themes: HealthTech."
-  },
-  {
     "id": "devpost-32282",
     "title": "UrbanForge: Engineering Tomorrow's Cities",
     "platform": "Devpost",
@@ -628,33 +601,6 @@
       "UI / UX"
     ],
     "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: AR/VR, Design, Education."
-  },
-  {
-    "id": "devfolio-skyvex",
-    "title": "SKYVEX'27",
-    "platform": "Devfolio",
-    "organizer": "SKYVEX'27",
-    "url": "https://skyvex.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: AI."
   },
   {
     "id": "devpost-32228",
@@ -764,6 +710,37 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Aug 23, 2026 - Jan 02, 2027). Themes: Music/Art, Beginner Friendly, Open Ended."
+  },
+  {
+    "id": "kaggle-nfl-big-data-bowl-2027",
+    "title": "NFL Big Data Bowl 2027",
+    "platform": "Kaggle",
+    "organizer": "The National Football League",
+    "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-06",
+    "deadlineConfirmed": true,
+    "prize": "100,000 Usd",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-5 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "AI / ML",
+      "Python",
+      "IoT / Hardware",
+      "Data Science"
+    ],
+    "description": "Uncover non-obvious linkages between Combine sensor tracking and regular-season NFL game performance"
   },
   {
     "id": "mlh-2027-hack-canada-2027",
@@ -1017,6 +994,36 @@
     "description": "Devpost builder hackathon (Jul 18, 2026 - Jan 14, 2027). Themes: DevOps, Machine Learning/AI, Robotic Process Automation."
   },
   {
+    "id": "kaggle-name-that-llm",
+    "title": "Name That LLM",
+    "platform": "Kaggle",
+    "organizer": "Kaggle",
+    "url": "https://www.kaggle.com/competitions/name-that-llm",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-14",
+    "deadlineConfirmed": true,
+    "prize": "50,000 Usd",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-5 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "AI / ML",
+      "Python",
+      "Data Science"
+    ],
+    "description": "Identify the model behind the text"
+  },
+  {
     "id": "devpost-30740",
     "title": "Code for Humanity",
     "platform": "Devpost",
@@ -1043,33 +1050,6 @@
       "Web / Full-Stack"
     ],
     "description": "Devpost builder hackathon (Jul 16, 2026 - Jan 15, 2027). Themes: Education, Machine Learning/AI, Web."
-  },
-  {
-    "id": "devfolio-techacks05",
-    "title": "Techacks 5.0",
-    "platform": "Devfolio",
-    "organizer": "Techacks 5.0",
-    "url": "https://techacks05.devfolio.co",
-    "mode": "offline",
-    "city": "Rajpura",
-    "deadline": "2027-01-16",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "24 hours, in person Hackathon. From Bharat to World 🇮🇳→🌍"
   },
   {
     "id": "mlh-2027-techacks-5-0",
@@ -1125,60 +1105,6 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Dec 14, 2026 - Jan 17, 2027). Themes: Open Ended."
-  },
-  {
-    "id": "devfolio-goa-buildathon",
-    "title": "GOA BUILDATHON 27",
-    "platform": "Devfolio",
-    "organizer": "GOA BUILDATHON 27",
-    "url": "https://goa-buildathon.devfolio.co",
-    "mode": "offline",
-    "city": "Goa, India",
-    "deadline": "2027-01-17",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "36 hours. Goa, India."
-  },
-  {
-    "id": "devfolio-peakhacks-2027",
-    "title": "PeakHacks 2027",
-    "platform": "Devfolio",
-    "organizer": "PeakHacks 2027",
-    "url": "https://peakhacks-2027.devfolio.co",
-    "mode": "offline",
-    "city": "Hamirpur",
-    "deadline": "2027-01-17",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Build for the Hills"
   },
   {
     "id": "mlh-2027-uofthacks",
@@ -1377,33 +1303,6 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
-    "id": "devfolio-woc6",
-    "title": "Winter of Code 6.0",
-    "platform": "Devfolio",
-    "organizer": "Winter of Code 6.0",
-    "url": "https://woc6.devfolio.co",
-    "mode": "offline",
-    "city": "In-Person / Check Page",
-    "deadline": "2027-01-19",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Make every commit, every contribution count this winter!"
-  },
-  {
     "id": "devpost-32071",
     "title": "AWS Partnerships re:Imagined - Agents and Automations Hackathon",
     "platform": "Devpost",
@@ -1432,112 +1331,34 @@
     "description": "Devpost builder hackathon (Nov 18, 2026 - Jan 20, 2027). Themes: Machine Learning/AI, Enterprise, Productivity."
   },
   {
-    "id": "devfolio-hack-nexus",
-    "title": "Hack Nexus 2027",
-    "platform": "Devfolio",
-    "organizer": "Hack Nexus 2027",
-    "url": "https://hack-nexus.devfolio.co",
-    "mode": "offline",
-    "city": "In-Person / Check Page",
-    "deadline": "2027-01-24",
+    "id": "kaggle-google-verifiable-quantum-circui",
+    "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+    "platform": "Kaggle",
+    "organizer": "Google Quantum AI",
+    "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-20",
     "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
+    "prize": "150,000 Usd",
     "degrees": [
       "All Degrees"
     ],
     "years": [
       "All Years"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "1-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "free_entry",
+      "no_ppt"
     ],
     "skills": [
-      "Open Innovation"
+      "AI / ML",
+      "Python",
+      "Data Science"
     ],
-    "description": "Central India's Biggest Hack Day"
-  },
-  {
-    "id": "devfolio-hack-with-gdg-s4",
-    "title": "HACK WITH GDG S4",
-    "platform": "Devfolio",
-    "organizer": "HACK WITH GDG S4",
-    "url": "https://hack-with-gdg-s4.devfolio.co",
-    "mode": "offline",
-    "city": "KSR Kalvi Nagar",
-    "deadline": "2027-01-24",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Challenge Reality. Build What's Next."
-  },
-  {
-    "id": "devfolio-hack-1736",
-    "title": "HACK 6.0",
-    "platform": "Devfolio",
-    "organizer": "HACK 6.0",
-    "url": "https://hack-1736.devfolio.co",
-    "mode": "offline",
-    "city": "Hamirpur",
-    "deadline": "2027-01-24",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Hack. Innovate. Elevate. 💡"
-  },
-  {
-    "id": "devfolio-devnexus-3",
-    "title": "DevNexus Vidisha",
-    "platform": "Devfolio",
-    "organizer": "DevNexus Vidisha",
-    "url": "https://devnexus-3.devfolio.co",
-    "mode": "offline",
-    "city": "Vidisha",
-    "deadline": "2027-01-24",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Connecting developers and innovation"
+    "description": "Reducing the resources required for quantum applications"
   },
   {
     "id": "mlh-2027-hoya-hacks",
@@ -1651,85 +1472,64 @@
     "description": "Devpost builder hackathon (Dec 01, 2026 - Jan 25, 2027). Themes: Machine Learning/AI, Communication, Voice skills."
   },
   {
-    "id": "devfolio-innerve-11",
-    "title": "Innerve 11.0",
-    "platform": "Devfolio",
-    "organizer": "Innerve 11.0",
-    "url": "https://innerve-11.devfolio.co",
-    "mode": "offline",
-    "city": "Pune",
-    "deadline": "2027-01-30",
+    "id": "kaggle-santa-2026",
+    "title": "Santa 2026 - The Elf Calculator",
+    "platform": "Kaggle",
+    "organizer": "Kaggle",
+    "url": "https://www.kaggle.com/competitions/santa-2026",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-28",
     "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
+    "prize": "50,000 Usd",
     "degrees": [
       "All Degrees"
     ],
     "years": [
       "All Years"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "1-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "free_entry",
+      "no_ppt"
     ],
     "skills": [
-      "Open Innovation"
+      "AI / ML",
+      "Python",
+      "Data Science"
     ],
-    "description": "Nerve to Innovate"
+    "description": "Write arithmetic programs to build large target numbers from small starting values in the fewest steps"
   },
   {
-    "id": "devfolio-hackpulse-the-heist",
-    "title": "Hackpulse : The heist",
-    "platform": "Devfolio",
-    "organizer": "Hackpulse : The heist",
-    "url": "https://hackpulse-the-heist.devfolio.co",
-    "mode": "offline",
-    "city": "Jaipur",
-    "deadline": "2027-01-30",
+    "id": "kaggle-5-day-ai-evaluation-intensive-co",
+    "title": "5-Day AI Evaluation Intensive Course with Google",
+    "platform": "Kaggle",
+    "organizer": "Google",
+    "url": "https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-29",
     "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
+    "prize": "Kudos",
     "degrees": [
       "All Degrees"
     ],
     "years": [
       "All Years"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "1-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "free_entry",
+      "no_ppt"
     ],
     "skills": [
-      "AI / ML"
+      "AI / ML",
+      "Python",
+      "Data Science"
     ],
-    "description": "Built it. Ship it. Win it."
-  },
-  {
-    "id": "devfolio-hackcelerate27",
-    "title": "HackCelerate'27",
-    "platform": "Devfolio",
-    "organizer": "HackCelerate'27",
-    "url": "https://hackcelerate27.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2027-01-30",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "24 Hours. Build What Matters."
+    "description": "January 25 – 29, 2027"
   },
   {
     "id": "luma-anthropic-postman-sf-hackathon",
@@ -1786,60 +1586,6 @@
       "Open Innovation"
     ],
     "description": "Builder hackathon hosted by Rachel Macnaghten on Luma (London)."
-  },
-  {
-    "id": "devfolio-makeathon-9",
-    "title": "Makeathon 9.0",
-    "platform": "Devfolio",
-    "organizer": "Makeathon 9.0",
-    "url": "https://makeathon-9.devfolio.co",
-    "mode": "offline",
-    "city": "Patiala",
-    "deadline": "2027-01-31",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "An official MLH Member Event"
-  },
-  {
-    "id": "devfolio-texus27",
-    "title": "Texus 2027",
-    "platform": "Devfolio",
-    "organizer": "Texus 2027",
-    "url": "https://texus27.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2027-01-31",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "24 Hours. Infinite Possibilities."
   },
   {
     "id": "mlh-2027-ellehacks",
@@ -2121,114 +1867,6 @@
     "description": "Devpost builder hackathon (Nov 03, 2026 - Feb 01, 2027). Themes: Quantum, Beginner Friendly, Social Good."
   },
   {
-    "id": "devfolio-haxfinity",
-    "title": "haxfinity",
-    "platform": "Devfolio",
-    "organizer": "haxfinity",
-    "url": "https://haxfinity.devfolio.co",
-    "mode": "offline",
-    "city": "Myladi",
-    "deadline": "2027-02-05",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (Myladi). Themes: Open Track."
-  },
-  {
-    "id": "devfolio-hacksprint-3",
-    "title": "Hacksprint 3.0",
-    "platform": "Devfolio",
-    "organizer": "Hacksprint 3.0",
-    "url": "https://hacksprint-3.devfolio.co",
-    "mode": "offline",
-    "city": "In-Person / Check Page",
-    "deadline": "2027-02-06",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Build Bold. Ride Beyond."
-  },
-  {
-    "id": "devfolio-convergence2027",
-    "title": "Convergence-1.0",
-    "platform": "Devfolio",
-    "organizer": "Convergence-1.0",
-    "url": "https://convergence2027.devfolio.co",
-    "mode": "offline",
-    "city": "Kalyani",
-    "deadline": "2027-02-06",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "More than a hackathon. Titan-level mission."
-  },
-  {
-    "id": "devfolio-hacktu-8",
-    "title": "HackTU 8.0",
-    "platform": "Devfolio",
-    "organizer": "HackTU 8.0",
-    "url": "https://hacktu-8.devfolio.co",
-    "mode": "offline",
-    "city": "Patiala",
-    "deadline": "2027-02-07",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "North India's Biggest Hackathon"
-  },
-  {
     "id": "mlh-2027-beachhack-season-8",
     "title": "BeachHack Season 8",
     "platform": "MLH",
@@ -2481,33 +2119,6 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
-    "id": "devfolio-minefesto2k27",
-    "title": "Minefesto 2K27",
-    "platform": "Devfolio",
-    "organizer": "Minefesto 2K27",
-    "url": "https://minefesto2k27.devfolio.co",
-    "mode": "offline",
-    "city": "Kolkata",
-    "deadline": "2027-02-14",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Manifest The Unbuilt"
-  },
-  {
     "id": "mlh-2027-impacthack-bristol",
     "title": "ImpactHack Bristol",
     "platform": "MLH",
@@ -2648,33 +2259,6 @@
     "description": "Devpost builder hackathon (Nov 15, 2026 - Feb 15, 2027). Themes: Databases, Web, Beginner Friendly."
   },
   {
-    "id": "devfolio-hack2027",
-    "title": "HACK2027",
-    "platform": "Devfolio",
-    "organizer": "HACK2027",
-    "url": "https://hack2027.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2027-02-19",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Innovate. Build. Disrupt. 24 Hours at SIMATS."
-  },
-  {
     "id": "mlh-2027-hackville-2027",
     "title": "Hackville 2027",
     "platform": "MLH",
@@ -2785,33 +2369,6 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
-    "id": "devfolio-doubleslash5",
-    "title": "doubleSlash 5.0",
-    "platform": "Devfolio",
-    "organizer": "doubleSlash 5.0",
-    "url": "https://doubleslash5.devfolio.co",
-    "mode": "offline",
-    "city": "Bidhannagar",
-    "deadline": "2027-02-28",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Code. Commit. Push."
   },
   {
     "id": "mlh-2027-hackillinois",
@@ -2982,58 +2539,64 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
-    "id": "devfolio-electrothon-9",
-    "title": "Electrothon 9.0",
-    "platform": "Devfolio",
-    "organizer": "Electrothon 9.0",
-    "url": "https://electrothon-9.devfolio.co",
-    "mode": "offline",
-    "city": "Hamirpur",
-    "deadline": "2027-03-07",
+    "id": "kaggle-petfinder-ai-fur-good",
+    "title": "PetFinder.my - AI Fur Good",
+    "platform": "Kaggle",
+    "organizer": "PetFinder.my",
+    "url": "https://www.kaggle.com/competitions/petfinder-ai-fur-good",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-02-28",
     "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
+    "prize": "50,000 Usd",
     "degrees": [
       "All Degrees"
     ],
     "years": [
       "All Years"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "1-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "free_entry",
+      "no_ppt"
     ],
     "skills": [
-      "Open Innovation"
+      "AI / ML",
+      "Python",
+      "Data Science"
     ],
-    "description": "Kintsugi of Paragons"
+    "description": "Use AI to help PetFinder.my, shelters, and rescuers fundraise online"
   },
   {
-    "id": "devfolio-diversion2k27",
-    "title": "Diversion 2k27",
-    "platform": "Devfolio",
-    "organizer": "Diversion 2k27",
-    "url": "https://diversion2k27.devfolio.co",
-    "mode": "offline",
-    "city": "Bidhannagar",
-    "deadline": "2027-03-07",
+    "id": "kaggle-generalist-gaming-agent",
+    "title": "Generalist Gaming Agent",
+    "platform": "Kaggle",
+    "organizer": "GARC (Generalist Agent Research Collective)",
+    "url": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-03-01",
     "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
+    "prize": "50,000 Usd",
     "degrees": [
       "All Degrees"
     ],
     "years": [
       "All Years"
     ],
-    "teamSize": "1-4 Members",
+    "teamSize": "1-5 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry"
+      "free_entry",
+      "no_ppt"
     ],
     "skills": [
-      "Open Innovation"
+      "AI / ML",
+      "Python",
+      "Data Science"
     ],
-    "description": "The City Is Yours. The Game Is Ours."
+    "description": "Build an agent that can play unfamiliar games"
   },
   {
     "id": "mlh-2027-henhacks",
@@ -3146,33 +2709,6 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
-    "id": "devfolio-touch-some-grass",
-    "title": "Touch Some Grass",
-    "platform": "Devfolio",
-    "organizer": "Touch Some Grass",
-    "url": "https://touch-some-grass.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2027-03-30",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "IoT / Hardware"
-    ],
-    "description": "Touch grass. Touch hardware. Ship it."
   },
   {
     "id": "mlh-2027-diamondhacks",
