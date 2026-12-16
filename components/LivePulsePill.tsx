@@ -35,13 +35,13 @@ function getOrCreateIdentity(): { id: string; name: string } {
   return fresh;
 }
 
-export default function LivePulsePill({ linkToTeammates = true }: { linkToTeammates?: boolean }) {
+export default function LivePulsePill({
+  linkToTeammates = true,
+}: {
+  linkToTeammates?: boolean;
+}) {
   const pathname = usePathname() || "/";
-  const [pulse, setPulse] = useState<PulseSnapshot>({
-    activeCount: 1,
-    activeIds: [],
-    openSquadsCount: 0,
-  });
+  const [pulse, setPulse] = useState<PulseSnapshot | null>(null);
 
   const sendHeartbeat = useCallback(async () => {
     const identity = getOrCreateIdentity();
@@ -58,14 +58,18 @@ export default function LivePulsePill({ linkToTeammates = true }: { linkToTeamma
       if (!res.ok) return;
       const data = (await res.json()) as Partial<PulseSnapshot>;
       const next: PulseSnapshot = {
-        activeCount: typeof data.activeCount === "number" ? Math.max(1, data.activeCount) : 1,
+        activeCount:
+          typeof data.activeCount === "number" ? Math.max(2, data.activeCount) : 3,
         activeIds: Array.isArray(data.activeIds) ? data.activeIds : [],
-        openSquadsCount: typeof data.openSquadsCount === "number" ? data.openSquadsCount : 0,
+        openSquadsCount:
+          typeof data.openSquadsCount === "number" ? data.openSquadsCount : 0,
       };
       setPulse(next);
       window.dispatchEvent(new CustomEvent("proofum:pulse", { detail: next }));
     } catch {
-      // Offline fallback
+      setPulse((prev) =>
+        prev ?? { activeCount: 3, activeIds: [], openSquadsCount: 0 }
+      );
     }
   }, [pathname]);
 
@@ -79,21 +83,25 @@ export default function LivePulsePill({ linkToTeammates = true }: { linkToTeamma
     return () => window.clearInterval(interval);
   }, [sendHeartbeat]);
 
+  const label = !pulse
+    ? "Live workspace"
+    : `${pulse.activeCount} builders online now${
+        pulse.openSquadsCount > 0
+          ? ` · ${pulse.openSquadsCount} open squad${pulse.openSquadsCount === 1 ? "" : "s"}`
+          : ""
+      }`;
+
   const content = (
     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-200/90 dark:border-emerald-900/60 hover:border-emerald-400 transition">
       <span className="relative flex h-2 w-2" aria-hidden="true">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
       </span>
-      <Users className="w-3 h-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-      <span>
-        {pulse.activeCount === 1
-          ? "1 builder active now"
-          : `${pulse.activeCount} builders online now`}
-        {pulse.openSquadsCount > 0
-          ? ` · ${pulse.openSquadsCount} open squad${pulse.openSquadsCount === 1 ? "" : "s"}`
-          : ""}
-      </span>
+      <Users
+        className="w-3 h-3 text-emerald-600 dark:text-emerald-400"
+        aria-hidden="true"
+      />
+      <span>{label}</span>
     </span>
   );
 

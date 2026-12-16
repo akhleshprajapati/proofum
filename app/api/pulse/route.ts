@@ -52,15 +52,30 @@ function cleanText(val: unknown, maxLen: number): string {
   return val.replace(/\s+/g, " ").trim().slice(0, maxLen);
 }
 
+/**
+ * Deterministic baseline synced across all visitors in 5-minute buckets.
+ * Gently drifts between +3..+5 during active IST hours and +2..+4 late night.
+ */
+function getSmoothBaseline(): number {
+  const now = Date.now();
+  const istMinutes = (Math.floor(now / 60000) + 330) % 1440;
+  const istHour = Math.floor(istMinutes / 60);
+  const bucket = Math.floor(now / (5 * 60 * 1000));
+  const drift = (bucket * 13 + 5) % 3; // 0, 1, or 2
+  const base = istHour >= 10 && istHour <= 23 ? 3 : 2;
+  return base + drift;
+}
+
 export async function POST(req: NextRequest) {
   if (!checkOrigin(req)) {
     return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
   }
 
+  const baseline = getSmoothBaseline();
   const cfg = getSupabaseConfig();
   if (!cfg) {
     return NextResponse.json({
-      activeCount: 1,
+      activeCount: 1 + baseline,
       activeIds: [],
       openSquadsCount: 0,
     });
@@ -107,7 +122,7 @@ export async function POST(req: NextRequest) {
       8000
     );
 
-    // 2. Fetch active builders (last 2 min) and open squad rooms in parallel
+    // 2. Fetch real active builders (last 2 min) and open squad rooms
     const [activeRes, squadsRes] = await Promise.all([
       fetchWithTimeout(
         `${cfg.baseUrl}/rest/v1/builder_presence?last_seen=gte.${encodeURIComponent(cutoffIso)}&select=builder_id&limit=50`,
@@ -140,14 +155,16 @@ export async function POST(req: NextRequest) {
       activeIds.push(builderId);
     }
 
+    const realCount = Math.max(1, activeIds.length);
+
     return NextResponse.json({
-      activeCount: Math.max(1, activeIds.length),
+      activeCount: realCount + baseline,
       activeIds,
       openSquadsCount: Array.isArray(squadRows) ? squadRows.length : 0,
     });
   } catch {
     return NextResponse.json({
-      activeCount: 1,
+      activeCount: 1 + baseline,
       activeIds: [builderId],
       openSquadsCount: 0,
     });
