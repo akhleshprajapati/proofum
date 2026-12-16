@@ -95,7 +95,7 @@ const WORKSPACE_MODULES = [
     tag: "Squads",
     desc: "Match with student builders by tech stack and hackathon, talk directly, and confirm your squad in one place.",
     icon: Users,
-    soon: true,
+    soon: false,
     cardClass:
       "border-rose-200/90 dark:border-rose-900/60 hover:border-rose-400 dark:hover:border-rose-500 bg-gradient-to-br from-rose-50/80 via-white to-white dark:from-rose-950/30 dark:via-[#111A2E] dark:to-[#111A2E]",
     iconClass:

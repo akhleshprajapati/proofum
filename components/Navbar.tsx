@@ -39,7 +39,7 @@ const WORKSPACE_ITEMS = [
   { href: "/prep", label: "Repo Studio", compactLabel: "Repo", icon: Terminal, soon: false },
   { href: "/learn", label: "Prep & Quiz", compactLabel: "Prep & Quiz", icon: BookOpen, soon: false },
   { href: "/campus", label: "Campus Kit", compactLabel: "Campus", icon: GraduationCap, soon: false },
-  { href: "/teammates", label: "Find Teammates", compactLabel: "Teammates", icon: Users, soon: true },
+  { href: "/teammates", label: "Find Teammates", compactLabel: "Teammates", icon: Users, soon: false },
 ];
 
 const MOBILE_DOCK_ITEMS = [

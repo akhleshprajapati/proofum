@@ -28,6 +28,7 @@ import {
   resumeToPlainText,
 } from "@/lib/resume-helpers";
 import { PREP_TRACKS, PrepTrack } from "@/lib/prep-sheets";
+import LivePulsePill from "@/components/LivePulsePill";
 
 interface TimelineItem {
   id: string;
@@ -454,10 +455,7 @@ export default function PersonalBuilderDashboard() {
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                 Builder Cockpit
               </h2>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-900/60">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                Live Browser State
-              </span>
+              <LivePulsePill />
             </div>
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Prioritized from your tracked deadlines, resume bullets, prep sheets, and attendance.
