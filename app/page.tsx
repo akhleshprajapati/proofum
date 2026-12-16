@@ -63,7 +63,7 @@ const WORKSPACE_MODULES = [
     href: "/learn",
     title: "Prep & Quiz",
     tag: "Study Hub",
-    desc: "Follow a 24-hour hackathon shipping playbook, track DSA & Core CS sheets, and take upcoming topic quizzes.",
+    desc: "Follow a 24-hour hackathon shipping playbook, track DSA & Core CS sheets, and take 5-minute timed topic quizzes.",
     icon: BookOpen,
     soon: false,
     cardClass:

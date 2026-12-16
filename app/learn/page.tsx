@@ -17,12 +17,12 @@ import {
   EyeOff,
   RotateCcw,
   Loader2,
-  Clock,
   Terminal,
   ArrowRight,
   AlertTriangle,
 } from "lucide-react";
 import { PREP_TRACKS, type PrepTrack } from "@/lib/prep-sheets";
+import TimedQuizStudio from "@/components/TimedQuizStudio";
 
 type LearnTab = "tips" | "sheets" | "quiz";
 type CreatorMode = "ai" | "manual";
@@ -199,7 +199,7 @@ export default function PrepAndQuizPage() {
           {[
             { step: "1", text: "Open 24-Hr Tips before a hackathon to follow an hour-by-hour shipping plan." },
             { step: "2", text: "Use Prep Sheets to tick off DSA/Core CS topics or generate a custom sheet." },
-            { step: "3", text: "Test your recall with timed skill quizzes (launching soon)." },
+            { step: "3", text: "Test your recall with 5-minute timed quizzes and weak-spot drills." },
           ].map((g) => (
             <div
               key={g.step}
@@ -252,8 +252,14 @@ export default function PrepAndQuizPage() {
           >
             <HelpCircle className="w-3.5 h-3.5" />
             Quiz
-            <span className="ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300">
-              Soon
+            <span
+              className={`ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                activeTab === "quiz"
+                  ? "bg-white/20 text-white"
+                  : "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300"
+              }`}
+            >
+              Live
             </span>
           </button>
         </div>
@@ -638,57 +644,8 @@ export default function PrepAndQuizPage() {
         </div>
       )}
 
-      {/* ==================== TAB 3: QUIZ (COMING SOON) ==================== */}
-      {activeTab === "quiz" && (
-        <section className="rounded-3xl bg-white dark:bg-[#111A2E] border border-[#DBEAFE] dark:border-slate-800 p-8 sm:p-10 shadow-xs space-y-5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/50 border border-violet-200 dark:border-violet-900/60 text-violet-700 dark:text-violet-300 text-xs font-semibold">
-            <Clock className="w-3.5 h-3.5" />
-            Coming Soon
-          </div>
-
-          <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white">
-              Interactive Technical Quizzes
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              Timed MCQ and concept-check quizzes for DSA patterns, OS, DBMS, Computer Networks, and hackathon pitching—scored instantly in your browser so you know what to revise next.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            {[
-              { title: "5-Min Topic Drills", desc: "Fast multiple-choice sets tied directly to each Prep Sheet topic." },
-              { title: "Instant Explanations", desc: "Clear breakdowns of why the right option works and where common traps sit." },
-              { title: "Weak-Spot Tracker", desc: "Local score history highlighting which concepts need another pass." },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl bg-[#F8FAFF] dark:bg-slate-900/70 border border-[#DBEAFE] dark:border-slate-800 p-4 space-y-1.5"
-              >
-                <p className="text-sm font-bold text-[#0F172A] dark:text-white">{item.title}</p>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-2 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => setActiveTab("sheets")}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1D4ED8] hover:bg-[#0F172A] text-white transition cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              Study Prep Sheets Meanwhile
-            </button>
-            <Link
-              href="/prep"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#EFF6FF] dark:bg-slate-800 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-slate-700 transition"
-            >
-              Practice Repo Defense
-            </Link>
-          </div>
-        </section>
-      )}
+      {/* ==================== TAB 3: TIMED QUIZ STUDIO ==================== */}
+      {activeTab === "quiz" && <TimedQuizStudio prepTracks={visibleStudyTracks} />}
     </main>
   );
 }
