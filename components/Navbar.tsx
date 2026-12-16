@@ -49,6 +49,7 @@ const MOBILE_DOCK_ITEMS = [
   { href: "/prep", label: "Repo", icon: Terminal },
   { href: "/learn", label: "Prep & Quiz", icon: BookOpen },
   { href: "/campus", label: "Campus", icon: GraduationCap },
+  { href: "/teammates", label: "Teammates", icon: Users },
 ];
 
 function applyTheme(choice: ThemeChoice) {
