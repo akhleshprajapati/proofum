@@ -1,32 +1,5 @@
 [
   {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-17",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Nov 19 - Dec 17, 2026). Themes: Enterprise, Fintech, Productivity."
-  },
-  {
     "id": "luma-clickh-gqb5",
     "title": "kickoff(): hack, demo, play FC27 at Fulham’s Craven Cottage",
     "platform": "Luma",
@@ -107,6 +80,33 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Dec 10 - 18, 2026). Themes: Education, Beginner Friendly, Productivity."
+  },
+  {
+    "id": "devpost-32133",
+    "title": "Creators AI Winter Challenge",
+    "platform": "Devpost",
+    "organizer": "Creators AI",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Nov 19 - Dec 18, 2026). Themes: Enterprise, Fintech, Productivity."
   },
   {
     "id": "devpost-32265",
@@ -709,37 +709,6 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Aug 23, 2026 - Jan 02, 2027). Themes: Music/Art, Beginner Friendly, Open Ended."
-  },
-  {
-    "id": "kaggle-nfl-big-data-bowl-2027",
-    "title": "NFL Big Data Bowl 2027",
-    "platform": "Kaggle",
-    "organizer": "The National Football League",
-    "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2027-01-06",
-    "deadlineConfirmed": true,
-    "prize": "100,000 Usd",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-5 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "AI / ML",
-      "Python",
-      "IoT / Hardware",
-      "Data Science"
-    ],
-    "description": "Uncover non-obvious linkages between Combine sensor tracking and regular-season NFL game performance"
   },
   {
     "id": "devfolio-startup-sengal-2026",
@@ -3384,6 +3353,36 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "kaggle-novartis-breastcancer",
+    "title": "Novartis - Breast Cancer Progression Prediction",
+    "platform": "Kaggle",
+    "organizer": "Novartis",
+    "url": "https://www.kaggle.com/competitions/novartis-breastcancer",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-03-18",
+    "deadlineConfirmed": true,
+    "prize": "50,000 Usd",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-5 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "AI / ML",
+      "Python",
+      "Data Science"
+    ],
+    "description": "Rank relative risk of earlier disease worsening from early clinical records"
   },
   {
     "id": "mlh-2027-rockethacks",
