@@ -602,33 +602,6 @@
     "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: AR/VR, Design, Education."
   },
   {
-    "id": "devfolio-skyvex",
-    "title": "SKYVEX'27",
-    "platform": "Devfolio",
-    "organizer": "SKYVEX'27",
-    "url": "https://skyvex.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: AI."
-  },
-  {
     "id": "devpost-32228",
     "title": "ConstructEd 2026",
     "platform": "Devpost",
@@ -767,6 +740,60 @@
       "Data Science"
     ],
     "description": "Uncover non-obvious linkages between Combine sensor tracking and regular-season NFL game performance"
+  },
+  {
+    "id": "devfolio-startup-sengal-2026",
+    "title": "Startup Sengal 2027",
+    "platform": "Devfolio",
+    "organizer": "Startup Sengal 2027",
+    "url": "https://startup-sengal-2026.devfolio.co",
+    "mode": "offline",
+    "city": "Chennai",
+    "deadline": "2027-01-07",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "SRM SEAD Ramapuram's biggest hackathon yet"
+  },
+  {
+    "id": "devfolio-skyvex",
+    "title": "SKYVEX'27",
+    "platform": "Devfolio",
+    "organizer": "SKYVEX'27",
+    "url": "https://skyvex.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-09",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devfolio builder hackathon (Online / Remote). Themes: AI."
   },
   {
     "id": "mlh-2027-hack-canada-2027",
