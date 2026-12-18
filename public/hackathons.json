@@ -162,6 +162,33 @@
     "description": "Devpost builder hackathon (Nov 30 - Dec 19, 2026). Themes: AR/VR, Beginner Friendly, Social Good."
   },
   {
+    "id": "devfolio-chain-forge",
+    "title": "Chain Forge",
+    "platform": "Devfolio",
+    "organizer": "Chain Forge",
+    "url": "https://chain-forge.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-19",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
+  },
+  {
     "id": "luma-p6twbphi",
     "title": "Ship Day : Build a Company in a Day - Airtribe",
     "platform": "Luma",
@@ -545,33 +572,6 @@
       "Open Innovation"
     ],
     "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ). Themes: HealthTech."
-  },
-  {
-    "id": "devpost-32282",
-    "title": "UrbanForge: Engineering Tomorrow's Cities",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://urbanforge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "UI / UX"
-    ],
-    "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: AR/VR, Design, Education."
   },
   {
     "id": "devpost-32228",
@@ -2129,6 +2129,34 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
+    "id": "mlh-2027-polyhacks-2027",
+    "title": "PolyHacks 2027",
+    "platform": "MLH",
+    "organizer": "Major League Hacking (2027 Season)",
+    "url": "https://www.mlh.com/events/polyhacks-2027.md",
+    "mode": "offline",
+    "city": "In-Person / Check Page",
+    "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
+    "prize": "MLH Swag & Track Prizes",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "beginner"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
     "id": "mlh-2027-hackbu",
     "title": "HackBU",
     "platform": "MLH",
@@ -2795,6 +2823,33 @@
     "description": "Devpost builder hackathon (Nov 15, 2026 - Feb 15, 2027). Themes: Databases, Web, Beginner Friendly."
   },
   {
+    "id": "devfolio-medtech-innovators-challenge",
+    "title": "MedTech Innovators Challenge",
+    "platform": "Devfolio",
+    "organizer": "MedTech Innovators Challenge",
+    "url": "https://medtech-innovators-challenge.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-02-17",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "The Next Frontier of Healthcare."
+  },
+  {
     "id": "devfolio-hack2027",
     "title": "HACK2027",
     "platform": "Devfolio",
@@ -3327,6 +3382,33 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
+    "id": "devpost-32197",
+    "title": "Nebius AI Builder Hackathon",
+    "platform": "Devpost",
+    "organizer": "nebius",
+    "url": "https://nebiusaibuilderhackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-03-11",
+    "deadlineConfirmed": true,
+    "prize": "$ 50,000",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Dec 18, 2026 - Mar 11, 2027). Themes: Machine Learning/AI, Beginner Friendly, Robotic Process Automation."
+  },
+  {
     "id": "kaggle-novartis-breastcancer",
     "title": "Novartis - Breast Cancer Progression Prediction",
     "platform": "Kaggle",
@@ -3693,33 +3775,6 @@
     "platform": "lablab.ai",
     "organizer": "lablab.ai / Starfield Labs",
     "url": "https://starfieldlabs.ai/ai-hackathons/replit-and-cursor-hackathon",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "Deadline not confirmed",
-    "deadlineConfirmed": false,
-    "prize": "AI Hackathon Cash & API Credits",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-6 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Global online AI & LLM builder hackathon from lablab.ai / Starfield Labs."
-  },
-  {
-    "id": "lablab-langflow-hackathon",
-    "title": "Build with Low-Code: Langflow Hack",
-    "platform": "lablab.ai",
-    "organizer": "lablab.ai / Starfield Labs",
-    "url": "https://starfieldlabs.ai/ai-hackathons/langflow-hackathon",
     "mode": "online",
     "city": "Online / Remote",
     "deadline": "Deadline not confirmed",
@@ -4152,6 +4207,33 @@
     "platform": "lablab.ai",
     "organizer": "lablab.ai / Starfield Labs",
     "url": "https://starfieldlabs.ai/ai-hackathons/lokahi-innovation-in-healthcare",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "Deadline not confirmed",
+    "deadlineConfirmed": false,
+    "prize": "AI Hackathon Cash & API Credits",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-6 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Global online AI & LLM builder hackathon from lablab.ai / Starfield Labs."
+  },
+  {
+    "id": "lablab-nyse-wired-physical-ai-hackathon",
+    "title": "NYSE Wired Physical AI Hackathon",
+    "platform": "lablab.ai",
+    "organizer": "lablab.ai / Starfield Labs",
+    "url": "https://starfieldlabs.ai/ai-hackathons/nyse-wired-physical-ai-hackathon",
     "mode": "online",
     "city": "Online / Remote",
     "deadline": "Deadline not confirmed",
