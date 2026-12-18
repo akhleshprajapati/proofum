@@ -54,33 +54,6 @@
     "description": "Devpost builder hackathon (Nov 19 - Dec 18, 2026). Themes: Enterprise, Fintech, Productivity."
   },
   {
-    "id": "devpost-32265",
-    "title": "Innovate for Impact",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://innovate-for-impact-32265.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Nov 29 - Dec 18, 2026). Themes: AR/VR, Beginner Friendly, Education."
-  },
-  {
     "id": "devpost-32318",
     "title": "Hack4Service: AcessHack",
     "platform": "Devpost",
@@ -106,6 +79,33 @@
       "UI / UX"
     ],
     "description": "Devpost builder hackathon (Dec 07 - 18, 2026). Themes: Design, Education, Health."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-18",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 02 - 18, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
     "id": "devpost-32057",
