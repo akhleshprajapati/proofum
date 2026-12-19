@@ -1,113 +1,5 @@
 [
   {
-    "id": "devpost-31480",
-    "title": "AI Agents for Founders Challenge — HETIC 2026",
-    "platform": "Devpost",
-    "organizer": "HETIC",
-    "url": "https://ai-agents-founders-hetic-26.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "€ 1,000",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Nov 04 - Dec 18, 2026). Themes: Low/No Code, Machine Learning/AI, Productivity."
-  },
-  {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Nov 19 - Dec 18, 2026). Themes: Enterprise, Fintech, Productivity."
-  },
-  {
-    "id": "devpost-32318",
-    "title": "Hack4Service: AcessHack",
-    "platform": "Devpost",
-    "organizer": "Hack4Service",
-    "url": "https://hack4service-neurohack.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "$ 35",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "UI / UX"
-    ],
-    "description": "Devpost builder hackathon (Dec 07 - 18, 2026). Themes: Design, Education, Health."
-  },
-  {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-18",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 02 - 18, 2026). Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
     "id": "devpost-32057",
     "title": "Ryze Hacks 2026",
     "platform": "Devpost",
@@ -297,6 +189,33 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 06 - 20, 2026). Themes: Beginner Friendly, Machine Learning/AI."
+  },
+  {
+    "id": "devpost-32132",
+    "title": "OVO Hack 48",
+    "platform": "Devpost",
+    "organizer": "Ovo Talent",
+    "url": "https://ovo-hack-48.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Dec 18 - 20, 2026). Themes: Beginner Friendly, Machine Learning/AI, Productivity."
   },
   {
     "id": "luma-8lkh4gy4",
@@ -519,6 +438,60 @@
     "description": "Devpost builder hackathon (Nov 01 - Dec 26, 2026). Themes: Beginner Friendly, IoT, Machine Learning/AI."
   },
   {
+    "id": "devpost-32335",
+    "title": "NeuroQuest - Exploring the Science of the Mind",
+    "platform": "Devpost",
+    "organizer": "GlobalInnovationLeague",
+    "url": "https://neuro-quest.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-26",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "UI / UX"
+    ],
+    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Databases, Design."
+  },
+  {
+    "id": "devpost-32337",
+    "title": "GenomeX: Decoding the Blueprint of Life",
+    "platform": "Devpost",
+    "organizer": "GlobalInnovationLeague",
+    "url": "https://genomex.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-26",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: AR/VR, Beginner Friendly, Education."
+  },
+  {
     "id": "devpost-32285",
     "title": "AI for Humanity",
     "platform": "Devpost",
@@ -572,6 +545,33 @@
       "Open Innovation"
     ],
     "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ). Themes: HealthTech."
+  },
+  {
+    "id": "devpost-32282",
+    "title": "UrbanForge: Engineering Tomorrow's Cities",
+    "platform": "Devpost",
+    "organizer": "GlobalInnovationLeague",
+    "url": "https://urbanforge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-28",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "UI / UX"
+    ],
+    "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: AR/VR, Design, Education."
   },
   {
     "id": "devpost-32228",
