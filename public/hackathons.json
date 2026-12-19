@@ -1,60 +1,5 @@
 [
   {
-    "id": "devfolio-chain-forge",
-    "title": "Chain Forge",
-    "platform": "Devfolio",
-    "organizer": "Chain Forge",
-    "url": "https://chain-forge.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-19",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
-  },
-  {
-    "id": "luma-p6twbphi",
-    "title": "Ship Day : Build a Company in a Day - Airtribe",
-    "platform": "Luma",
-    "organizer": "Airtribe",
-    "url": "https://lu.ma/p6twbphi",
-    "mode": "offline",
-    "city": "Bengaluru",
-    "deadline": "2026-12-19",
-    "deadlineConfirmed": true,
-    "prize": "Builder Prizes & Swag",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Builder hackathon hosted by Airtribe on Luma (Bengaluru)."
-  },
-  {
     "id": "devpost-31795",
     "title": "AccessED Hacks",
     "platform": "Devpost",
@@ -435,33 +380,6 @@
       "IoT / Hardware"
     ],
     "description": "Devpost builder hackathon (Nov 01 - Dec 26, 2026). Themes: Beginner Friendly, IoT, Machine Learning/AI."
-  },
-  {
-    "id": "devpost-32335",
-    "title": "NeuroQuest - Exploring the Science of the Mind",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://neuro-quest.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-26",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "UI / UX"
-    ],
-    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Databases, Design."
   },
   {
     "id": "devpost-32285",
@@ -1376,6 +1294,33 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "devpost-30455",
+    "title": "Cosmo Hacks 2026",
+    "platform": "Devpost",
+    "organizer": "Cosmo Hacks",
+    "url": "https://cosmohacks.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-18",
+    "deadlineConfirmed": true,
+    "prize": "$ 705",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 19, 2026 - Jan 18, 2027). Themes: Beginner Friendly, Open Ended, Education."
   },
   {
     "id": "devfolio-woc6",
