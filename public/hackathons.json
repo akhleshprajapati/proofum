@@ -1,5 +1,33 @@
 [
   {
+    "id": "devpost-31789",
+    "title": "STEM2Connect AI Hackathon",
+    "platform": "Devpost",
+    "organizer": "STEM2Connect",
+    "url": "https://stem2connect-online-hackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-20",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML",
+      "Web / Full-Stack"
+    ],
+    "description": "Devpost builder hackathon (Oct 17 - Dec 20, 2026). Themes: Beginner Friendly, Education, Web."
+  },
+  {
     "id": "devpost-31795",
     "title": "AccessED Hacks",
     "platform": "Devpost",
@@ -435,33 +463,6 @@
       "Open Innovation"
     ],
     "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ). Themes: HealthTech."
-  },
-  {
-    "id": "devpost-32282",
-    "title": "UrbanForge: Engineering Tomorrow's Cities",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://urbanforge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "UI / UX"
-    ],
-    "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: AR/VR, Design, Education."
   },
   {
     "id": "devpost-32228",
