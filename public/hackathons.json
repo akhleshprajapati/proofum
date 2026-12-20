@@ -1306,7 +1306,7 @@
     "city": "Online / Remote",
     "deadline": "2027-01-18",
     "deadlineConfirmed": true,
-    "prize": "$ 705",
+    "prize": "$ 700",
     "degrees": [
       "All Degrees"
     ],
@@ -1850,6 +1850,33 @@
       "Open Innovation"
     ],
     "description": "An official MLH Member Event"
+  },
+  {
+    "id": "devfolio-astrathon",
+    "title": "Astrathon",
+    "platform": "Devfolio",
+    "organizer": "Astrathon",
+    "url": "https://astrathon.devfolio.co",
+    "mode": "offline",
+    "city": "Hamirpur",
+    "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Beyond the Bounds of Possibility"
   },
   {
     "id": "devfolio-texus27",
