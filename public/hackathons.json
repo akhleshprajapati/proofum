@@ -27,33 +27,6 @@
     "description": "Devpost builder hackathon (Oct 17 - Dec 20, 2026). Themes: Beginner Friendly, Education, Social Good."
   },
   {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-20",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Nov 19 - Dec 20, 2026). Themes: Enterprise, Fintech, Productivity."
-  },
-  {
     "id": "devpost-32161",
     "title": "Hackstead: Winterfest",
     "platform": "Devpost",
@@ -81,60 +54,6 @@
     "description": "Devpost builder hackathon (Dec 06 - 20, 2026). Themes: Beginner Friendly, Machine Learning/AI."
   },
   {
-    "id": "devpost-32132",
-    "title": "OVO Hack 48",
-    "platform": "Devpost",
-    "organizer": "Ovo Talent",
-    "url": "https://ovo-hack-48.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-20",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Dec 18 - 20, 2026). Themes: Beginner Friendly, Machine Learning/AI, Productivity."
-  },
-  {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-20",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 02 - 20, 2026). Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
     "id": "devpost-30789",
     "title": "Arbiter Hacks V1",
     "platform": "Devpost",
@@ -160,6 +79,60 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Oct 20 - Dec 21, 2026). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
+  },
+  {
+    "id": "devpost-32133",
+    "title": "Creators AI Winter Challenge",
+    "platform": "Devpost",
+    "organizer": "Creators AI",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-21",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Nov 19 - Dec 21, 2026). Themes: Enterprise, Fintech, Productivity."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-21",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 02 - 21, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
     "id": "devpost-31572",
@@ -353,6 +326,33 @@
     "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Databases, Design."
   },
   {
+    "id": "devpost-32337",
+    "title": "GenomeX: Decoding the Blueprint of Life",
+    "platform": "Devpost",
+    "organizer": "GlobalInnovationLeague",
+    "url": "https://genomex.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-26",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: AR/VR, Beginner Friendly, Education."
+  },
+  {
     "id": "devpost-32285",
     "title": "AI for Humanity",
     "platform": "Devpost",
@@ -486,7 +486,7 @@
     "skills": [
       "Open Innovation"
     ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: No Restrictions."
+    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
   },
   {
     "id": "devpost-32231",
