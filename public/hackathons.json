@@ -1,32 +1,5 @@
 [
   {
-    "id": "devpost-30789",
-    "title": "Arbiter Hacks V1",
-    "platform": "Devpost",
-    "organizer": "Arbiter",
-    "url": "https://arbiter-hacks-v1.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-21",
-    "deadlineConfirmed": true,
-    "prize": "$ 7,800",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Oct 20 - Dec 21, 2026). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
-  },
-  {
     "id": "devpost-32133",
     "title": "Creators AI Winter Challenge",
     "platform": "Devpost",
@@ -325,6 +298,33 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: AR/VR, Beginner Friendly, Education."
+  },
+  {
+    "id": "devpost-32218",
+    "title": "Global Perceive Drawing Challenge",
+    "platform": "Devpost",
+    "organizer": "Perceive",
+    "url": "https://perceive-drawing-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-26",
+    "deadlineConfirmed": true,
+    "prize": "$ 50",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "UI / UX"
+    ],
+    "description": "Devpost builder hackathon (Nov 23 - Dec 26, 2026). Themes: Beginner Friendly, Design, Music/Art."
   },
   {
     "id": "devpost-32319",
@@ -1540,6 +1540,34 @@
       "Open Innovation"
     ],
     "description": "Connecting developers and innovation"
+  },
+  {
+    "id": "mlh-2027-lnmhacks-9-0",
+    "title": "LNMHacks 9.0",
+    "platform": "MLH",
+    "organizer": "Major League Hacking (2027 Season)",
+    "url": "https://www.mlh.com/events/lnmhacks-9-0.md",
+    "mode": "offline",
+    "city": "Jaipur",
+    "deadline": "2027-01-24",
+    "deadlineConfirmed": true,
+    "prize": "MLH Swag & Track Prizes",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "beginner"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Official MLH 2027 student hackathon (Jaipur). Free student entry."
   },
   {
     "id": "mlh-2027-hoya-hacks",
