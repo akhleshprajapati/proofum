@@ -81,34 +81,6 @@
     "description": "Devpost builder hackathon (Dec 02 - 22, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
-    "id": "luma-shipmas-with-codexsg",
-    "title": "Codex Community Hackathon - Singapore",
-    "platform": "Luma",
-    "organizer": "Brian Chew",
-    "url": "https://lu.ma/shipmas-with-codexsg",
-    "mode": "offline",
-    "city": "Singapore",
-    "deadline": "2026-12-22",
-    "deadlineConfirmed": true,
-    "prize": "Builder Prizes & Swag",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Builder hackathon hosted by Brian Chew on Luma (Singapore)."
-  },
-  {
     "id": "devpost-32093",
     "title": "FRONTIER//26",
     "platform": "Devpost",
@@ -268,9 +240,9 @@
       "free_entry"
     ],
     "skills": [
-      "UI / UX"
+      "AI / ML"
     ],
-    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Databases, Design."
+    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Beginner Friendly, Health, Machine Learning/AI."
   },
   {
     "id": "devpost-32337",
@@ -297,7 +269,7 @@
     "skills": [
       "Open Innovation"
     ],
-    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: AR/VR, Beginner Friendly, Education."
+    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Beginner Friendly, Education, Health."
   },
   {
     "id": "devpost-32218",
@@ -376,10 +348,9 @@
       "free_entry"
     ],
     "skills": [
-      "AI / ML",
-      "UI / UX"
+      "AI / ML"
     ],
-    "description": "Devpost builder hackathon (Dec 05 - 27, 2026). Themes: AR/VR, Beginner Friendly, Design."
+    "description": "Devpost builder hackathon (Dec 05 - 27, 2026). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
   },
   {
     "id": "devpost-32284",
@@ -458,9 +429,9 @@
       "free_entry"
     ],
     "skills": [
-      "UI / UX"
+      "AI / ML"
     ],
-    "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: AR/VR, Design, Education."
+    "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
   },
   {
     "id": "devpost-32228",
@@ -488,33 +459,6 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 08 - 29, 2026). Themes: Education, Machine Learning/AI, Open Ended."
-  },
-  {
-    "id": "devfolio-hack-mas",
-    "title": "hack-mas",
-    "platform": "Devfolio",
-    "organizer": "hack-mas",
-    "url": "https://hack-mas.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-30",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
   },
   {
     "id": "devpost-32231",
@@ -570,6 +514,33 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 08 - 31, 2026). Themes: AR/VR, Beginner Friendly, Machine Learning/AI."
+  },
+  {
+    "id": "devfolio-hack-mas",
+    "title": "hack-mas",
+    "platform": "Devfolio",
+    "organizer": "hack-mas",
+    "url": "https://hack-mas.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-31",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
   },
   {
     "id": "devpost-31108",
@@ -930,6 +901,34 @@
       "Cloud / DevOps"
     ],
     "description": "Devpost builder hackathon (Jul 18, 2026 - Jan 14, 2027). Themes: DevOps, Machine Learning/AI, Robotic Process Automation."
+  },
+  {
+    "id": "luma-ovixrq6q",
+    "title": "Lovable Hackathon with LSE Generate And YFL",
+    "platform": "Luma",
+    "organizer": "Hector Laine",
+    "url": "https://lu.ma/ovixrq6q",
+    "mode": "offline",
+    "city": "London",
+    "deadline": "2027-01-14",
+    "deadlineConfirmed": true,
+    "prize": "Builder Prizes & Swag",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Builder hackathon hosted by Hector Laine on Luma (London)."
   },
   {
     "id": "kaggle-name-that-llm",
@@ -1415,7 +1414,7 @@
     "city": "Online / Remote",
     "deadline": "2027-01-18",
     "deadlineConfirmed": true,
-    "prize": "$ 700",
+    "prize": "$ 1,700",
     "degrees": [
       "All Degrees"
     ],
@@ -1852,16 +1851,16 @@
     "description": "Nerve to Innovate"
   },
   {
-    "id": "devfolio-hackpulse-the-heist",
-    "title": "Hackpulse : The heist",
+    "id": "devfolio-hackjnu5",
+    "title": "HackJNU5.0",
     "platform": "Devfolio",
-    "organizer": "Hackpulse : The heist",
-    "url": "https://hackpulse-the-heist.devfolio.co",
+    "organizer": "HackJNU5.0",
+    "url": "https://hackjnu5.devfolio.co",
     "mode": "offline",
-    "city": "Jaipur",
+    "city": "New Delhi",
     "deadline": "2027-01-30",
     "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
+    "prize": "Prizes & Bounties",
     "degrees": [
       "All Degrees"
     ],
@@ -1874,9 +1873,9 @@
       "free_entry"
     ],
     "skills": [
-      "AI / ML"
+      "Open Innovation"
     ],
-    "description": "Built it. Ship it. Win it."
+    "description": "Devfolio builder hackathon (New Delhi). Themes: Open Track."
   },
   {
     "id": "devfolio-hackcelerate27",
@@ -1960,34 +1959,6 @@
       "Open Innovation"
     ],
     "description": "Builder hackathon hosted by Quinton Wall on Luma (San Francisco)."
-  },
-  {
-    "id": "luma-xjd0fs6x",
-    "title": "HACKCEPTION: A hack within a hack 🌀",
-    "platform": "Luma",
-    "organizer": "Rachel Macnaghten",
-    "url": "https://lu.ma/xjd0fs6x",
-    "mode": "offline",
-    "city": "London",
-    "deadline": "2027-01-30",
-    "deadlineConfirmed": true,
-    "prize": "Builder Prizes & Swag",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Builder hackathon hosted by Rachel Macnaghten on Luma (London)."
   },
   {
     "id": "devfolio-makeathon-9",
@@ -3099,6 +3070,33 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
+    "id": "devfolio-hackpulse-the-heist",
+    "title": "Hackpulse : The heist",
+    "platform": "Devfolio",
+    "organizer": "Hackpulse : The heist",
+    "url": "https://hackpulse-the-heist.devfolio.co",
+    "mode": "offline",
+    "city": "Jaipur",
+    "deadline": "2027-02-27",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Built it. Ship it. Win it."
+  },
+  {
     "id": "devfolio-doubleslash5",
     "title": "doubleSlash 5.0",
     "platform": "Devfolio",
@@ -3658,33 +3656,6 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
-    "id": "devfolio-touch-some-grass",
-    "title": "Touch Some Grass",
-    "platform": "Devfolio",
-    "organizer": "Touch Some Grass",
-    "url": "https://touch-some-grass.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2027-03-30",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "IoT / Hardware"
-    ],
-    "description": "Touch grass. Touch hardware. Ship it."
   },
   {
     "id": "mlh-2027-diamondhacks",
