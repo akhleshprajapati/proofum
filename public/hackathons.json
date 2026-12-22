@@ -1,32 +1,5 @@
 [
   {
-    "id": "devpost-31572",
-    "title": "Codegeist 2026: Build with context. Ship with confidence.",
-    "platform": "Devpost",
-    "organizer": "Atlassian",
-    "url": "https://codegeist2026.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-22",
-    "deadlineConfirmed": true,
-    "prize": "$ 120,000",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Oct 27 - Dec 22, 2026). Themes: Machine Learning/AI, Enterprise, Productivity."
-  },
-  {
     "id": "devpost-32133",
     "title": "Creators AI Winter Challenge",
     "platform": "Devpost",
@@ -34,7 +7,7 @@
     "url": "https://creators-ai-winter-challenge.devpost.com/",
     "mode": "online",
     "city": "Online / Remote",
-    "deadline": "2026-12-22",
+    "deadline": "2026-12-23",
     "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
@@ -51,7 +24,7 @@
     "skills": [
       "AI / ML"
     ],
-    "description": "Devpost builder hackathon (Nov 19 - Dec 22, 2026). Themes: Enterprise, Fintech, Productivity."
+    "description": "Devpost builder hackathon (Nov 19 - Dec 23, 2026). Themes: Enterprise, Fintech, Productivity."
   },
   {
     "id": "devpost-32134",
@@ -61,7 +34,7 @@
     "url": "https://devwoc.devpost.com/",
     "mode": "online",
     "city": "Online / Remote",
-    "deadline": "2026-12-22",
+    "deadline": "2026-12-23",
     "deadlineConfirmed": true,
     "prize": "$ 0",
     "degrees": [
@@ -78,7 +51,7 @@
     "skills": [
       "Open Innovation"
     ],
-    "description": "Devpost builder hackathon (Dec 02 - 22, 2026). Themes: Enterprise, Low/No Code, Productivity."
+    "description": "Devpost builder hackathon (Dec 02 - 23, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
     "id": "devpost-32093",
@@ -1764,6 +1737,34 @@
     "description": "Devpost builder hackathon (Dec 01, 2026 - Jan 25, 2027). Themes: Machine Learning/AI, Communication, Voice skills."
   },
   {
+    "id": "devpost-32423",
+    "title": "Learn AR with SPECS",
+    "platform": "Devpost",
+    "organizer": "Devpost",
+    "url": "https://learn-specs.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-25",
+    "deadlineConfirmed": true,
+    "prize": "$ 2,500",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML",
+      "UI / UX"
+    ],
+    "description": "Devpost builder hackathon (Dec 22, 2026 - Jan 25, 2027). Themes: AR/VR, Machine Learning/AI, Design."
+  },
+  {
     "id": "kaggle-santa-2026",
     "title": "Santa 2026 - The Elf Calculator",
     "platform": "Kaggle",
@@ -2331,7 +2332,7 @@
     "city": "Online / Remote",
     "deadline": "2027-02-01",
     "deadlineConfirmed": true,
-    "prize": "$ 65,000",
+    "prize": "$ 66,000",
     "degrees": [
       "All Degrees"
     ],
@@ -3236,34 +3237,6 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
-    "id": "mlh-2027-hackhers",
-    "title": "HackHERS",
-    "platform": "MLH",
-    "organizer": "Major League Hacking (2027 Season)",
-    "url": "https://www.mlh.com/events/hackhers-85.md",
-    "mode": "offline",
-    "city": "In-Person / Check Page",
-    "deadline": "2027-02-28",
-    "deadlineConfirmed": true,
-    "prize": "MLH Swag & Track Prizes",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "beginner"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
     "id": "mlh-2027-revolutionuc",
     "title": "RevolutionUC",
     "platform": "MLH",
@@ -3297,6 +3270,34 @@
     "platform": "MLH",
     "organizer": "Major League Hacking (2027 Season)",
     "url": "https://www.mlh.com/events/wichacks-0e.md",
+    "mode": "offline",
+    "city": "In-Person / Check Page",
+    "deadline": "2027-02-28",
+    "deadlineConfirmed": true,
+    "prize": "MLH Swag & Track Prizes",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "beginner"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "mlh-2027-hackhers",
+    "title": "HackHERS",
+    "platform": "MLH",
+    "organizer": "Major League Hacking (2027 Season)",
+    "url": "https://www.mlh.com/events/hackhers-85.md",
     "mode": "offline",
     "city": "In-Person / Check Page",
     "deadline": "2027-02-28",
