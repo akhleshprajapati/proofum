@@ -1,59 +1,5 @@
 [
   {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-23",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Nov 19 - Dec 23, 2026). Themes: Enterprise, Fintech, Productivity."
-  },
-  {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-23",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 02 - 23, 2026). Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
     "id": "devpost-32093",
     "title": "FRONTIER//26",
     "platform": "Devpost",
@@ -81,6 +27,33 @@
     "description": "Devpost builder hackathon (Dec 04 - 24, 2026). Themes: Machine Learning/AI, Beginner Friendly, Low/No Code."
   },
   {
+    "id": "devpost-32133",
+    "title": "Creators AI Winter Challenge",
+    "platform": "Devpost",
+    "organizer": "Creators AI",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-24",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Nov 19 - Dec 24, 2026). Themes: Enterprise, Fintech, Productivity."
+  },
+  {
     "id": "devpost-32017",
     "title": "Inceptrix 3.0",
     "platform": "Devpost",
@@ -106,6 +79,33 @@
       "Web / Full-Stack"
     ],
     "description": "Devpost builder hackathon (Nov 05 - Dec 24, 2026). Themes: Beginner Friendly, Education, Web."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-24",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 02 - 24, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
     "id": "luma-zojyqlj3",
@@ -353,33 +353,6 @@
     "description": "Devpost builder hackathon (Dec 20 - 27, 2026). Themes: Beginner Friendly, Fintech, Machine Learning/AI."
   },
   {
-    "id": "devfolio-chiangmai",
-    "title": "ETHChiangmai & Longevity Hackathon 2026",
-    "platform": "Devfolio",
-    "organizer": "ETHChiangmai & Longevity Hackathon 2026",
-    "url": "https://chiangmai.devfolio.co",
-    "mode": "offline",
-    "city": "4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ",
-    "deadline": "2026-12-27",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ). Themes: HealthTech."
-  },
-  {
     "id": "devpost-32282",
     "title": "UrbanForge: Engineering Tomorrow's Cities",
     "platform": "Devpost",
@@ -623,6 +596,34 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "luma-6wjswjqu",
+    "title": "Bruno Product Hackathon - 2027",
+    "platform": "Luma",
+    "organizer": "Ganesh Patil",
+    "url": "https://lu.ma/6wjswjqu",
+    "mode": "offline",
+    "city": "Bengaluru",
+    "deadline": "2027-01-09",
+    "deadlineConfirmed": true,
+    "prize": "Builder Prizes & Swag",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "UI / UX"
+    ],
+    "description": "Builder hackathon hosted by Ganesh Patil on Luma (Bengaluru)."
   },
   {
     "id": "mlh-2027-hack-canada-2027",
@@ -2905,6 +2906,33 @@
     "description": "Devpost builder hackathon (Nov 15, 2026 - Feb 15, 2027). Themes: Databases, Web, Beginner Friendly."
   },
   {
+    "id": "devfolio-medtech-innovators-challenge",
+    "title": "MedTech Innovators Challenge",
+    "platform": "Devfolio",
+    "organizer": "MedTech Innovators Challenge",
+    "url": "https://medtech-innovators-challenge.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-02-17",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "The Next Frontier of Healthcare."
+  },
+  {
     "id": "devfolio-hack2027",
     "title": "HACK2027",
     "platform": "Devfolio",
@@ -2988,6 +3016,34 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
+    "id": "mlh-2027-dotslash-10-0",
+    "title": "DotSlash 10.0",
+    "platform": "MLH",
+    "organizer": "Major League Hacking (2027 Season)",
+    "url": "https://www.mlh.com/events/dotslash-10-0.md",
+    "mode": "offline",
+    "city": "Surat",
+    "deadline": "2027-02-21",
+    "deadlineConfirmed": true,
+    "prize": "MLH Swag & Track Prizes",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "beginner"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Official MLH 2027 student hackathon (Surat). Free student entry."
+  },
+  {
     "id": "mlh-2027-ticket-to-hack",
     "title": "Ticket to Hack",
     "platform": "MLH",
@@ -3069,6 +3125,34 @@
       "AI / ML"
     ],
     "description": "Built it. Ship it. Win it."
+  },
+  {
+    "id": "luma-anthropic-postman-ldn-hack",
+    "title": "Agents & APIs Hackathon London - Postman x Claude",
+    "platform": "Luma",
+    "organizer": "tokens&",
+    "url": "https://lu.ma/anthropic-postman-LDN-hack",
+    "mode": "offline",
+    "city": "London",
+    "deadline": "2027-02-27",
+    "deadlineConfirmed": true,
+    "prize": "Builder Prizes & Swag",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Builder hackathon hosted by tokens& on Luma (London)."
   },
   {
     "id": "devfolio-doubleslash5",
