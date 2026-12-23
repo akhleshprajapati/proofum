@@ -2765,34 +2765,6 @@
     "description": "Manifest The Unbuilt"
   },
   {
-    "id": "mlh-2027-impacthack-mumbai",
-    "title": "ImpactHack Mumbai",
-    "platform": "MLH",
-    "organizer": "Major League Hacking (2027 Season)",
-    "url": "https://www.mlh.com/events/impacthack-mumbai.md",
-    "mode": "offline",
-    "city": "Mumbai",
-    "deadline": "2027-02-14",
-    "deadlineConfirmed": true,
-    "prize": "MLH Swag & Track Prizes",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "beginner"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Official MLH 2027 student hackathon (Mumbai). Free student entry."
-  },
-  {
     "id": "mlh-2027-innovateher",
     "title": "InnovateHer",
     "platform": "MLH",
@@ -2875,6 +2847,34 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "mlh-2027-impacthack-mumbai",
+    "title": "ImpactHack Mumbai",
+    "platform": "MLH",
+    "organizer": "Major League Hacking (2027 Season)",
+    "url": "https://www.mlh.com/events/impacthack-mumbai.md",
+    "mode": "offline",
+    "city": "Mumbai",
+    "deadline": "2027-02-14",
+    "deadlineConfirmed": true,
+    "prize": "MLH Swag & Track Prizes",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "beginner"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Official MLH 2027 student hackathon (Mumbai). Free student entry."
   },
   {
     "id": "devpost-31905",
