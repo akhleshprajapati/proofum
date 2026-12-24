@@ -27,60 +27,6 @@
     "description": "Devpost builder hackathon (Dec 04 - 24, 2026). Themes: Machine Learning/AI, Beginner Friendly, Low/No Code."
   },
   {
-    "id": "devpost-32133",
-    "title": "Creators AI Winter Challenge",
-    "platform": "Devpost",
-    "organizer": "Creators AI",
-    "url": "https://creators-ai-winter-challenge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-24",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Nov 19 - Dec 24, 2026). Themes: Enterprise, Fintech, Productivity."
-  },
-  {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-24",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 02 - 24, 2026). Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
     "id": "devpost-31972",
     "title": "SLAY HACKS",
     "platform": "Devpost",
@@ -106,6 +52,60 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Nov 07 - Dec 25, 2026). Themes: Beginner Friendly, Open Ended, Machine Learning/AI."
+  },
+  {
+    "id": "devpost-32133",
+    "title": "Creators AI Winter Challenge",
+    "platform": "Devpost",
+    "organizer": "Creators AI",
+    "url": "https://creators-ai-winter-challenge.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Nov 19 - Dec 25, 2026). Themes: Enterprise, Fintech, Productivity."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-25",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 02 - 25, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
     "id": "devpost-31787",
@@ -405,33 +405,6 @@
       "Web / Full-Stack"
     ],
     "description": "Devpost builder hackathon (Dec 01 - 31, 2026). Themes: Machine Learning/AI, Open Ended, Web."
-  },
-  {
-    "id": "devpost-32230",
-    "title": "HackTheFashion Global'26",
-    "platform": "Devpost",
-    "organizer": "AI SKILLS LAB KIET",
-    "url": "https://hackthefashion-global-26.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-31",
-    "deadlineConfirmed": true,
-    "prize": "$ 5,000",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Dec 08 - 31, 2026). Themes: AR/VR, Beginner Friendly, Machine Learning/AI."
   },
   {
     "id": "devfolio-hack-mas",
@@ -1017,6 +990,34 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
+    "id": "luma-g95x09fh",
+    "title": "Open Terminal Bengaluru: Pre-Hackathon Workshop | Quad AI x ELECCIO",
+    "platform": "Luma",
+    "organizer": "QUAD AI",
+    "url": "https://lu.ma/g95x09fh",
+    "mode": "offline",
+    "city": "Bengaluru",
+    "deadline": "2027-01-16",
+    "deadlineConfirmed": true,
+    "prize": "Builder Prizes & Swag",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Builder hackathon hosted by QUAD AI on Luma (Bengaluru)."
+  },
+  {
     "id": "luma-f44v2zsw",
     "title": "Builders Hackathon",
     "platform": "Luma",
@@ -1518,6 +1519,33 @@
     "description": "Reducing the resources required for quantum applications"
   },
   {
+    "id": "devpost-32230",
+    "title": "HackTheFashion Global'26",
+    "platform": "Devpost",
+    "organizer": "AI SKILLS LAB KIET",
+    "url": "https://hackthefashion-global-26.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-21",
+    "deadlineConfirmed": true,
+    "prize": "$ 5,000",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Dec 08, 2026 - Jan 21, 2027). Themes: AR/VR, Beginner Friendly, Machine Learning/AI."
+  },
+  {
     "id": "devfolio-hack-nexus",
     "title": "Hack Nexus 2027",
     "platform": "Devfolio",
@@ -1736,6 +1764,34 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "luma-yfsjkv2u",
+    "title": "Deploy RL: Street Fighter Hackathon & Talent Draft",
+    "platform": "Luma",
+    "organizer": "Dominic Norton",
+    "url": "https://lu.ma/yfsjkv2u",
+    "mode": "offline",
+    "city": "London",
+    "deadline": "2027-01-24",
+    "deadlineConfirmed": true,
+    "prize": "Builder Prizes & Swag",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Builder hackathon hosted by Dominic Norton on Luma (London)."
   },
   {
     "id": "devpost-31893",
@@ -3492,13 +3548,13 @@
     "description": "Kintsugi of Paragons"
   },
   {
-    "id": "devfolio-diversion2k27",
-    "title": "Diversion 2k27",
+    "id": "devfolio-day-zero27",
+    "title": "DAY ZERO 2027",
     "platform": "Devfolio",
-    "organizer": "Diversion 2k27",
-    "url": "https://diversion2k27.devfolio.co",
+    "organizer": "DAY ZERO 2027",
+    "url": "https://day-zero27.devfolio.co",
     "mode": "offline",
-    "city": "Bidhannagar",
+    "city": "Vallikavu",
     "deadline": "2027-03-07",
     "deadlineConfirmed": true,
     "prize": "Cash Prizes & Bounties",
@@ -3516,7 +3572,7 @@
     "skills": [
       "Open Innovation"
     ],
-    "description": "The City Is Yours. The Game Is Ours."
+    "description": "Every Venture Starts Somewhere. Yours Starts Here."
   },
   {
     "id": "mlh-2027-henhacks",
