@@ -1046,6 +1046,34 @@
     "description": "Builder hackathon hosted by Visualist on Luma (London)."
   },
   {
+    "id": "luma-47pikxpr",
+    "title": "House London! #4 | Data Hackathon",
+    "platform": "Luma",
+    "organizer": "Jam Coombes",
+    "url": "https://lu.ma/47pikxpr",
+    "mode": "offline",
+    "city": "London",
+    "deadline": "2027-01-16",
+    "deadlineConfirmed": true,
+    "prize": "Builder Prizes & Swag",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry",
+      "no_ppt"
+    ],
+    "skills": [
+      "Data Science"
+    ],
+    "description": "Builder hackathon hosted by Jam Coombes on Luma (London)."
+  },
+  {
     "id": "devpost-32103",
     "title": "Syntax Hacks 2026",
     "platform": "Devpost",
