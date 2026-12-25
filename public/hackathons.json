@@ -434,6 +434,33 @@
     "description": "Devpost builder hackathon (Aug 23, 2026 - Jan 02, 2027). Themes: Music/Art, Beginner Friendly, Open Ended."
   },
   {
+    "id": "devpost-32062",
+    "title": "CodeTheCure Winter Hackathon: Advancing the Future of Oncology",
+    "platform": "Devpost",
+    "organizer": "CodeTheCure",
+    "url": "https://codethecure-winter-hackathon.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-06",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 19, 2026 - Jan 06, 2027). Themes: Education, Health, Beginner Friendly."
+  },
+  {
     "id": "devfolio-startup-sengal-2026",
     "title": "Startup Sengal 2027",
     "platform": "Devfolio",
@@ -3576,33 +3603,6 @@
     "description": "Every Venture Starts Somewhere. Yours Starts Here."
   },
   {
-    "id": "devfolio-diversion2k27",
-    "title": "Diversion 2k27",
-    "platform": "Devfolio",
-    "organizer": "Diversion 2k27",
-    "url": "https://diversion2k27.devfolio.co",
-    "mode": "offline",
-    "city": "Bidhannagar",
-    "deadline": "2027-03-07",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "The City Is Yours. The Game Is Ours."
-  },
-  {
     "id": "mlh-2027-henhacks",
     "title": "HenHacks",
     "platform": "MLH",
@@ -3684,6 +3684,33 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 18, 2026 - Mar 11, 2027). Themes: Machine Learning/AI, Beginner Friendly, Robotic Process Automation."
+  },
+  {
+    "id": "devfolio-binary-v3",
+    "title": "Binary v3",
+    "platform": "Devfolio",
+    "organizer": "Binary v3",
+    "url": "https://binary-v3.devfolio.co",
+    "mode": "offline",
+    "city": "Kalyani",
+    "deadline": "2027-03-14",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "It's as easy as 01 10 11"
   },
   {
     "id": "kaggle-novartis-breastcancer",
