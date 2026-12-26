@@ -55,33 +55,6 @@
     "description": "Devpost builder hackathon (Dec 02 - 26, 2026). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
-    "id": "devpost-32334",
-    "title": "BioDiscovery: Exploring the Science of Life",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://biodiscovery.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-26",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 05 - 26, 2026). Themes: Beginner Friendly, Education, Health."
-  },
-  {
     "id": "devpost-32319",
     "title": "ForgeHacks December 2026",
     "platform": "Devpost",
@@ -188,60 +161,6 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 21 - 27, 2026). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
-  },
-  {
-    "id": "devfolio-chiangmai",
-    "title": "ETHChiangmai & Longevity Hackathon 2026",
-    "platform": "Devfolio",
-    "organizer": "ETHChiangmai & Longevity Hackathon 2026",
-    "url": "https://chiangmai.devfolio.co",
-    "mode": "offline",
-    "city": "4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ",
-    "deadline": "2026-12-27",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devfolio builder hackathon (4Seas Nimman Coliving Coworking Space Nimmana Haeminda Road ). Themes: HealthTech."
-  },
-  {
-    "id": "devfolio-texus27",
-    "title": "Texus 2027",
-    "platform": "Devfolio",
-    "organizer": "Texus 2027",
-    "url": "https://texus27.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2026-12-27",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "24 Hours. Infinite Possibilities."
   },
   {
     "id": "devpost-32060",
@@ -460,6 +379,33 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Aug 23, 2026 - Jan 02, 2027). Themes: Music/Art, Beginner Friendly, Open Ended."
+  },
+  {
+    "id": "devfolio-uec-buildfest",
+    "title": "UEC BuildFest Hackathon 2027",
+    "platform": "Devfolio",
+    "organizer": "UEC BuildFest Hackathon 2027",
+    "url": "https://uec-buildfest.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-03",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "24-Hour Flagship Offline Hackathon by GDG on Campus – UEC Ujjain"
   },
   {
     "id": "devfolio-incursion-of-coders-hackathon-hour",
@@ -902,6 +848,33 @@
       "Cloud / DevOps"
     ],
     "description": "Devpost builder hackathon (Jul 18, 2026 - Jan 14, 2027). Themes: DevOps, Machine Learning/AI, Robotic Process Automation."
+  },
+  {
+    "id": "devpost-32296",
+    "title": "12 days of AI",
+    "platform": "Devpost",
+    "organizer": "Westwood AI Club",
+    "url": "https://12-days-of-ai.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-14",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Dec 25, 2026 - Jan 14, 2027). Themes: Beginner Friendly, Machine Learning/AI, Open Ended."
   },
   {
     "id": "luma-ovixrq6q",
@@ -3241,16 +3214,16 @@
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
   },
   {
-    "id": "luma-anthropic-postman-ldn-hack",
-    "title": "Agents & APIs Hackathon London - Postman x Claude",
-    "platform": "Luma",
-    "organizer": "tokens&",
-    "url": "https://lu.ma/anthropic-postman-LDN-hack",
+    "id": "devfolio-hackpulse-the-heist",
+    "title": "Hackpulse : The heist",
+    "platform": "Devfolio",
+    "organizer": "Hackpulse : The heist",
+    "url": "https://hackpulse-the-heist.devfolio.co",
     "mode": "offline",
-    "city": "London",
+    "city": "Jaipur",
     "deadline": "2027-02-27",
     "deadlineConfirmed": true,
-    "prize": "Builder Prizes & Swag",
+    "prize": "Cash Prizes & Bounties",
     "degrees": [
       "All Degrees"
     ],
@@ -3260,13 +3233,12 @@
     "teamSize": "1-4 Members",
     "requiresResume": false,
     "tags": [
-      "free_entry",
-      "no_ppt"
+      "free_entry"
     ],
     "skills": [
-      "Open Innovation"
+      "AI / ML"
     ],
-    "description": "Builder hackathon hosted by tokens& on Luma (London)."
+    "description": "Built it. Ship it. Win it."
   },
   {
     "id": "devfolio-doubleslash5",
