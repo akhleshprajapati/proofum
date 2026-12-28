@@ -1,34 +1,5 @@
 [
   {
-    "id": "devpost-32274",
-    "title": "NeuroAI Hackathon",
-    "platform": "Devpost",
-    "organizer": "NeuroAI Initiative",
-    "url": "https://neuroai-hackathon.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-27",
-    "deadlineConfirmed": true,
-    "prize": "$ 50",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML",
-      "Web / Full-Stack",
-      "Mobile / Android"
-    ],
-    "description": "Devpost builder hackathon (Dec 13 - 27, 2026). Themes: Machine Learning/AI, Mobile, Web."
-  },
-  {
     "id": "devpost-32060",
     "title": "Silicon Valley Buildathon",
     "platform": "Devpost",
@@ -353,6 +324,33 @@
       "Open Innovation"
     ],
     "description": "Out of the Box, Beyond Intelligence"
+  },
+  {
+    "id": "devpost-32067",
+    "title": "HackTheCure",
+    "platform": "Devpost",
+    "organizer": "HackTheCure",
+    "url": "https://hackthecure.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-03",
+    "deadlineConfirmed": true,
+    "prize": "$CAD 1,900",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 27, 2026 - Jan 03, 2027). Themes: Beginner Friendly, Health, Social Good."
   },
   {
     "id": "devfolio-uec-buildfest",
@@ -1655,33 +1653,6 @@
       "Open Innovation"
     ],
     "description": "Central India's Biggest Hack Day"
-  },
-  {
-    "id": "devfolio-hack-with-gdg-s4",
-    "title": "HACK WITH GDG S4",
-    "platform": "Devfolio",
-    "organizer": "HACK WITH GDG S4",
-    "url": "https://hack-with-gdg-s4.devfolio.co",
-    "mode": "offline",
-    "city": "KSR Kalvi Nagar",
-    "deadline": "2027-01-24",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Challenge Reality. Build What's Next."
   },
   {
     "id": "devfolio-hack-1736",
@@ -3073,6 +3044,33 @@
       "Web / Full-Stack"
     ],
     "description": "Devpost builder hackathon (Nov 15, 2026 - Feb 15, 2027). Themes: Databases, Web, Beginner Friendly."
+  },
+  {
+    "id": "devfolio-hack-with-gdg-s4",
+    "title": "HACK WITH GDG S4",
+    "platform": "Devfolio",
+    "organizer": "HACK WITH GDG S4",
+    "url": "https://hack-with-gdg-s4.devfolio.co",
+    "mode": "offline",
+    "city": "KSR Kalvi Nagar",
+    "deadline": "2027-02-15",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Challenge Reality. Build What's Next."
   },
   {
     "id": "devfolio-hack2027",
