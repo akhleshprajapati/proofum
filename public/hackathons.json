@@ -1,114 +1,5 @@
 [
   {
-    "id": "devpost-32060",
-    "title": "Silicon Valley Buildathon",
-    "platform": "Devpost",
-    "organizer": "Silicon Hacks Team",
-    "url": "https://silicon-valley-buildathon.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "$ 500",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Nov 08 - Dec 28, 2026). Themes: Open Ended, Beginner Friendly, Low/No Code."
-  },
-  {
-    "id": "devpost-32134",
-    "title": "Dev Winter of Creativity",
-    "platform": "Devpost",
-    "organizer": "Hackspire AI",
-    "url": "https://devwoc.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 02 - 28, 2026). Themes: Enterprise, Low/No Code, Productivity."
-  },
-  {
-    "id": "devpost-32282",
-    "title": "UrbanForge: Engineering Tomorrow's Cities",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://urbanforge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Dec 01 - 28, 2026). Themes: Beginner Friendly, Machine Learning/AI, Social Good."
-  },
-  {
-    "id": "devpost-32387",
-    "title": "Agora Edtech Sprint (HCM)",
-    "platform": "Devpost",
-    "organizer": "VisionTech",
-    "url": "https://agora-edtech-sprint-hcm.devpost.com/",
-    "mode": "offline",
-    "city": "Vietnam",
-    "deadline": "2026-12-28",
-    "deadlineConfirmed": true,
-    "prize": "$ 8,000",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Web / Full-Stack",
-      "Cloud / DevOps"
-    ],
-    "description": "Devpost builder hackathon (Dec 22 - 28, 2026). Themes: Communication, DevOps, Web."
-  },
-  {
     "id": "devpost-32228",
     "title": "ConstructEd 2026",
     "platform": "Devpost",
@@ -134,6 +25,60 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 08 - 29, 2026). Themes: Education, Machine Learning/AI, Open Ended."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-29",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 02 - 29, 2026). Themes: Enterprise, Low/No Code, Productivity."
+  },
+  {
+    "id": "devfolio-hacksprint-3",
+    "title": "Hacksprint 3.0",
+    "platform": "Devfolio",
+    "organizer": "Hacksprint 3.0",
+    "url": "https://hacksprint-3.devfolio.co",
+    "mode": "offline",
+    "city": "In-Person / Check Page",
+    "deadline": "2026-12-29",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Build Bold. Ride Beyond."
   },
   {
     "id": "devpost-32335",
@@ -243,6 +188,33 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Nov 29 - Dec 31, 2026). Themes: Beginner Friendly, Low/No Code, Open Ended."
+  },
+  {
+    "id": "devpost-31734",
+    "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
+    "platform": "Devpost",
+    "organizer": "COLORSTACKatFIU",
+    "url": "https://305codefestdec2026.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-31",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 01 - 31, 2026). Themes: Beginner Friendly, Cybersecurity, Education."
   },
   {
     "id": "devfolio-hack-mas",
@@ -485,7 +457,7 @@
     "skills": [
       "Open Innovation"
     ],
-    "description": "Devfolio builder hackathon (Online / Remote). Themes: HealthTech."
+    "description": "Devfolio builder hackathon (Online / Remote). Themes: Open Track."
   },
   {
     "id": "mlh-2027-br-beufhx-10-0",
@@ -1904,6 +1876,33 @@
     "description": "Devpost builder hackathon (Dec 22, 2026 - Jan 25, 2027). Themes: AR/VR, Machine Learning/AI, Design."
   },
   {
+    "id": "devpost-32141",
+    "title": "unihacks",
+    "platform": "Devpost",
+    "organizer": "VidOpt LLC",
+    "url": "https://unihacks-youth.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-25",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Nov 15, 2026 - Jan 25, 2027). Themes: Beginner Friendly, Education, Social Good."
+  },
+  {
     "id": "kaggle-santa-2026",
     "title": "Santa 2026 - The Elf Calculator",
     "platform": "Kaggle",
@@ -2544,33 +2543,6 @@
       "Open Innovation"
     ],
     "description": "Devfolio builder hackathon (Myladi). Themes: Open Track."
-  },
-  {
-    "id": "devfolio-hacksprint-3",
-    "title": "Hacksprint 3.0",
-    "platform": "Devfolio",
-    "organizer": "Hacksprint 3.0",
-    "url": "https://hacksprint-3.devfolio.co",
-    "mode": "offline",
-    "city": "In-Person / Check Page",
-    "deadline": "2027-02-06",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Build Bold. Ride Beyond."
   },
   {
     "id": "devfolio-convergence2027",
