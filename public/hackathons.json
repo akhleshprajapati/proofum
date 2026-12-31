@@ -82,6 +82,33 @@
     "description": "Devpost builder hackathon (Nov 29 - Dec 31, 2026). Themes: Beginner Friendly, Low/No Code, Open Ended."
   },
   {
+    "id": "devpost-27097",
+    "title": "evensonarisnord",
+    "platform": "Devpost",
+    "organizer": "HoustonHacks2026",
+    "url": "https://evensonarisnord.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2026-12-31",
+    "deadlineConfirmed": true,
+    "prize": "$ 150",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 31, 2026). Themes: Communication, Databases."
+  },
+  {
     "id": "devpost-31734",
     "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
     "platform": "Devpost",
@@ -242,33 +269,6 @@
       "Web / Full-Stack"
     ],
     "description": "Devpost builder hackathon (Dec 20, 2026 - Jan 03, 2027). Themes: Education, Gaming, Web."
-  },
-  {
-    "id": "devpost-32470",
-    "title": "VentureForge: Winter Break Startup Challenge",
-    "platform": "Devpost",
-    "organizer": "GlobalInnovationLeague",
-    "url": "https://ventureforge.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2027-01-03",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 27, 2026 - Jan 03, 2027). Themes: Beginner Friendly, Low/No Code, Social Good."
   },
   {
     "id": "devfolio-incursion-of-coders-hackathon-hour",
