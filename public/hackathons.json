@@ -136,33 +136,6 @@
     "description": "Devpost builder hackathon (Dec 01 - 31, 2026). Themes: Beginner Friendly, Cybersecurity, Education."
   },
   {
-    "id": "devpost-32350",
-    "title": "CSAI RESEARCH | WINTER 26",
-    "platform": "Devpost",
-    "organizer": "Cal Poly San Luis Obispo",
-    "url": "https://csai-research-winter-26.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-31",
-    "deadlineConfirmed": true,
-    "prize": "$ 1,000",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Dec 08 - 31, 2026). Themes: Machine Learning/AI."
-  },
-  {
     "id": "devpost-31108",
     "title": "InnovArt 2027: Art and Technology Hack Day",
     "platform": "Devpost",
@@ -269,6 +242,33 @@
       "Web / Full-Stack"
     ],
     "description": "Devpost builder hackathon (Dec 20, 2026 - Jan 03, 2027). Themes: Education, Gaming, Web."
+  },
+  {
+    "id": "devpost-32495",
+    "title": "BeyondTomorrow Summit",
+    "platform": "Devpost",
+    "organizer": "beyond Tomorrow Summit",
+    "url": "https://beyondtomorrow-summit.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-03",
+    "deadlineConfirmed": true,
+    "prize": "$ 1,750",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 29, 2026 - Jan 03, 2027). Themes: Enterprise, Fintech, Health."
   },
   {
     "id": "devfolio-incursion-of-coders-hackathon-hour",
@@ -460,33 +460,6 @@
       "AI / ML"
     ],
     "description": "Devpost builder hackathon (Dec 10, 2026 - Jan 10, 2027). Themes: Beginner Friendly, Fintech, Machine Learning/AI."
-  },
-  {
-    "id": "devfolio-flat-hack",
-    "title": "Flat Hack",
-    "platform": "Devfolio",
-    "organizer": "Flat Hack",
-    "url": "https://flat-hack.devfolio.co",
-    "mode": "offline",
-    "city": "Noida",
-    "deadline": "2027-01-10",
-    "deadlineConfirmed": true,
-    "prize": "Cash Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Build. Launch. Earn. First to $100 wins."
   },
   {
     "id": "mlh-2027-hack-canada-2027",
@@ -2099,6 +2072,33 @@
       "Open Innovation"
     ],
     "description": "Beyond the Bounds of Possibility"
+  },
+  {
+    "id": "devfolio-flat-hack",
+    "title": "Flat Hack",
+    "platform": "Devfolio",
+    "organizer": "Flat Hack",
+    "url": "https://flat-hack.devfolio.co",
+    "mode": "offline",
+    "city": "Noida",
+    "deadline": "2027-01-31",
+    "deadlineConfirmed": true,
+    "prize": "Cash Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Build. Launch. Earn. First to $100 wins."
   },
   {
     "id": "mlh-2027-ellehacks",
