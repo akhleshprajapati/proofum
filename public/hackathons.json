@@ -771,33 +771,6 @@
     "description": "Devpost builder hackathon (Jul 16, 2026 - Jan 15, 2027). Themes: Education, Machine Learning/AI, Web."
   },
   {
-    "id": "devfolio-uec-buildfest",
-    "title": "UEC BuildFest Hackathon 2027",
-    "platform": "Devfolio",
-    "organizer": "UEC BuildFest Hackathon 2027",
-    "url": "https://uec-buildfest.devfolio.co",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2027-01-15",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "24-Hour Flagship Offline Hackathon by GDG on Campus – UEC Ujjain"
-  },
-  {
     "id": "mlh-2027-techacks-5-0",
     "title": "Techacks 5.0",
     "platform": "MLH",
@@ -1296,6 +1269,33 @@
       "Cloud / DevOps"
     ],
     "description": "Devpost builder hackathon (Nov 18, 2026 - Jan 20, 2027). Themes: Machine Learning/AI, Enterprise, Productivity."
+  },
+  {
+    "id": "devfolio-uec-buildfest",
+    "title": "UEC BuildFest Hackathon 2027",
+    "platform": "Devfolio",
+    "organizer": "UEC BuildFest Hackathon 2027",
+    "url": "https://uec-buildfest.devfolio.co",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-20",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "24-Hour Flagship Offline Hackathon by GDG on Campus – UEC Ujjain"
   },
   {
     "id": "kaggle-google-verifiable-quantum-circui",
@@ -2578,6 +2578,33 @@
     "description": "Devpost builder hackathon (Dec 04, 2026 - Feb 12, 2027). Themes: Machine Learning/AI, Open Ended, Productivity."
   },
   {
+    "id": "devfolio-coderave-2",
+    "title": "CODERAVE 2.0",
+    "platform": "Devfolio",
+    "organizer": "CODERAVE 2.0",
+    "url": "https://coderave-2.devfolio.co",
+    "mode": "offline",
+    "city": "In-Person / Check Page",
+    "deadline": "2027-02-14",
+    "deadlineConfirmed": true,
+    "prize": "Prizes & Bounties",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "CODE • COLLABORATE • INNOVATE - The SLIET Annual Hackathon."
+  },
+  {
     "id": "mlh-2027-innovateher",
     "title": "InnovateHer",
     "platform": "MLH",
@@ -3688,33 +3715,6 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
-    "id": "devfolio-touch-some-grass",
-    "title": "Touch Some Grass",
-    "platform": "Devfolio",
-    "organizer": "Touch Some Grass",
-    "url": "https://touch-some-grass.devfolio.co",
-    "mode": "offline",
-    "city": "Chennai",
-    "deadline": "2027-03-30",
-    "deadlineConfirmed": true,
-    "prize": "Prizes & Bounties",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "IoT / Hardware"
-    ],
-    "description": "Touch grass. Touch hardware. Ship it."
   },
   {
     "id": "devpost-31134",
