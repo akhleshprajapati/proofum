@@ -1,86 +1,5 @@
 [
   {
-    "id": "devpost-27097",
-    "title": "evensonarisnord",
-    "platform": "Devpost",
-    "organizer": "HoustonHacks2026",
-    "url": "https://evensonarisnord.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-31",
-    "deadlineConfirmed": true,
-    "prize": "$ 150",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 31, 2026). Themes: Communication, Databases."
-  },
-  {
-    "id": "devpost-31734",
-    "title": "305 CodeFest Edition December 2026 — 305Hackathons.vercel.app",
-    "platform": "Devpost",
-    "organizer": "COLORSTACKatFIU",
-    "url": "https://305codefestdec2026.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-31",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Dec 01 - 31, 2026). Themes: Beginner Friendly, Cybersecurity, Education."
-  },
-  {
-    "id": "devpost-32350",
-    "title": "CSAI RESEARCH | WINTER 26",
-    "platform": "Devpost",
-    "organizer": "Cal Poly San Luis Obispo",
-    "url": "https://csai-research-winter-26.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2026-12-31",
-    "deadlineConfirmed": true,
-    "prize": "$ 1,000",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "AI / ML"
-    ],
-    "description": "Devpost builder hackathon (Dec 08 - 31, 2026). Themes: Machine Learning/AI."
-  },
-  {
     "id": "devpost-31108",
     "title": "InnovArt 2027: Art and Technology Hack Day",
     "platform": "Devpost",
@@ -106,6 +25,33 @@
       "Open Innovation"
     ],
     "description": "Devpost builder hackathon (Aug 23, 2026 - Jan 02, 2027). Themes: Music/Art, Beginner Friendly, Open Ended."
+  },
+  {
+    "id": "devpost-32134",
+    "title": "Dev Winter of Creativity",
+    "platform": "Devpost",
+    "organizer": "Hackspire AI",
+    "url": "https://devwoc.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-01-02",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Dec 02, 2026 - Jan 02, 2027). Themes: Enterprise, Low/No Code, Productivity."
   },
   {
     "id": "devpost-32067",
@@ -1601,34 +1547,6 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
-    "id": "luma-yfsjkv2u",
-    "title": "Deploy RL: Street Fighter Hackathon & Talent Draft",
-    "platform": "Luma",
-    "organizer": "Dominic Norton",
-    "url": "https://lu.ma/yfsjkv2u",
-    "mode": "offline",
-    "city": "London",
-    "deadline": "2027-01-24",
-    "deadlineConfirmed": true,
-    "prize": "Builder Prizes & Swag",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry",
-      "no_ppt"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Builder hackathon hosted by Dominic Norton on Luma (London)."
   },
   {
     "id": "devpost-31893",
@@ -3799,6 +3717,33 @@
     "description": "Touch grass. Touch hardware. Ship it."
   },
   {
+    "id": "devpost-31134",
+    "title": "MACHINE AGE",
+    "platform": "Devpost",
+    "organizer": "Paramam",
+    "url": "https://machineage.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-03-31",
+    "deadlineConfirmed": true,
+    "prize": "$ 10,000",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Jan 01 - Mar 31, 2027). Themes: Machine Learning/AI."
+  },
+  {
     "id": "mlh-2027-diamondhacks",
     "title": "Diamondhacks",
     "platform": "MLH",
@@ -3937,6 +3882,33 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
+  },
+  {
+    "id": "devpost-31974",
+    "title": "PhysTech 2027: Physical Activity and Technology Hack Day",
+    "platform": "Devpost",
+    "organizer": "Binnovative",
+    "url": "https://phystech2027.devpost.com/",
+    "mode": "online",
+    "city": "Online / Remote",
+    "deadline": "2027-06-26",
+    "deadlineConfirmed": true,
+    "prize": "$ 0",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "Open Innovation"
+    ],
+    "description": "Devpost builder hackathon (Nov 04, 2026 - Jun 26, 2027). Themes: Beginner Friendly, Health, Open Ended."
   },
   {
     "id": "lablab-ai-agents-hack-with-lablab-and-m",
