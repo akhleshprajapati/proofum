@@ -243,6 +243,33 @@
     "description": "Devpost builder hackathon (Dec 19, 2026 - Jan 06, 2027). Themes: Education, Health, Beginner Friendly."
   },
   {
+    "id": "devpost-32320",
+    "title": "Interloop AI Hackathon",
+    "platform": "Devpost",
+    "organizer": "Interloop Consulting",
+    "url": "https://interloop-ai-hackathon.devpost.com/",
+    "mode": "offline",
+    "city": "Delhi",
+    "deadline": "2027-01-07",
+    "deadlineConfirmed": true,
+    "prize": "₹ 65,000",
+    "degrees": [
+      "All Degrees"
+    ],
+    "years": [
+      "All Years"
+    ],
+    "teamSize": "1-4 Members",
+    "requiresResume": false,
+    "tags": [
+      "free_entry"
+    ],
+    "skills": [
+      "AI / ML"
+    ],
+    "description": "Devpost builder hackathon (Jan 01 - 07, 2027). Themes: Cybersecurity, E-commerce/Retail, Machine Learning/AI."
+  },
+  {
     "id": "devfolio-startup-sengal-2026",
     "title": "Startup Sengal 2027",
     "platform": "Devfolio",
@@ -3882,33 +3909,6 @@
       "Open Innovation"
     ],
     "description": "Official MLH 2027 student hackathon (In-Person / Check Page). Free student entry."
-  },
-  {
-    "id": "devpost-31974",
-    "title": "PhysTech 2027: Physical Activity and Technology Hack Day",
-    "platform": "Devpost",
-    "organizer": "Binnovative",
-    "url": "https://phystech2027.devpost.com/",
-    "mode": "online",
-    "city": "Online / Remote",
-    "deadline": "2027-06-26",
-    "deadlineConfirmed": true,
-    "prize": "$ 0",
-    "degrees": [
-      "All Degrees"
-    ],
-    "years": [
-      "All Years"
-    ],
-    "teamSize": "1-4 Members",
-    "requiresResume": false,
-    "tags": [
-      "free_entry"
-    ],
-    "skills": [
-      "Open Innovation"
-    ],
-    "description": "Devpost builder hackathon (Nov 04, 2026 - Jun 26, 2027). Themes: Beginner Friendly, Health, Open Ended."
   },
   {
     "id": "lablab-ai-agents-hack-with-lablab-and-m",
